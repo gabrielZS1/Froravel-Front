@@ -72,7 +72,7 @@ export default function OrionixPurposeAndVoices({ onOpenEsgModal }) {
                 <button
                   type="button"
                   onClick={onOpenEsgModal}
-                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#D98A9C] hover:bg-[#F4DDE5] text-[#1F3A27] text-xs sm:text-sm font-semibold transition cursor-pointer shadow-md"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-control bg-[#D98A9C] hover:bg-[#F4DDE5] text-[#1F3A27] text-xs sm:text-sm font-semibold transition cursor-pointer shadow-md"
                 >
                   <span>Ser uma empresa parceira ESG</span>
                   <ArrowUpRight size={16} />
@@ -149,7 +149,7 @@ export default function OrionixPurposeAndVoices({ onOpenEsgModal }) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="px-3.5 py-1 rounded-full bg-[#F4DDE5]/55 text-[11px] font-semibold text-[#294D33]">
+                    <span className="px-3.5 py-1 rounded-md bg-[#F4DDE5]/55 text-[11px] font-semibold text-[#294D33]">
                       {voice.tag}
                     </span>
                     <span className="font-mono text-xs text-[#6E9473]">

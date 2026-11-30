@@ -1,14 +1,5 @@
 import React, { useState } from "react";
-import { 
-  HeartHandshake, 
-  GraduationCap, 
-  Award, 
-  Sparkles, 
-  Send, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Building
-} from "lucide-react";
+import { GraduationCap, Award, Send, CheckCircle2 } from 'lucide-react';
 import { BotanicalBranch, MaternalLineArt } from "../../Components/Common/BotanicalDecor";
 
 const modelosParceria = [
@@ -96,7 +87,7 @@ export default function EsgParceriasScreen() {
                     <div className="w-14 h-14 rounded-2xl bg-[#EBF3EE] text-[#73937E] flex items-center justify-center">
                       <Icon size={28} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-white border border-[#F4C4D4] text-[#C96E82]">
+                    <span className="text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-md bg-white border border-[#F4C4D4] text-[#C96E82]">
                       {item.badge}
                     </span>
                   </div>
@@ -121,7 +112,7 @@ export default function EsgParceriasScreen() {
 
                 <div className="mt-8 pt-4">
                   <span className="text-xs font-semibold text-[#73937E] flex items-center gap-1.5">
-                    <Sparkles size={14} /> Fundo de Acolhimento Auditado
+                    Fundo de Acolhimento Auditado
                   </span>
                 </div>
               </div>
@@ -240,7 +231,7 @@ export default function EsgParceriasScreen() {
               <div className="pt-2 flex justify-start">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#2F3A36] hover:bg-[#1F3224] text-white px-9 py-4 text-sm font-semibold shadow-md transition-all duration-300 hover:scale-[1.02]"
+                  className="inline-flex items-center gap-3 rounded-control bg-[#2F3A36] hover:bg-[#1F3224] text-white px-9 py-4 text-sm font-semibold shadow-md transition-all duration-300 hover:scale-[1.02]"
                 >
                   <span>Enviar proposta comercial de parceria</span>
                   <Send size={16} />

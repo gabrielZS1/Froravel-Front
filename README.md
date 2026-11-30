@@ -4,169 +4,235 @@
   <img src="./docs/logo-proa.png" alt="Logo Instituto PROA" height="68" />
 </p>
 
-# 🌸 Florável — Acolhimento Perinatal & Saúde Emocional Materna
+<h1 align="center">🌸 Florável — Front-end &amp; Design System</h1>
 
-> *“Quando nasce um bebê, todos os olhares se voltam para ele. Mas quem olha para a mãe?”*  
-> Plataforma de apoio à saúde mental materna desenvolvida no **Instituto PROA** para o **Demo Day** — unindo acolhimento humano, impacto social (B2C) e sustentabilidade corporativa ESG (B2B).
+<p align="center">
+  <em>“Quando nasce um bebê, todos os olhares se voltam para ele. Mas quem olha para a mãe?”</em><br />
+  Plataforma web e PWA de acolhimento perinatal e impacto corporativo ESG, desenvolvida no <strong>Instituto PROA</strong>.
+</p>
 
----
-
-## 🌐 Portais & Canais Oficiais
-
-| Canal / Portal | Link |
-| :--- | :--- |
-| 📸 **Instagram** | [@floravel_oficial](https://www.instagram.com/floravel_oficial/) |
-| 💼 **LinkedIn** | [Florável no LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/?viewAsMember=true) |
-| 📄 **Dossiê do Projeto** | *[Inserir link do Dossiê aqui](#)* |
-| 🌸 **Landing Page** | [froravel-front.vercel.app](https://froravel-front.vercel.app) |
-| 🤱 **Portal da Mãe** | [floravel-mae.vercel.app](https://floravel-mae.vercel.app) |
-| 🩺 **Portal do Terapeuta** | [psicologo-blue.vercel.app](https://psicologo-blue.vercel.app) |
-| 🏢 **Dashboard RH (B2B)** | [rh-lilac-two.vercel.app](https://rh-lilac-two.vercel.app) |
+<p align="center">
+  <a href="https://www.floravel.com.br"><strong> Plataforma</strong></a> &nbsp;·&nbsp;
+  <a href="https://mae.floravel.com.br"><strong> Espaço da Mãe</strong></a> &nbsp;·&nbsp;
+  <a href="https://psicologo.floravel.com.br"><strong> Portal do Terapeuta</strong></a> &nbsp;·&nbsp;
+  <a href="https://rh.floravel.com.br"><strong> Dashboard RH</strong></a> &nbsp;·&nbsp;
+  <a href="https://linktr.ee/floraveloficial"><strong>🔗 Linktree</strong></a>
+</p>
 
 ---
 
-## 💔 O Problema: A Dor Invisível da Maternidade
+##  Índice
 
-Na gestação e no puerpério, **todos olham para o bebê, mas quase ninguém olha para a mãe**. Por trás dos sorrisos esperados pela sociedade, milhares de mulheres enfrentam solidão, culpa, exaustão e depressão pós-parto em silêncio — muitas vezes sem rede de apoio e sem condições financeiras para buscar terapia.
-
-Em uma das conversas com nossa persona, ouvimos um relato que resume essa invisibilidade: **ela procurou o hospital diversas vezes passando mal, mas em todas ouvia a mesma resposta automática de que “era apenas da gravidez”. Somente na terceira ida descobriu que estava com COVID-19.**
-
-Para confirmar se essa dor era coletiva, fomos a campo no **Instituto PROA**:
-* **👩🏾‍🍼 150 respostas de mães:** ouvimos e pesquisamos com mães reais, que relataram a falta de escuta, o medo de serem julgadas e a dificuldade de encontrar ajuda acessível.
-* **🧠 Conversas com psicólogos(as):** validamos com profissionais da área a importância do sigilo ético (CFP), da triagem clínica (Escala de Edimburgo - EPDS) e de um cuidado humano acessível.
-
----
-
-## 🌱 A Solução & Os 3 Pilares da Florável
-
-A Florável nasce para devolver voz, cuidado e pertencimento à mãe através da **conexão com profissionais de saúde mental a valor de baixo custo social**, sustentada por três pilares:
-
-* **🌸 Acolher:** Um espaço seguro onde a mãe encontra conteúdos confiáveis, acolhimento sem julgamentos e a certeza de que é compreendida.
-* **🌿 Perceber:** Recursos práticos que a ajudam a reconhecer e acompanhar suas próprias emoções (diário emocional e triagem EPDS com rota imediata de emergência CVV 188 / SAMU 192).
-* **🤝 Conectar:** Troca de experiências reais com outras mães em rodas de conversa e comunidade, além da conexão direta com psicólogas verificadas pelo CRP a valor social acessível.
-
-> **Sustentabilidade B2B (ESG):** Empresas patrocinam licenças do programa para suas colaboradoras mães e acompanham indicadores agregados de clima e adesão no Dashboard RH, sem jamais acessar dados clínicos individuais.
+1. [ Portais & Canais](#-portais--canais)
+2. [ Missão, Visão e Valores](#-missão-visão-e-valores)
+3. [ O Problema & Os 3 Pilares](#-o-problema--os-3-pilares)
+4. [ Design System](#-design-system)
+5. [ Arquitetura do Front-end](#-arquitetura-do-front-end)
+6. [ Estrutura de Pastas](#-estrutura-de-pastas)
+7. [ Stack Tecnológica](#-stack-tecnológica)
+8. [ Execução Local & Testes](#-execução-local--testes)
+9. [ Equipe Florável](#-equipe-florável)
+10. [ Agradecimentos](#-agradecimentos)
 
 ---
 
-## 🛠️ Stack Tecnológica
+##  Portais & Canais
 
-**Front-end (Monorepo)**  
-<img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" /> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" /> <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" /> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" /> <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" /> <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
-
-**Back-end & Segurança**  
-<img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" /> <img src="https://img.shields.io/badge/Spring_Boot_3-6DB33F?style=flat-square&logo=spring-boot&logoColor=white" alt="Spring Boot 3" /> <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" alt="Spring Security" /> <img src="https://img.shields.io/badge/MySQL_8.0-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8.0" /> <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT" /> <img src="https://img.shields.io/badge/JUnit_5-25A162?style=flat-square&logo=junit5&logoColor=white" alt="JUnit 5" />
-
-**Cloud & Serverless (AWS)**  
-<img src="https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white" alt="AWS EC2" /> <img src="https://img.shields.io/badge/AWS_S3-569A31?style=flat-square&logo=amazons3&logoColor=white" alt="AWS S3" /> <img src="https://img.shields.io/badge/AWS_Lambda-FF9900?style=flat-square&logo=awslambda&logoColor=white" alt="AWS Lambda" /> <img src="https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12" /> <img src="https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu" /> <img src="https://img.shields.io/badge/CloudWatch-FF4F8B?style=flat-square&logo=amazoncloudwatch&logoColor=white" alt="CloudWatch" />
+| Canal / Portal | Endereço | Descrição |
+| :--- | :--- | :--- |
+|  **Landing & Auth** | [www.floravel.com.br](https://www.floravel.com.br) | Apresentação, login unificado, cadastro e recuperação de senha |
+|  **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | Diário emocional, triagem EPDS, rodas, Clube de Flores e cartas ao RH |
+|  **Portal do Terapeuta** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | Agenda, sala ao vivo, mães atendidas e selo CRP |
+|  **Dashboard RH (B2B)** | [rh.floravel.com.br](https://rh.floravel.com.br) | Licenças corporativas, cartas das mães e relatórios K-Anonimato ($K \ge 5$) |
+|  **API Back-end** | [floravel-backend-api](https://github.com/floravelprojeto/floravel-backend-api) | Núcleo RESTful em Java 21 + Spring Boot |
+|  **Redes Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade Florável |
 
 ---
 
-## 🏛️ Arquitetura & System Design
+##  Missão, Visão e Valores
+
+* ** Missão:** Acolher gestantes e puérperas com escuta qualificada, ferramentas acessíveis e conexão segura com psicólogas verificadas pelo CRP.
+* ** Visão:** Tornar o cuidado emocional materno um padrão acessível no Brasil, unindo famílias, especialistas e empresas (ESG).
+* ** Valores:** Acolhimento sem julgamentos · Ética clínica e sigilo (CFP & LGPD) · Acessibilidade real · Zero robô terapeuta · Transparência.
+
+---
+
+##  O Problema & Os 3 Pilares
+
+Na gestação e no puerpério, **todos olham para o bebê, mas quase ninguém olha para a mãe**. Em entrevista com nossa persona, ela relatou ter ido ao hospital várias vezes passando mal e ouvindo que *"era só da gravidez"* — até descobrir, na terceira ida, que estava com COVID-19.
+
+No **Instituto PROA**, validamos essa dor em campo:
+* ** 150 mães ouvidas:** relataram solidão, medo de julgamento e barreiras financeiras.
+* ** Psicólogo entrevistado:** Validou a ideia do produto e ajudou na construção de novas features**.
+
+### Os 3 Pilares
+* ** Acolher:** Espaço seguro com conteúdos confiáveis, denúncias e cartas corporativas ao RH.
+* ** Perceber:** Diário emocional, mapa de humor e triagem EPDS com rota imediata para **CVV 188 / SAMU 192**.
+* ** Conectar:** Rodas de conversa, comunidade, Clube de Flores e conexão direta com psicólogas (CRP ativo).
+
+---
+
+##  Design System
+
+Camada visual centralizada em [`packages/shared/src/styles/floravel-ui.css`](./packages/shared/src/styles/floravel-ui.css) e compartilhada pelos 4 portais com contraste WCAG AA.
+
+### Paleta de Cores
+
+| Token | Hex | Uso |
+| :--- | :--- | :--- |
+| `--fl-canvas` | `#FCF7F9` | Fundo principal rosado suave |
+| `--fl-paper` | `#FFFDFC` | Cards e modais |
+| `--fl-linen` | `#F5ECE3` | Superfície quente secundária |
+| `--fl-blush` / `--fl-blush-deep` | `#F4DDE5` · `#E8A9BB` | Destaques afetivos da marca |
+| `--fl-forest` / `--fl-forest-deep` | `#294D33` · `#1F3A27` | Ações primárias e títulos |
+| `--fl-ink` / `--fl-ink-soft` | `#2B2829` · `#5A5254` | Tipografia em alto contraste |
+| `--color-warning` / `--color-error` | `#B07D48` · `#9A3D4C` | Alertas em areia e erros em rosa vinho |
+
+### Tipografia, Componentes & Acessibilidade
+* **Fontes:** `Fraunces` (títulos editoriais acolhedores) + `DM Sans` / `Plus Jakarta Sans` (formulários e leitura).
+* **Geometria:** controles com raio `10px`, cards `14px`, painéis `18px` e sombras suaves em verde botânico.
+* **Acessibilidade & PWA:** ajuste de fonte (`A-`/`A+`), filtros de daltonismo, guia de leitura, **Ouvir Tela**, respeito a `prefers-reduced-motion` e **PWA instalável** (`apps/mae` e `apps/psicologo`).
+
+---
+
+##  Arquitetura do Front-end
 
 ```mermaid
 flowchart LR
-    U["Usuárias\n(Mães, Terapeutas, RH)"] --> V
-
-    subgraph V["Vercel Edge (Monorepo + Proxy HTTPS)"]
-        F1["Landing / Auth"]
-        F2["App Mãe"]
-        F3["App Psicólogo"]
-        F4["App RH"]
-    end
-
-    V -->|"/api-backend/*"| API
-
-    subgraph EC2["AWS EC2 (Ubuntu + systemd)"]
-        API["Spring Boot 3\n(Java 21 + JWT)"] --> DB[("MySQL 8.0")]
-    end
-
-    API -->|"Mídias"| S3["AWS S3\n(floravel-media)"]
-    API -->|"Evento Async"| L["AWS Lambda\n(E-mail Python)"] --> CW["CloudWatch"]
+    U["Usuárias"] --> L["Landing & Auth\n(www.floravel.com.br)"]
+    L -->|"Login único + #auth=JWT"| M["Espaço da Mãe (PWA)"]
+    L -->|"Login único + #auth=JWT"| P["Portal Terapeuta"]
+    L -->|"Login único + #auth=JWT"| R["Dashboard RH (B2B)"]
+    M & P & R & L -->|"/api-backend/* (HTTPS Proxy)"| API["API Back-end\n(AWS EC2)"]
 ```
 
-* **Monorepo Desacoplado:** 4 portais independentes compartilhando contratos em `packages/shared`, com proxy HTTPS transparente na Vercel.
-* **Privacidade & LGPD:** Senhas em **BCrypt**, minimização de CPF (salvo apenas mascarado), criptografia **AES-256-GCM** em dados sensíveis e **K-Anonimato ($K \ge 5$)** no painel corporativo.
-* **Serverless Event-Driven:** Disparo de e-mails desacoplado via **AWS Lambda** para não bloquear a API principal.
-* **Ética Clínica:** Zero "robô terapeuta" — triagem determinística (EPDS) e acolhimento exclusivamente por psicólogas humanas.
+* **Monorepo (`npm workspaces`):** 4 apps independentes na Vercel Edge compartilhando `@floravel/shared`.
+* **SSO Cross-Domain:** login centralizado na Landing; o redirecionamento transfere a sessão via `#auth=...` e limpa o hash imediatamente da URL.
+* **Proxy Reverso HTTPS:** os `vercel.json` encaminham `/api-backend/*` para a API na nuvem, evitando *Mixed Content* no navegador.
 
 ---
 
-## 👥 Equipe Florável
+##  Estrutura de Pastas
 
-<!-- Para adicionar a foto geral da equipe:
-![Equipe Florável](./docs/equipe-floravel.jpg)
--->
+```text
+Froravel-Front/
+├── apps/
+│   ├── landing/       # Landing institucional, Login, Cadastro e Recuperação de senha
+│   ├── mae/           # Espaço da Mãe (PWA): Diário, EPDS, Lojinha de Flores, Carta ao RH
+│   ├── psicologo/     # Portal do Terapeuta (PWA): Agenda, Sala ao Vivo, Mães Atendidas
+│   └── rh/            # Dashboard Corporativo B2B: Licenças, Cartas das Mães, K-Anonimato
+├── packages/
+│   └── shared/        # appLinks.js (rotas/API) + floravel-ui.css (Design System)
+├── docs/equipe/       # Fotos da equipe
+├── scripts/           # Automação de build/deploy
+└── package.json       # Scripts globais do monorepo
+```
+
+---
+
+##  Stack Tecnológica
+
+**Front-end & UI**  
+<img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" /> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" /> <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" /> <img src="https://img.shields.io/badge/JavaScript_ES2023-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" /> <img src="https://img.shields.io/badge/PWA_(Workbox)-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA" />
+
+**Testes & Qualidade**  
+<img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" /> <img src="https://img.shields.io/badge/Testing_Library-E33332?style=flat-square&logo=testinglibrary&logoColor=white" alt="Testing Library" /> <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white" alt="ESLint" />
+
+**Cloud & DNS**  
+<img src="https://img.shields.io/badge/Vercel_Edge-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" /> <img src="https://img.shields.io/badge/Registro.br_(DNS_%2B_SSL)-1F3A27?style=flat-square&logo=cloudflare&logoColor=white" alt="DNS" />
+
+**Versionamento & Segurança**  
+<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" /> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" /> <img src="https://img.shields.io/badge/Pre--Commit_Anti--Segredos-B91C1C?style=flat-square&logo=git&logoColor=white" alt="Pre-Commit" />
+
+---
+
+##  Execução Local & Testes
+
+**Pré-requisitos:** Node.js `>= 20` e npm `>= 10`
+
+```bash
+npm install             # Instala dependências do monorepo
+npm run dev:landing     # Landing  -> http://localhost:5173
+npm run dev:mae         # Mãe      -> http://localhost:5174
+npm run dev:psicologo   # Terapeuta-> http://localhost:5175
+npm run dev:rh          # RH B2B   -> http://localhost:5176
+npm run build:all       # Build de produção dos 4 portais
+npm run test:all        # Suíte de testes (Vitest)
+```
+
+---
+
+##  Equipe Florável
 
 <table align="center">
   <tr>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Daniel" width="115" height="115" alt="Daniel Expedito" /><br />
+      <img src="./docs/equipe/daniel.jpg" width="115" height="115" alt="Daniel Expedito" /><br />
       <strong>Daniel Expedito</strong><br />
-      <sub>Desenvolvedor</sub><br />
-      <a href="#">LinkedIn</a>
+      <sub>Desenvolvedor / IA</sub><br />
+      <a href="https://www.linkedin.com/in/daniel-expedito/">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Luiz" width="115" height="115" alt="Luiz Gonzaga" /><br />
+      <img src="./docs/equipe/luiz.jpg" width="115" height="115" alt="Luiz Gonzaga" /><br />
       <strong>Luiz Gonzaga</strong><br />
       <sub>Desenvolvedor / UX &amp; UI</sub><br />
-      <a href="#">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/luiz-filho-dev/">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Maria+Rene" width="115" height="115" alt="Maria Rene" /><br />
+      <img src="./docs/equipe/maria.jpg" width="115" height="115" alt="Maria Rene" /><br />
       <strong>Maria Rene</strong><br />
       <sub>Desenvolvedora</sub><br />
-      <a href="#">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/mariaborda">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Gabriela" width="115" height="115" alt="Gabriela Glicelio" /><br />
+      <img src="./docs/equipe/gabriela.jpg" width="115" height="115" alt="Gabriela Glicelio" /><br />
       <strong>Gabriela Glicelio</strong><br />
       <sub>Documentarista &amp; Financeiro</sub><br />
-      <a href="#">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/gabriela-glicerio">LinkedIn</a>
     </td>
   </tr>
   <tr>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Adrielly" width="115" height="115" alt="Adrielly Soares" /><br />
+      <img src="./docs/equipe/adrielly.jpg" width="115" height="115" alt="Adrielly Soares" /><br />
       <strong>Adrielly Soares</strong><br />
       <sub>Product Owner (P.O.)</sub><br />
-      <a href="#">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/adrielly-soares/">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Gustavo" width="115" height="115" alt="Gustavo Kazuhiro" /><br />
+      <img src="./docs/equipe/gustavo.jpg" width="115" height="115" alt="Gustavo Kazuhiro" /><br />
       <strong>Gustavo Kazuhiro</strong><br />
       <sub>Desenvolvedor</sub><br />
-      <a href="#">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/gustavoaragaki">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Victor" width="115" height="115" alt="Victor" /><br />
+      <img src="./docs/equipe/victor.png" width="115" height="115" alt="Victor" /><br />
       <strong>Victor</strong><br />
       <sub>Scrum Master</sub><br />
-      <a href="#">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/vitelasmarques/">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Gabriel" width="115" height="115" alt="Gabriel" /><br />
+      <img src="./docs/equipe/gabriel.jpg" width="115" height="115" alt="Gabriel" /><br />
       <strong>Gabriel</strong><br />
       <sub>Desenvolvedor</sub><br />
-      <a href="#">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/gabrielazevedo02/">LinkedIn</a>
     </td>
   </tr>
 </table>
 
 ---
 
-## 🙏 Agradecimentos
+##  Agradecimentos
 
-Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mais especiais da nossa trajetória no **Instituto PROA**. Cada linha de código, cada tela desenhada e cada entrevista carrega histórias reais, superação e muita amizade.
+Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mais especiais da nossa trajetória no **Instituto PROA**.
 
 ### À Nossa Equipe & À Turma 5 (Equipe 5)
-* **Aos 8 integrantes da Florável:** **Daniel Expedito**, **Luiz Gonzaga**, **Maria Rene**, **Gabriela Glicelio**, **Adrielly Soares**, **Gustavo Kazuhiro**, **Victor** e **Gabriel** — obrigado por nunca soltarem a mão um do outro nos momentos de pressão, por transformarem noites cansativas em aprendizado e por acreditarem desde o primeiro dia que podíamos criar algo com propósito real.
-* **À Equipe 5 e às demais equipes da Turma 5 de Java:** nosso carinho e gratidão imensa a todos os colegas que dividiram essa caminhada com a gente. Obrigado por cada ensinamento compartilhado, pelas trocas entre equipes, pelas dicas nos momentos em que o código travava e, acima de tudo, por tornarem o nosso ambiente muito mais leve, acolhedor e divertido todos os dias.
+* **Aos 8 integrantes da Florável:** **Daniel Expedito**, **Luiz Gonzaga**, **Maria Rene**, **Gabriela Glicelio**, **Adrielly Soares**, **Gustavo Kazuhiro**, **Victor** e **Gabriel** — obrigado por nunca soltarem a mão um do outro nos momentos de pressão e por acreditarem desde o primeiro dia que podíamos criar algo com propósito real.
+* **À Equipe 5 e à Turma 5 de Java:** gratidão a todos os colegas por cada troca entre equipes, pelas dicas quando o código travava e por tornarem nossa jornada mais leve e acolhedora.
 
-### Aos Professores que Fizeram Parte dessa História
-* **Gabriel Augusto** *(Professor da Turma 5 de Java)* — foi quem passou mais tempo ao nosso lado nessa jornada. Obrigado de coração por cada ensinamento, por cada dica que nos destravou e por dedicar tanto do seu tempo e paciência para nos ver crescer como profissionais e como pessoas.
-* **Débora** — obrigado por acreditar no nosso projeto, por toda a ajuda na construção do **pitch** e por tornar possível as **aulas de AWS** para as turmas do PROA, que foram decisivas para colocarmos o Florável na nuvem.
-* **Aurora** *(Professora de Comunicação)* — obrigado pelas aulas de português, pelo cuidado com os nossos currículos e por nos ensinar a comunicar nossa história e nosso pitch com confiança e verdade.
-* **Cláudia** *(Professora de Projeto)* — obrigado pela forma humana e organizada como conduziu toda a sequência do projeto até o resultado final e a grande apresentação do **Demo Day**.
-
-> *Levaremos o aprendizado, os laços construídos e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
+### Ao Corpo Docente
+* **Gabriel Augusto** *(Professor da Turma 5 de Java)* — obrigado por cada ensinamento, paciência e dica que nos destravou e nos fez crescer como profissionais e pessoas.
+* **Débora** — obrigado por acreditar no projeto, ajudar no **pitch** e viabilizar as **aulas de AWS** que levaram a Florável para a nuvem.
+* **Aurora** *(Professora de Comunicação)* — obrigado pelo cuidado com nossos currículos e por nos ensinar a comunicar nossa história com verdade.
+* **Cláudia** *(Professora de Projeto)* — obrigado pela condução humana e organizada até a entrega final no **Demo Day**.
+* **Bigode** (Mentor) — obrigado pelas diversas calls e dicas que foram extremamente importante para a construção do projeto e forma como moldamos ele.
+> *Levaremos o aprendizado e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚

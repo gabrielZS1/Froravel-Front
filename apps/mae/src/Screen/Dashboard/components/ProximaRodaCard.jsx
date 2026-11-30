@@ -8,7 +8,7 @@ export default function ProximaRodaCard({ onJoinRoom, onNavigateToGroups }) {
   const handleWhatsAppReminder = () => {
     setLembreteAtivo(true);
     const text = encodeURIComponent(
-      "Olá! Seu lembrete da Roda Florável: 'O Sono e a Sanidade Materna' acontece terça às 15h. Vaga confirmada! 🌸"
+      "Olá! Seu lembrete da Roda Florável: 'O Sono e a Sanidade Materna' acontece terça às 15h. Vaga confirmada."
     );
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
@@ -32,7 +32,7 @@ export default function ProximaRodaCard({ onJoinRoom, onNavigateToGroups }) {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#EBF3ED] text-[#294D33]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-[#EBF3ED] text-[#294D33]">
             <span className="w-2 h-2 rounded-full bg-[#294D33] animate-pulse" />
             Vaga Garantida
           </span>
@@ -69,7 +69,7 @@ export default function ProximaRodaCard({ onJoinRoom, onNavigateToGroups }) {
             if (onJoinRoom) onJoinRoom();
             else if (onNavigateToGroups) onNavigateToGroups();
           }}
-          className="w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-[#294D33] hover:bg-[#1e3b26] text-white font-bold text-base shadow-xs hover:shadow transition-all active:scale-[0.98] cursor-pointer"
+          className="fl-depth w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-[#294D33] hover:bg-[#1e3b26] text-white font-bold text-base  hover:shadow transition-all active:scale-[0.98] cursor-pointer"
         >
           <Video size={18} />
           <span>Entrar na Sala Virtual</span>

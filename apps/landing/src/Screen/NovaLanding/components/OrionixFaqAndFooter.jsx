@@ -194,7 +194,7 @@ export default function OrionixFaqAndFooter({ onOpenTriagem, onOpenCorporateModa
                   <button
                     type="button"
                     onClick={onOpenTriagem}
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white hover:bg-[#F4DDE5] text-[#1B3122] text-sm font-semibold transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.18)] cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-control bg-white hover:bg-[#F4DDE5] text-[#1B3122] text-sm font-semibold transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.18)] cursor-pointer"
                   >
                     <span>Fazer autoavaliação gratuita</span>
                     <ArrowRight size={16} />
@@ -202,7 +202,7 @@ export default function OrionixFaqAndFooter({ onOpenTriagem, onOpenCorporateModa
 
                   <a
                     href={APP_LINKS.mae}
-                    className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/10 hover:bg-white/18 text-white border border-white/20 text-sm font-semibold transition"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-control bg-white/10 hover:bg-white/18 text-white border border-white/20 text-sm font-semibold transition"
                   >
                     <span>Entrar no Espaço da Mãe</span>
                   </a>
@@ -210,7 +210,7 @@ export default function OrionixFaqAndFooter({ onOpenTriagem, onOpenCorporateModa
                   <button
                     type="button"
                     onClick={onOpenCorporateModal}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-white/80 hover:text-white text-xs sm:text-sm font-medium transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-control text-white/80 hover:text-white text-xs sm:text-sm font-medium transition cursor-pointer"
                   >
                     <span>Falar com consultor RH &rarr;</span>
                   </button>
@@ -234,7 +234,7 @@ export default function OrionixFaqAndFooter({ onOpenTriagem, onOpenCorporateModa
                     <span className="font-serif italic text-base text-[#F4DDE5]">
                       &ldquo;Florescer além da maternidade.&rdquo;
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px]">
+                    <span className="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-md text-[11px]">
                       100% Gratuito
                     </span>
                   </div>
@@ -340,6 +340,34 @@ export default function OrionixFaqAndFooter({ onOpenTriagem, onOpenCorporateModa
                   <li className="pt-2 text-xs text-[#3A443E]">
                     <strong className="block text-[#1F3A27]">Apoio Imediato 24h:</strong>
                     CVV — Ligue 188 (Gratuito)
+                  </li>
+                  <li className="pt-2 border-t border-[#294D33]/10">
+                    <a
+                      href={APP_LINKS.mae}
+                      className="font-semibold text-[#294D33] hover:underline"
+                    >
+                      Baixar Aplicativo (PWA)
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://linktr.ee/floraveloficial"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#294D33]"
+                    >
+                      Linktree Florável ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/floravelprojeto/Froravel-Front"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#294D33]"
+                    >
+                      GitHub (Frontend) ↗
+                    </a>
                   </li>
                 </ul>
               </div>

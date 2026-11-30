@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../../../packages/shared/src/styles/floravel-ui.css";
 
 /* Mesma identidade visual do FloravelFront (Brand Guide Florável) */
 @theme {

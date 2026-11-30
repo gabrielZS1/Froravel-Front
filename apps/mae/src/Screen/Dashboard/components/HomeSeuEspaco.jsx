@@ -1,12 +1,14 @@
 // src/Screen/Dashboard/components/HomeSeuEspaco.jsx
 // Faixa compacta "Seu espaço" no final da página inicial: reúne Microvitória,
 // Recado de Outra Mãe, Cápsula do Tempo e Mapa de Humor sem sobrecarregar o fluxo principal.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { getApiBase } from '@floravel/shared';
 import MicroVitoriaCard from './MicroVitoriaCard';
 import MuralSolidarioCard from './MuralSolidarioCard';
 import TimeCapsuleCard from './TimeCapsuleCard';
 import EmotionalCalendarCard from './EmotionalCalendarCard';
+import CartaRhCard from './CartaRhCard';
 
 const ITEMS = [
   {
@@ -46,6 +48,59 @@ export default function HomeSeuEspaco({
   onOpenScreening,
 }) {
   const [openId, setOpenId] = useState(null);
+  const [corpState, setCorpState] = useState({
+    vinculada: false,
+    empresaNome: 'Florável Corporate',
+    departamento: '',
+    cartas: [],
+  });
+
+  useEffect(() => {
+    let active = true;
+    const token = typeof window !== 'undefined' ? localStorage.getItem('floravel_jwt') : null;
+    if (!token) {
+      try {
+        const sessao = JSON.parse(localStorage.getItem('floravel_mae_sessao') || '{}');
+        if (sessao?.empresaId) {
+          setCorpState((prev) => ({ ...prev, vinculada: true }));
+        }
+      } catch {}
+      return;
+    }
+
+    fetch(`${getApiBase()}/api/corporativo/cartas/minhas`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (data.vinculadaCorporativo) {
+          setCorpState({
+            vinculada: true,
+            empresaNome: data.empresaNome || 'Florável Corporate',
+            departamento: data.departamento || '',
+            cartas: Array.isArray(data.cartas) ? data.cartas : [],
+          });
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const items = corpState.vinculada
+    ? [
+        ...ITEMS,
+        {
+          id: 'carta-rh',
+          title: 'Carta ao RH',
+          desktopTitle: 'Carta para o RH',
+          summary: corpState.empresaNome || 'Florável Corporate',
+        },
+      ]
+    : ITEMS;
 
   const toggle = (id) => {
     setOpenId((curr) => (curr === id ? null : id));
@@ -71,8 +126,8 @@ export default function HomeSeuEspaco({
         role="region"
         aria-label="Recursos do seu espaço"
       >
-        <div className="grid grid-cols-2 @4xl:grid-cols-4 gap-px bg-[#E4DAD5]">
-          {ITEMS.map((item) => {
+        <div className={`grid grid-cols-2 ${corpState.vinculada ? '@4xl:grid-cols-5' : '@4xl:grid-cols-4'} gap-px bg-[#E4DAD5]`}>
+          {items.map((item) => {
             const isOpen = openId === item.id;
             return (
               <button
@@ -146,6 +201,26 @@ export default function HomeSeuEspaco({
             onOpenScreening={onOpenScreening}
           />
         </div>
+
+        {corpState.vinculada && (
+          <div
+            id="painel-carta-rh"
+            hidden={openId !== 'carta-rh'}
+            className="border-t border-[#E4DAD5] bg-[#FCF7F9] p-4 @xl:p-8"
+          >
+            <CartaRhCard
+              empresaNome={corpState.empresaNome}
+              departamento={corpState.departamento}
+              cartas={corpState.cartas}
+              onCartaEnviada={(nova) =>
+                setCorpState((prev) => ({
+                  ...prev,
+                  cartas: [nova, ...prev.cartas],
+                }))
+              }
+            />
+          </div>
+        )}
       </div>
     </section>
   );

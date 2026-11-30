@@ -100,14 +100,14 @@ export default function OrionixPsychologists({ onOpenPartnerModal }) {
               <button
                 type="button"
                 onClick={onOpenPartnerModal}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#294D33] hover:bg-[#1B3322] text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer"
+                className="fl-depth inline-flex items-center gap-2 px-6 py-3 rounded-control bg-[#294D33] hover:bg-[#1B3322] text-white text-xs sm:text-sm font-semibold transition  cursor-pointer"
               >
                 <span>Quero ser profissional parceiro</span>
                 <ArrowUpRight size={15} />
               </button>
               <a
                 href={APP_LINKS.terapeuta}
-                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white hover:bg-[#F9F8F6] text-[#294D33] border border-[#294D33]/15 text-xs sm:text-sm font-semibold transition"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-control bg-white hover:bg-[#F9F8F6] text-[#294D33] border border-[#294D33]/15 text-xs sm:text-sm font-semibold transition"
               >
                 <span>Portal do Terapeuta</span>
               </a>
@@ -126,7 +126,7 @@ export default function OrionixPsychologists({ onOpenPartnerModal }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="px-3 py-1 rounded-full bg-[#F9F8F6] text-[11px] font-semibold text-[#294D33] border border-[#294D33]/10">
+                    <span className="px-3 py-1 rounded-md bg-[#F9F8F6] text-[11px] font-semibold text-[#294D33] border border-[#294D33]/10">
                       {pillar.badge}
                     </span>
                     <span className="font-mono text-xs text-[#6E9473] font-semibold">
@@ -177,7 +177,7 @@ export default function OrionixPsychologists({ onOpenPartnerModal }) {
                     Dra. Mariana Costa
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#D98A9C] text-[#1F3A27] text-xs font-bold">
+                <span className="px-3 py-1 rounded-md bg-[#D98A9C] text-[#1F3A27] text-xs font-bold">
                   Valor Social
                 </span>
               </div>
@@ -195,7 +195,7 @@ export default function OrionixPsychologists({ onOpenPartnerModal }) {
                 <button
                   type="button"
                   onClick={onOpenPartnerModal}
-                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#F4DDE5] text-[#1F3A27] text-xs font-semibold transition cursor-pointer"
+                  className="px-5 py-2.5 rounded-control bg-white hover:bg-[#F4DDE5] text-[#1F3A27] text-xs font-semibold transition cursor-pointer"
                 >
                   Credenciar meu perfil
                 </button>

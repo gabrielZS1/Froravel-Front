@@ -3,16 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { APP_LINKS, getApiBase, navigateToApp } from '../../utils/appLinks';
 import PasswordRecoveryFlow from './PasswordRecoveryFlow';
 import EmailConfirmationFlow from './EmailConfirmationFlow';
-import {
-  ArrowLeft,
-  ExternalLink,
-  X,
-  ShieldCheck,
-  HeartHandshake,
-  Lock,
-  PhoneCall,
-  AlertCircle,
-} from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 
 const LOGIN_IMAGE = '/login-bg.png';
 const LOGO = '/img/fotoheader/logo.png';
@@ -559,7 +550,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
   };
 
   const inputClass =
-    'w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-[#f1f0ed] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#56725a]/60 text-sm text-gray-800 transition';
+    'w-full min-h-[44px] px-3.5 py-2.5 rounded-control border border-[#DCD2CD] bg-[#FFFDFC] hover:border-[#CBBEB8] focus:bg-white focus:outline-none focus:border-[#294D33] focus:shadow-[0_0_0_4px_rgba(41,77,51,.12)] text-[15px] text-[#2B2829] shadow-[inset_0_1px_1px_rgba(43,40,41,.03)]';
 
   const papelLabel = PAPEIS.find((p) => p.id === papel)?.label || 'Entrar';
 
@@ -569,22 +560,22 @@ export default function LoginScreen({ initialMode = 'login' }) {
       {/* COLUNA DE FORMULÁRIO (Desliza da esquerda para direita no Cadastro) */}
       {/* ================================================================= */}
       <div
-        className={`w-full lg:w-1/2 lg:h-dvh lg:absolute lg:top-0 lg:left-0 z-20 flex items-center justify-center px-5 py-4 sm:px-8 bg-[#faf8f4] overflow-y-auto transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isCadastro ? 'lg:translate-x-full' : 'lg:translate-x-0'
+        className={`w-full lg:w-1/2 lg:h-dvh lg:absolute lg:top-0 lg:left-0 z-20 flex items-center justify-center px-5 py-3 sm:px-8 bg-[#faf8f4] ${
+          isCadastro ? 'overflow-y-auto' : 'lg:overflow-hidden'
         }`}
       >
-        <div className="w-full max-w-lg my-auto py-3">
+        <div className="w-full max-w-lg my-auto py-1">
           {/* Top row: Voltar para Home + Logo compacta */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-3">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-stone-500 hover:text-stone-800 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[40px] text-[13px] sm:text-sm text-[#5A5254] hover:text-[#1F3A27] cursor-pointer"
             >
               <ArrowLeft size={15} />
               <span>Página inicial</span>
             </Link>
             <Link to="/" className="flex items-center gap-2 transition-transform hover:scale-105">
-              <img src={LOGO} alt="Florável" className="h-9 w-auto object-contain" />
+              <img src={LOGO} alt="Florável" className="h-8 w-auto object-contain" />
               <span className="font-serif text-lg sm:text-xl font-bold uppercase tracking-[0.06em] text-[#1f2a22]">
                 FLORÁVEL
               </span>
@@ -592,11 +583,11 @@ export default function LoginScreen({ initialMode = 'login' }) {
           </div>
 
           {/* Título dinâmico + Abas deslizantes Login / Cadastro */}
-          <div className="text-center mb-4">
-            <h1 className="text-2xl sm:text-[1.65rem] font-bold text-[#1f2a22] font-serif leading-tight">
+          <div className="text-center mb-3">
+            <h1 className="text-2xl sm:text-[1.6rem] font-bold text-[#1f2a22] font-serif leading-tight">
               {isCadastro ? 'Crie sua conta Florável' : 'Acesse seu espaço'}
             </h1>
-            <p className="text-xs sm:text-[13px] text-gray-600 mt-1">
+            <p className="text-xs sm:text-[13px] text-gray-600 mt-0.5">
               {isCadastro
                 ? 'Preencha seus dados abaixo — você já sai acolhida.'
                 : 'Acolhimento, respeito e privacidade em cada etapa.'}
@@ -604,30 +595,28 @@ export default function LoginScreen({ initialMode = 'login' }) {
           </div>
 
           {/* Alternador Rápido de Modo: Entrar vs Cadastrar */}
-          <div className="grid grid-cols-2 gap-1 p-1 bg-[#edeae4] rounded-2xl mb-3.5">
+          <div className="fl-segmented mb-3">
             <button
               type="button"
               onClick={() => alternarModo('login')}
-              className={`py-2 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
-                !isCadastro ? 'bg-white text-[#294D33] shadow-2xs' : 'text-stone-600 hover:text-stone-900'
-              }`}
+              data-active={!isCadastro}
+              className="text-[14px] sm:text-[15px] cursor-pointer"
             >
               Entrar
             </button>
             <button
               type="button"
               onClick={() => alternarModo('cadastro')}
-              className={`py-2 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
-                isCadastro ? 'bg-white text-[#294D33] shadow-2xs' : 'text-stone-600 hover:text-stone-900'
-              }`}
+              data-active={isCadastro}
+              className="text-[14px] sm:text-[15px] cursor-pointer"
             >
               Criar Conta
             </button>
           </div>
 
           {/* Seletor de Perfil Compartilhado (Mãe / Terapeuta / RH) */}
-          <div className="mb-4">
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#edeae4] rounded-xl">
+          <div className="mb-3">
+            <div className="fl-segmented bg-[#F3EDE9]">
               {PAPEIS.map((p) => {
                 const ativo = papel === p.id;
                 return (
@@ -639,28 +628,24 @@ export default function LoginScreen({ initialMode = 'login' }) {
                       setErroLogin('');
                       setErroCadastro('');
                     }}
-                    className={`py-2 px-2.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                      ativo
-                        ? 'bg-white text-[#294D33] shadow-2xs'
-                        : 'text-stone-600 hover:text-stone-900'
-                    }`}
+                    data-active={ativo}
+                    aria-pressed={ativo}
+                    className="min-h-[38px] px-2.5 text-[13px] cursor-pointer"
                   >
                     {p.label}
                   </button>
                 );
               })}
             </div>
-            <p className="text-xs text-stone-500 mt-1.5 text-center truncate">
-              {PAPEIS.find((p) => p.id === papel)?.desc}
-            </p>
           </div>
 
-          {/* ======================= MODO LOGIN ======================= */}
+          {/* ======================= MODO LOGIN / CADASTRO ======================= */}
+          <div key={modo} className="animate-fadeIn transition-opacity duration-300 ease-out">
           {!isCadastro ? (
-            <div className="animate-fadeIn">
-              <form onSubmit={handleLoginSubmit} className="space-y-3.5">
+            <div>
+              <form onSubmit={handleLoginSubmit} className="space-y-2.5">
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label htmlFor="email" className="block text-[13px] font-semibold text-[#3A3537] mb-1.5">
                     E-mail
                   </label>
                   <input
@@ -677,7 +662,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label htmlFor="senha" className="block text-xs font-semibold text-gray-700">
+                    <label htmlFor="senha" className="block text-[13px] font-semibold text-[#3A3537]">
                       Senha
                     </label>
                     <button
@@ -710,7 +695,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 </div>
 
                 {erroLogin && (
-                  <p role="alert" className="text-xs text-red-600 text-center font-medium">
+                  <p role="alert" className="fl-notice fl-notice--error fl-notice--compact">
                     {erroLogin}
                   </p>
                 )}
@@ -718,58 +703,54 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 <button
                   type="submit"
                   disabled={carregandoLogin}
-                  className="w-full py-3 text-sm rounded-xl bg-[#56725a] hover:bg-[#465e4a] active:scale-[0.99] disabled:opacity-60 text-white font-bold shadow-md shadow-[#56725a]/20 transition-all cursor-pointer flex items-center justify-center gap-2 mt-1.5"
+                  className="fl-btn fl-btn--primary fl-btn--block mt-2"
                 >
                   <span>{carregandoLogin ? 'Conectando...' : `Entrar como ${papelLabel}`}</span>
-                  <ExternalLink size={15} />
                 </button>
               </form>
 
               {/* Atalhos de Demonstração (1 Clique) */}
-              <div className="mt-4 pt-3.5 border-t border-[#d9d6cf]/60">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400 text-center mb-2">
+              <div className="mt-3 pt-3 border-t border-[#d9d6cf]/60">
+                <p className="text-[12px] font-medium text-[#6B6365] text-center mb-2">
                   Acesso Rápido Demo Day:
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   <a
                     href={APP_LINKS.mae}
-                    className="p-1.5 text-center rounded-xl bg-[#FCE7F0] border border-[#E8A9BB]/40 hover:bg-[#F4DDE5] transition shadow-2xs"
+                    className="min-h-[40px] text-center rounded-control bg-[#F7E6EC] border border-[#EED3DC] hover:bg-[#F2D9E2] hover:border-[#E3BAC7] inline-flex items-center justify-center"
                   >
-                    <span className="text-sm mr-1">🌸</span>
-                    <span className="text-[11px] font-bold text-[#294D33]">Mãe</span>
+                    <span className="text-[13px] font-semibold text-[#1F3A27]">Mãe</span>
                   </a>
 
                   <a
                     href={APP_LINKS.terapeuta}
-                    className="p-1.5 text-center rounded-xl bg-[#EBF3EE] border border-[#73937E]/30 hover:bg-[#EBF3EE]/80 transition shadow-2xs"
+                    className="min-h-[40px] text-center rounded-control bg-[#EBF3EE] border border-[#D3DFD4] hover:bg-[#E0ECE2] hover:border-[#BFD2C2] inline-flex items-center justify-center"
                   >
-                    <span className="text-sm mr-1">🩺</span>
-                    <span className="text-[11px] font-bold text-[#294D33]">Terapeuta</span>
+                    <span className="text-[13px] font-semibold text-[#1F3A27]">Terapeuta</span>
                   </a>
 
                   <a
                     href={APP_LINKS.rh}
-                    className="p-1.5 text-center rounded-xl bg-[#FDF4E7] border border-[#E8BA85]/40 hover:bg-[#FDF4E7]/80 transition shadow-2xs"
+                    className="min-h-[40px] text-center rounded-control bg-[#F5ECE3] border border-[#EADBCB] hover:bg-[#EFE2D5] hover:border-[#DFCAB3] inline-flex items-center justify-center"
                   >
-                    <span className="text-sm mr-1">🏢</span>
-                    <span className="text-[11px] font-bold text-[#294D33]">RH B2B</span>
+                    <span className="text-[13px] font-semibold text-[#1F3A27]">RH B2B</span>
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 my-3">
+              <div className="flex items-center gap-3 my-2.5">
                 <div className="flex-1 h-px bg-[#d9d6cf]" />
-                <span className="text-[10px] text-gray-500 font-semibold">OU</span>
+                <span className="text-[12px] text-[#6B6365] font-medium">ou</span>
                 <div className="flex-1 h-px bg-[#d9d6cf]" />
               </div>
 
-              <div ref={googleBtnRef} className="w-full flex justify-center min-h-[42px]" />
+              <div ref={googleBtnRef} className="w-full flex justify-center min-h-[40px]" />
               {!googleReady && (
                 <button
                   type="button"
                   onClick={handleGoogle}
                   aria-label="Entrar com Google"
-                  className="w-full py-2 rounded-xl bg-[#f1f0ed] hover:bg-white border border-[#e2dfd8] shadow-2xs flex items-center justify-center gap-2 transition-colors cursor-pointer text-xs font-semibold text-stone-700"
+                  className="fl-btn fl-btn--secondary fl-btn--block text-[14px] text-[#3A3537]"
                 >
                   <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
                     <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
@@ -781,12 +762,12 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 </button>
               )}
 
-              <p className="text-[11px] text-center text-gray-600 mt-3">
+              <p className="text-xs sm:text-sm text-center text-stone-700 mt-2.5">
                 Não possui uma conta?{' '}
                 <button
                   type="button"
                   onClick={() => alternarModo('cadastro')}
-                  className="font-bold text-[#2f4a36] hover:underline cursor-pointer"
+                  className="font-bold text-[#294D33] underline decoration-[#E8A9BB] underline-offset-4 hover:text-[#1F3A27] cursor-pointer"
                 >
                   Criar Conta agora
                 </button>
@@ -798,7 +779,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
               <form onSubmit={handleCadastroSubmit} className="space-y-2.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label htmlFor="cad-nome" className="block text-[11px] font-semibold text-gray-700 mb-0.5">
+                    <label htmlFor="cad-nome" className="block text-[12.5px] font-semibold text-[#3A3537] mb-1">
                       Nome completo
                     </label>
                     <input
@@ -813,7 +794,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                     />
                   </div>
                   <div>
-                    <label htmlFor="cad-email" className="block text-[11px] font-semibold text-gray-700 mb-0.5">
+                    <label htmlFor="cad-email" className="block text-[12.5px] font-semibold text-[#3A3537] mb-1">
                       E-mail {papel === 'rh' ? 'corporativo' : ''}
                     </label>
                     <input
@@ -833,7 +814,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                   <div className="space-y-2">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label htmlFor="cad-cpf" className="block text-[11px] font-semibold text-gray-700 mb-0.5">
+                        <label htmlFor="cad-cpf" className="block text-[12.5px] font-semibold text-[#3A3537] mb-1">
                           CPF (Receita / Gov.br)
                         </label>
                         <input
@@ -848,7 +829,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                       </div>
 
                       <div>
-                        <label htmlFor="cad-nasc" className="block text-[11px] font-semibold text-gray-700 mb-0.5">
+                        <label htmlFor="cad-nasc" className="block text-[12.5px] font-semibold text-[#3A3537] mb-1">
                           Nascimento (13 a 80a)
                         </label>
                         <input
@@ -863,8 +844,8 @@ export default function LoginScreen({ initialMode = 'login' }) {
                     </div>
 
                     {/* Atalhos Demo Day API Governo */}
-                    <div className="flex flex-wrap items-center gap-1 text-[10px]">
-                      <span className="font-bold text-stone-500">Testar Gov.br:</span>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
+                      <span className="font-medium text-[#6B6365]">Testar Gov.br:</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -872,7 +853,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                           setFormCadastro((p) => ({ ...p, cpf: c, dataNascimento: '1996-05-20' }));
                           consultarApiGoverno(c, '1996-05-20');
                         }}
-                        className="px-2 py-0.5 rounded-full bg-stone-100 hover:bg-[#EBF3ED] text-stone-700 font-semibold cursor-pointer"
+                        className="min-h-[28px] px-2.5 rounded-[6px] bg-[#F1ECE8] hover:bg-[#EBF3ED] text-[#3A3537] font-semibold cursor-pointer"
                       >
                         Adulta (F)
                       </button>
@@ -883,7 +864,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                           setFormCadastro((p) => ({ ...p, cpf: c }));
                           consultarApiGoverno(c, formCadastro.dataNascimento || '1998-05-10');
                         }}
-                        className="px-2 py-0.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold cursor-pointer"
+                        className="min-h-[28px] px-2.5 rounded-[6px] bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold cursor-pointer"
                       >
                         Menor 15a
                       </button>
@@ -894,30 +875,32 @@ export default function LoginScreen({ initialMode = 'login' }) {
                           setFormCadastro((p) => ({ ...p, cpf: c }));
                           consultarApiGoverno(c, formCadastro.dataNascimento || '1992-03-15');
                         }}
-                        className="px-2 py-0.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold cursor-pointer"
+                        className="min-h-[28px] px-2.5 rounded-[6px] bg-[#FBEFF3] hover:bg-[#F6E1E8] text-[#7A2E3A] font-semibold cursor-pointer"
                       >
                         Masc. (Espaço Seguro)
                       </button>
                     </div>
 
                     {validandoGov && (
-                      <p className="text-[10.5px] font-semibold text-[#56725a]">
+                      <p className="text-[12px] font-medium text-[#516B55]">
                         Validando identidade civil na Receita Federal...
                       </p>
                     )}
 
                     {govResult && (
                       <div
-                        className={`p-2.5 rounded-xl border text-[11px] leading-snug ${
-                          govResult.bloqueadoEspacoSeguro || !govResult.cpfValido
-                            ? 'bg-rose-50 border-rose-200 text-rose-900'
+                        role="note"
+                        className={`fl-notice fl-rise ${
+                          govResult.bloqueadoEspacoSeguro
+                            ? 'fl-notice--care'
+                            : !govResult.cpfValido
+                            ? 'fl-notice--error'
                             : govResult.divergenciaCadastral || govResult.menorDeIdade
-                            ? 'bg-amber-50 border-amber-200 text-amber-950'
-                            : 'bg-[#EBF3ED] border-[#56725a]/30 text-[#1f2a22]'
+                            ? 'fl-notice--attention'
+                            : 'fl-notice--privacy'
                         }`}
                       >
-                        <div className="flex items-center gap-1.5 font-bold mb-0.5">
-                          <ShieldCheck size={13} className="shrink-0" />
+                        <p className="fl-notice__title">
                           <span>
                             {govResult.bloqueadoEspacoSeguro
                               ? 'Espaço Seguro Exclusivo para Mães'
@@ -925,7 +908,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                               ? 'CPF Inválido'
                               : 'Receita Federal / Gov.br'}
                           </span>
-                        </div>
+                        </p>
                         <p>{govResult.mensagemClinicaEtica}</p>
                       </div>
                     )}
@@ -933,15 +916,15 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 )}
 
                 {isIdadeAbaixoMinimo && (
-                  <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-bold">
-                      <AlertCircle size={14} /> Proteção à Infância (&lt; 13 anos)
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      <a href="tel:100" className="px-2.5 py-1 rounded-lg bg-amber-900 text-white font-bold inline-flex items-center gap-1">
-                        <PhoneCall size={11} /> Disque 100
+                  <div role="note" className="fl-notice fl-notice--attention fl-rise">
+                    <p className="fl-notice__title">
+                      Proteção à Infância (&lt; 13 anos)
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      <a href="tel:100" className="fl-btn fl-btn--sm bg-[#5C3F22] text-[#FFF8F0] hover:bg-[#4E351F] no-underline">
+                        Disque 100
                       </a>
-                      <a href="tel:190" className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 font-bold">
+                      <a href="tel:190" className="fl-btn fl-btn--sm bg-[#FFFDFC] border-[#E8D5BD] text-[#5C3F22] hover:bg-white no-underline">
                         Conselho Tutelar / CRAS
                       </a>
                     </div>
@@ -949,20 +932,18 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 )}
 
                 {isIdadeAcimaMaximo && (
-                  <div className="p-2 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-900">
+                  <div role="note" className="fl-notice fl-notice--error fl-notice--compact">
                     Idade máxima permitida: 80 anos.
                   </div>
                 )}
 
                 {/* Responsável Legal (ECA Art. 17) */}
                 {isMenorIdade && (
-                  <div className="p-3 rounded-xl bg-[#EBF3ED]/80 border border-[#56725a]/30 space-y-2 text-[11px]">
-                    <div className="flex items-start gap-1.5 font-bold text-[#1f2a22]">
-                      <HeartHandshake size={15} className="text-[#294D33] shrink-0 mt-0.5" />
+                  <div className="p-4 rounded-card bg-[#F1F5F0] border border-[#D3DFD4] space-y-2.5 text-[12.5px] fl-rise">
+                    <div className="flex items-start gap-1.5 font-fraunces text-[15px] font-normal text-[#1F3A27]">
                       <span>Autorização do Responsável (ECA Art. 17 · {idade} anos)</span>
                     </div>
-                    <div className="flex items-start gap-1.5 bg-white/80 p-2 rounded-lg text-[10px]">
-                      <Lock size={12} className="text-[#294D33] shrink-0 mt-0.5" />
+                    <div className="fl-notice fl-notice--privacy fl-notice--compact">
                       <span>Sigilo protegido: o responsável autoriza o uso, mas não acessa suas conversas.</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -973,7 +954,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                         placeholder="Nome do responsável *"
                         value={formCadastro.responsavelNome}
                         onChange={handleCadastroChange}
-                        className="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-[11px]"
+                        className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#DCD2CD] bg-[#FFFDFC] text-[13px] focus:outline-none focus:border-[#294D33] focus:shadow-[0_0_0_4px_rgba(41,77,51,.12)]"
                       />
                       <input
                         name="responsavelCpf"
@@ -982,13 +963,13 @@ export default function LoginScreen({ initialMode = 'login' }) {
                         placeholder="CPF responsável *"
                         value={formCadastro.responsavelCpf}
                         onChange={handleCadastroChange}
-                        className="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-[11px]"
+                        className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#DCD2CD] bg-[#FFFDFC] text-[13px] focus:outline-none focus:border-[#294D33] focus:shadow-[0_0_0_4px_rgba(41,77,51,.12)]"
                       />
                       <select
                         name="responsavelParentesco"
                         value={formCadastro.responsavelParentesco}
                         onChange={handleCadastroChange}
-                        className="px-2 py-1.5 rounded-lg border border-stone-200 bg-white text-[11px]"
+                        className="w-full min-h-[40px] px-2.5 rounded-[8px] border border-[#DCD2CD] bg-[#FFFDFC] text-[13px] focus:outline-none focus:border-[#294D33] focus:shadow-[0_0_0_4px_rgba(41,77,51,.12)]"
                       >
                         <option value="Mãe">Mãe</option>
                         <option value="Pai">Pai</option>
@@ -1002,18 +983,18 @@ export default function LoginScreen({ initialMode = 'login' }) {
                         placeholder="WhatsApp (OTP) *"
                         value={formCadastro.responsavelTelefone}
                         onChange={handleCadastroChange}
-                        className="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-[11px]"
+                        className="w-full min-h-[40px] px-3 rounded-[8px] border border-[#DCD2CD] bg-[#FFFDFC] text-[13px] focus:outline-none focus:border-[#294D33] focus:shadow-[0_0_0_4px_rgba(41,77,51,.12)]"
                       />
                     </div>
                     <div className="flex items-center justify-between pt-0.5">
                       <button
                         type="button"
                         onClick={() => setMostrarAjudaVulnerabilidade((v) => !v)}
-                        className="text-[10px] font-bold text-[#294D33] underline cursor-pointer"
+                        className="text-[12px] font-semibold text-[#294D33] underline decoration-[#294D33]/30 underline-offset-4 hover:decoration-[#294D33] cursor-pointer"
                       >
                         Sem apoio familiar? Ver canais
                       </button>
-                      <label className="inline-flex items-center gap-1 text-[10px] cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 text-[12px] cursor-pointer">
                         <input
                           name="consentimentoResponsavel"
                           type="checkbox"
@@ -1024,7 +1005,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                       </label>
                     </div>
                     {mostrarAjudaVulnerabilidade && (
-                      <div className="p-2 rounded-lg bg-amber-50 border border-amber-200 text-[10px] text-amber-950">
+                      <div className="fl-notice fl-notice--care fl-notice--compact">
                         Canais sigilosos: <strong>Disque 100</strong> • <strong>Ligue 180</strong> • <strong>CRAS / UBS</strong>.
                       </div>
                     )}
@@ -1032,7 +1013,7 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 )}
 
                 <div>
-                  <label htmlFor="cad-senha" className="block text-[11px] font-semibold text-gray-700 mb-0.5">
+                  <label htmlFor="cad-senha" className="block text-[12.5px] font-semibold text-[#3A3537] mb-1">
                     Senha segura
                   </label>
                   <input
@@ -1048,18 +1029,18 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 </div>
 
                 {erroCadastro && (
-                  <div className="p-2 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-800 font-medium">
+                  <div role="alert" className="fl-notice fl-notice--error fl-notice--compact">
                     {erroCadastro}
                   </div>
                 )}
 
-                <label className="flex items-start gap-2 text-[10.5px] text-stone-600 cursor-pointer">
+                <label className="flex items-start gap-2.5 text-[12px] leading-relaxed text-[#5A5254] cursor-pointer">
                   <input
                     name="termoAceito"
                     type="checkbox"
                     checked={formCadastro.termoAceito}
                     onChange={handleCadastroChange}
-                    className="mt-0.5 rounded border-stone-300 text-[#56725a]"
+                    className="mt-0.5 w-4 h-4 shrink-0 rounded border-[#CBBEB8]"
                   />
                   <span>
                     Concordo com os Termos de Privacidade (LGPD) e sigilo Florável. Emergências: CVV 188 / SAMU 192.
@@ -1069,10 +1050,9 @@ export default function LoginScreen({ initialMode = 'login' }) {
                 <button
                   type="submit"
                   disabled={carregandoCadastro || isIdadeAbaixoMinimo || isIdadeAcimaMaximo || bloqueadoEspacoSeguro}
-                  className="w-full py-2.5 text-xs sm:text-sm rounded-xl bg-[#56725a] hover:bg-[#465e4a] disabled:opacity-50 text-white font-bold shadow-md shadow-[#56725a]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="fl-btn fl-btn--primary fl-btn--block"
                 >
                   <span>{carregandoCadastro ? 'Preparando acesso...' : `Criar conta (${papelLabel})`}</span>
-                  <ExternalLink size={14} />
                 </button>
               </form>
 
@@ -1088,28 +1068,19 @@ export default function LoginScreen({ initialMode = 'login' }) {
               </p>
             </div>
           )}
+          </div>
         </div>
       </div>
 
       {/* ================================================================= */}
-      {/* COLUNA DA IMAGEM COM FLORES (Desliza suavemente para a esquerda)  */}
+      {/* COLUNA DA IMAGEM COM FLORES (Fixa à direita)                      */}
       {/* ================================================================= */}
-      <div
-        className={`hidden lg:block lg:w-1/2 lg:h-dvh lg:absolute lg:top-0 lg:right-0 z-10 overflow-hidden transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isCadastro ? 'lg:-translate-x-full' : 'lg:translate-x-0'
-        }`}
-      >
+      <div className="hidden lg:block lg:w-1/2 lg:h-dvh lg:absolute lg:top-0 lg:right-0 z-10 overflow-hidden">
         <img src={LOGIN_IMAGE} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div
-          className={`absolute inset-0 transition-opacity duration-500 ${
-            isCadastro
-              ? 'bg-gradient-to-l from-[#faf8f4]/30 via-transparent to-black/15'
-              : 'bg-gradient-to-r from-[#faf8f4]/30 via-transparent to-black/15'
-          }`}
-        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#faf8f4]/30 via-transparent to-black/15" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
 
-        <div className="absolute bottom-8 inset-x-8 p-6 rounded-3xl bg-white/85 backdrop-blur-md border border-white/60 shadow-lg text-[#1f2a22]">
+        <div className="absolute bottom-8 inset-x-8 p-6 rounded-[18px] bg-[#FFFDFC]/90 backdrop-blur-md border border-white/60 shadow-[0_2px_6px_rgba(43,40,41,.08),0_24px_48px_-20px_rgba(0,0,0,.35)] text-[#1f2a22] fl-rise">
           <p className="font-serif text-lg font-semibold leading-snug">
             {isCadastro
               ? '“Você não precisa dar conta de tudo sozinha. Floresça no seu tempo.”'
@@ -1128,13 +1099,13 @@ export default function LoginScreen({ initialMode = 'login' }) {
             role="dialog"
             aria-modal="true"
             aria-label="Recuperação de senha"
-            className="relative w-full max-w-md bg-[#FCF7F9] rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-[#E8A9BB]/60 text-left"
+            className="relative w-full max-w-md bg-[#FCF7F9] rounded-[20px] p-6 sm:p-8 shadow-[0_2px_6px_rgba(43,40,41,.06),0_28px_56px_-24px_rgba(31,58,39,.4)] border border-[#EADFDA] text-left animate-scaleUp"
           >
             <button
               type="button"
               aria-label="Fechar recuperação de senha"
               onClick={() => setShowForgotModal(false)}
-              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-full transition cursor-pointer"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -1160,13 +1131,13 @@ export default function LoginScreen({ initialMode = 'login' }) {
             role="dialog"
             aria-modal="true"
             aria-label="Confirmação de e-mail"
-            className="relative w-full max-w-md bg-[#FCF7F9] rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-[#E8A9BB]/60 text-left"
+            className="relative w-full max-w-md bg-[#FCF7F9] rounded-[20px] p-6 sm:p-8 shadow-[0_2px_6px_rgba(43,40,41,.06),0_28px_56px_-24px_rgba(31,58,39,.4)] border border-[#EADFDA] text-left animate-scaleUp"
           >
             <button
               type="button"
               aria-label="Fechar confirmação de e-mail"
               onClick={() => setPendingConfirmation(null)}
-              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-full transition cursor-pointer"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition cursor-pointer"
             >
               <X size={20} />
             </button>

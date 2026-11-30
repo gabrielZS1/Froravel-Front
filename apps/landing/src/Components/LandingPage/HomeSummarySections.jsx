@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Plus, Minus, Quote } from "lucide-react";
+import { ArrowRight, Plus, Minus } from 'lucide-react';
 
 /**
  * Bloco 2 da Nova Home: Contexto breve e humano sobre a necessidade do cuidado materno.
@@ -77,6 +77,8 @@ export function ComoAjudaPreviewSection() {
       to: "/explorar",
       cta: "Explorar ferramentas",
       bg: "bg-[#F4DDE5]",
+      image: "/img/hero-woman-serene.jpg",
+      overlayGradient: "from-[#F4DDE5]/90 via-[#F4DDE5]/72 to-[#F4DDE5]/45",
       text: "text-[#294D33]",
       subText: "text-[#3A443E]",
       pillBg: "bg-white/75 text-[#294D33] border-[#294D33]/10",
@@ -92,6 +94,8 @@ export function ComoAjudaPreviewSection() {
       to: "/explorar",
       cta: "Ver como funciona",
       bg: "bg-[#EBF1ED]",
+      image: "/img/variasMaes.jpg",
+      overlayGradient: "from-[#EBF1ED]/90 via-[#EBF1ED]/72 to-[#EBF1ED]/45",
       text: "text-[#294D33]",
       subText: "text-[#3A443E]",
       pillBg: "bg-white/80 text-[#294D33] border-[#294D33]/10",
@@ -102,11 +106,13 @@ export function ComoAjudaPreviewSection() {
       shortTitle: "Rede Clínica",
       tag: "Clínica Social",
       title: "Rede de Psicólogas Perinatais",
-      desc: "Atendimento online com profissionais verificadas pelo CRP e vagas sociais acessíveis a partir de R$ 40, viabilizadas por cuidado solidário.",
-      features: ["CRP Verificado", "Vagas a R$ 40", "Atendimento Online"],
+      desc: "Atendimento online com profissionais verificadas pelo CRP e condições definidas diretamente por cada psicóloga.",
+      features: ["CRP Verificado", "Escuta Especializada", "Atendimento Online"],
       to: "/profissionais",
       cta: "Conhecer a rede",
       bg: "bg-[#294D33]",
+      image: "/img/dra-mariana-psicologa.jpg",
+      overlayGradient: "from-[#294D33]/92 via-[#294D33]/75 to-[#294D33]/50",
       text: "text-[#FCF7F9]",
       subText: "text-[#E6EFE9]/85",
       pillBg: "bg-white/10 text-[#FCF7F9] border-white/15",
@@ -130,7 +136,7 @@ export function ComoAjudaPreviewSection() {
 
           <Link
             to="/explorar"
-            className="inline-flex items-center gap-2 rounded-full border border-[#294D33]/25 bg-white hover:bg-[#F4DDE5]/50 text-[#294D33] px-5 py-2.5 text-sm font-semibold transition shrink-0 self-start md:self-auto"
+            className="inline-flex items-center gap-2 rounded-control border border-[#294D33]/25 bg-white hover:bg-[#F4DDE5]/50 text-[#294D33] px-5 py-2.5 text-sm font-semibold transition shrink-0 self-start md:self-auto"
           >
             <span>Explorar todos os recursos</span>
             <ArrowRight size={15} />
@@ -163,6 +169,18 @@ export function ComoAjudaPreviewSection() {
                 aria-expanded={isActive}
                 className={`relative rounded-[1.75rem] ${item.bg} ${item.text} transition-[flex-grow,flex-basis] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden cursor-pointer text-left ${flexClass}`}
               >
+                {/* Imagem de fundo sutil (quase transparente) preservando a cor predominante */}
+                <img
+                  src={item.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.35] pointer-events-none select-none transition-transform duration-700"
+                />
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 bg-gradient-to-r ${item.overlayGradient} pointer-events-none`}
+                />
+
                 {/* Botão + / - fixo no topo direito */}
                 <span
                   className={`absolute top-7 right-7 z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${item.iconBtnClass}`}
@@ -173,12 +191,12 @@ export function ComoAjudaPreviewSection() {
 
                 {/* Estado recolhido (quando mouse não está ou outro card está aberto): título vertical + tag */}
                 <div
-                  className={`absolute inset-0 p-8 flex flex-col justify-between transition-opacity duration-300 ease-out ${
+                  className={`relative z-10 h-full p-8 flex flex-col justify-between transition-opacity duration-300 ease-out ${
                     isActive ? "opacity-0 pointer-events-none delay-0" : "opacity-100 delay-150"
                   }`}
                 >
                   <span
-                    className={`self-start px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                    className={`self-start px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider border ${
                       item.pillBg
                     } ${activeIdx === null ? "opacity-100" : "opacity-0"} transition-opacity duration-300`}
                   >
@@ -192,7 +210,7 @@ export function ComoAjudaPreviewSection() {
 
                 {/* Estado expandido: largura interna fixa para zero esticamento/reflow de letras */}
                 <div
-                  className={`absolute inset-y-0 left-0 w-[490px] xl:w-[540px] p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute inset-y-0 left-0 z-10 w-[490px] xl:w-[540px] p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isActive
                       ? "opacity-100 translate-y-0 delay-150"
                       : "opacity-0 translate-y-2 pointer-events-none delay-0"
@@ -200,7 +218,7 @@ export function ComoAjudaPreviewSection() {
                 >
                   <div>
                     <span
-                      className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${item.pillBg}`}
+                      className={`inline-block px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border ${item.pillBg}`}
                     >
                       {item.tag}
                     </span>
@@ -220,7 +238,7 @@ export function ComoAjudaPreviewSection() {
                       {item.features.map((feat) => (
                         <span
                           key={feat}
-                          className={`px-3 py-1 rounded-full text-xs font-medium border ${item.pillBg}`}
+                          className={`px-3 py-1 rounded-md text-xs font-medium border ${item.pillBg}`}
                         >
                           {feat}
                         </span>
@@ -231,7 +249,7 @@ export function ComoAjudaPreviewSection() {
                       <Link
                         to={item.to}
                         onClick={(e) => e.stopPropagation()}
-                        className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${item.ctaClass}`}
+                        className={`inline-flex items-center gap-2 rounded-control px-6 py-3 text-sm font-semibold transition-all duration-300 ${item.ctaClass}`}
                       >
                         <span>{item.cta}</span>
                         <ArrowRight size={15} />
@@ -252,9 +270,19 @@ export function ComoAjudaPreviewSection() {
               <div
                 key={item.title}
                 onClick={() => setMobileIdx((prev) => (prev === idx ? -1 : idx))}
-                className={`rounded-[1.5rem] ${item.bg} ${item.text} p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] text-left cursor-pointer`}
+                className={`relative overflow-hidden rounded-[1.5rem] ${item.bg} ${item.text} p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] text-left cursor-pointer`}
               >
-                <div className="flex items-center justify-between gap-4">
+                <img
+                  src={item.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.32] pointer-events-none select-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 bg-gradient-to-r ${item.overlayGradient} pointer-events-none`}
+                />
+                <div className="relative z-10 flex items-center justify-between gap-4">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-widest opacity-80 block mb-1">
                       {item.tag}
@@ -267,7 +295,7 @@ export function ComoAjudaPreviewSection() {
                 </div>
 
                 {isActive && (
-                  <div className="mt-4 space-y-4">
+                  <div className="relative z-10 mt-4 space-y-4">
                     <p className={`text-sm leading-relaxed font-sans ${item.subText}`}>
                       {item.desc}
                     </p>
@@ -275,7 +303,7 @@ export function ComoAjudaPreviewSection() {
                       {item.features.map((feat) => (
                         <span
                           key={feat}
-                          className={`px-3 py-1 rounded-full text-xs font-medium border ${item.pillBg}`}
+                          className={`px-3 py-1 rounded-md text-xs font-medium border ${item.pillBg}`}
                         >
                           {feat}
                         </span>
@@ -284,7 +312,7 @@ export function ComoAjudaPreviewSection() {
                     <Link
                       to={item.to}
                       onClick={(e) => e.stopPropagation()}
-                      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${item.ctaClass}`}
+                      className={`inline-flex items-center gap-2 rounded-control px-5 py-2.5 text-sm font-semibold transition ${item.ctaClass}`}
                     >
                       <span>{item.cta}</span>
                       <ArrowRight size={14} />
@@ -333,23 +361,17 @@ export function ConviteFinalSection() {
 
   return (
     <section className="py-20 sm:py-28 bg-[#294D33] text-[#FCF7F9] relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#E8A9BB]/15 blur-[120px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-12 text-center space-y-14">
         {/* 3 Cards de Depoimentos com alta legibilidade */}
         <div className="space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:items-start text-left">
             {depoimentos.map((dep) => (
               <article
                 key={dep.nome}
-                className="rounded-2xl bg-white/10 border border-white/15 p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:bg-white/15"
+                className="rounded-[18px] bg-[#FBF6F2]/[0.06] border border-[#FBF6F2]/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_18px_40px_-28px_rgba(0,0,0,.5)] p-7 sm:p-8 flex flex-col justify-between gap-7 md:even:mt-10"
               >
-                <div className="space-y-3">
-                  <Quote size={20} className="text-[#E8A9BB]" />
-                  <p className="font-serif italic text-base sm:text-lg text-[#FCF7F9] leading-relaxed">
+                <div>
+                  <p className="font-serif italic text-[17px] sm:text-[19px] text-[#FCF7F9] leading-[1.55] tracking-[-0.005em]">
                     {dep.quote}
                   </p>
                 </div>
@@ -368,7 +390,7 @@ export function ConviteFinalSection() {
                     <p className="text-sm font-semibold text-[#FCF7F9] font-sans">
                       {dep.nome}
                     </p>
-                    <p className="text-xs sm:text-sm text-[#E8A9BB] font-sans">
+                    <p className="text-[13px] sm:text-sm text-[#F0C2CF] font-sans">
                       {dep.detalhe}
                     </p>
                   </div>
@@ -380,10 +402,10 @@ export function ConviteFinalSection() {
           <div>
             <Link
               to="/impacto"
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 hover:bg-white hover:text-[#294D33] text-[#FCF7F9] px-7 py-3 text-sm font-semibold transition-all duration-300"
+              className="fl-btn fl-btn--on-dark group"
             >
               <span>Ler mais depoimentos</span>
-              <ArrowRight size={16} />
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
             </Link>
           </div>
         </div>
@@ -402,15 +424,15 @@ export function ConviteFinalSection() {
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/cadastro"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E8A9BB] text-[#1F3224] hover:bg-[#F4DDE5] px-8 py-4 text-base font-bold transition shadow-lg"
+              className="fl-btn fl-btn--blush fl-btn--lg w-full sm:w-auto group"
             >
               <span>Começar minha jornada gratuita</span>
-              <ArrowRight size={18} />
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
             </Link>
 
             <Link
               to="/explorar"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-white px-7 py-4 text-base font-semibold transition"
+              className="fl-btn fl-btn--on-dark fl-btn--lg w-full sm:w-auto"
             >
               <span>Explorar caminhos</span>
             </Link>

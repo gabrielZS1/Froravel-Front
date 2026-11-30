@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { ShieldAlert, X, AlertTriangle, Heart, CheckCircle2, Lock, UserCheck } from 'lucide-react';
+import { X, Heart, CheckCircle2, UserCheck } from 'lucide-react';
 
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
@@ -126,9 +126,6 @@ export default function DenunciaModal({
       >
         <div className="flex items-center justify-between pb-4 border-b border-stone-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
-              <ShieldAlert size={22} />
-            </div>
             <div>
               <h3 className="text-xl font-fraunces font-bold text-stone-900">Canal Seguro de Denúncia</h3>
               <p className="text-xs text-stone-500">Espaço confidencial para sua proteção</p>
@@ -165,7 +162,7 @@ export default function DenunciaModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="w-full py-3.5 px-6 rounded-full bg-[#294D33] text-white font-bold hover:bg-[#1f3c27] transition shadow-xs"
+                className="fl-depth w-full py-3.5 px-6 rounded-control bg-[#294D33] text-white font-bold hover:bg-[#1f3c27] transition "
               >
                 Entendido e fechar
               </button>
@@ -173,8 +170,7 @@ export default function DenunciaModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div className="p-3 bg-red-50/70 border border-red-100 rounded-2xl flex items-start gap-2.5 text-xs text-red-800 leading-relaxed">
-              <AlertTriangle size={18} className="shrink-0 text-red-600 mt-0.5" />
+            <div role="note" className="fl-notice fl-notice--error">
               <span>
                 Você tem o direito inegociável de ser respeitada. Comentários preconceituosos, ofensas ou xingamentos resultam em banimento imediato da conta infratora.
               </span>
@@ -282,15 +278,14 @@ export default function DenunciaModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="flex-1 py-3 rounded-full border border-stone-200 text-stone-700 text-sm font-bold hover:bg-stone-50 transition"
+                className="flex-1 py-3 rounded-control border border-stone-200 text-stone-700 text-sm font-bold hover:bg-stone-50 transition"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="flex-1 py-3 rounded-full bg-red-600 text-white text-sm font-bold hover:bg-red-700 transition shadow-sm flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-control bg-red-600 text-white text-sm font-bold hover:bg-red-700 transition shadow-sm flex items-center justify-center gap-2"
               >
-                <Lock size={15} />
                 Enviar denúncia segura
               </button>
             </div>

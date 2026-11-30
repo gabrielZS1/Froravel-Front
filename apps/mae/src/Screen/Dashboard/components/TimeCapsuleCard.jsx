@@ -1,6 +1,6 @@
 // src/Screen/Dashboard/components/TimeCapsuleCard.jsx
 // Cápsula do tempo: resumo da carta guardada e acesso ao modal para escrever ou abrir.
-import { Lock, PenLine } from 'lucide-react';
+import { PenLine } from 'lucide-react';
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCF7F9]';
@@ -46,7 +46,7 @@ export default function TimeCapsuleCard({ onWriteLetter, onViewCapsule }) {
           <button
             type="button"
             onClick={onWriteLetter}
-            className={`inline-flex items-center gap-2 rounded-md bg-[#294D33] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
+            className={`fl-depth inline-flex items-center gap-2 rounded-md bg-[#294D33] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
           >
             <PenLine size={15} strokeWidth={1.75} aria-hidden="true" />
             Escrever nova carta
@@ -57,7 +57,6 @@ export default function TimeCapsuleCard({ onWriteLetter, onViewCapsule }) {
             onClick={onViewCapsule}
             className={`inline-flex items-center gap-1.5 text-[14px] font-medium text-[#294D33] underline decoration-[#294D33]/30 underline-offset-4 hover:decoration-[#294D33] rounded-sm cursor-pointer ${focusRing}`}
           >
-            <Lock size={14} strokeWidth={1.75} aria-hidden="true" />
             Ver cápsula
           </button>
         </div>

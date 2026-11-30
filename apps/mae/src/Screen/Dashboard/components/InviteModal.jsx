@@ -1,19 +1,7 @@
 // src/Screen/Dashboard/components/InviteModal.jsx
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  X,
-  Copy,
-  Check,
-  HeartHandshake,
-  MessageCircle,
-  Gift,
-  Sparkles,
-  UserPlus,
-  Send,
-  Phone,
-  ArrowRight,
-} from 'lucide-react';
+import { X, Copy, Check, MessageCircle, Gift, Flower2, UserPlus, Send, Phone } from 'lucide-react';
 
 export default function InviteModal({
   isOpen,
@@ -27,7 +15,7 @@ export default function InviteModal({
   const [friendName, setFriendName] = useState("");
   const [friendContact, setFriendContact] = useState("");
   const [customMessage, setCustomMessage] = useState(
-    "Oi querida! Lembrei de você com carinho. O Florável tem sido meu respiro nessa montanha-russa da maternidade. Quero te convidar para conhecer nosso espaço de acolhimento 🌸"
+    "Oi querida! Lembrei de você com carinho. O Florável tem sido meu respiro nessa montanha-russa da maternidade. Quero te convidar para conhecer nosso espaço de acolhimento."
   );
   const [step, setStep] = useState("form"); // 'form' | 'success'
   const [lastInvited, setLastInvited] = useState(null);
@@ -128,12 +116,11 @@ export default function InviteModal({
 
         {/* CABEÇALHO */}
         <div className="flex items-center gap-3.5 mb-5 pr-8">
-          <div className="w-12 h-12 rounded-2xl bg-[#F4DDE5] text-[#294D33] flex items-center justify-center text-xl shrink-0 shadow-xs">
-            🌸
+          <div className="w-12 h-12 rounded-2xl bg-[#F4DDE5] text-[#294D33] flex items-center justify-center shrink-0 shadow-xs">
+            <Flower2 size={22} className="text-[#A8435F]" />
           </div>
           <div>
             <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#294D33] uppercase tracking-wider bg-[#EBF3ED] px-2.5 py-0.5 rounded-full mb-0.5">
-              <Sparkles size={11} className="text-amber-500" />
               Mãe Apoia Mãe
             </div>
             <h3 id="modal-title" className="text-2xl font-fraunces font-bold text-[#2B2829] leading-tight">
@@ -151,8 +138,9 @@ export default function InviteModal({
               <p className="text-xs text-stone-600">A mãe indicada ganha acesso acolhedor imediato</p>
             </div>
           </div>
-          <span className="text-xs font-bold bg-white text-[#294D33] px-3 py-1 rounded-full shadow-2xs border border-[#294D33]/10 tabular-nums">
-            Saldo: {flowersCount} 🌸
+          <span className="text-xs font-bold bg-white text-[#294D33] px-3 py-1 rounded-md shadow-2xs border border-[#294D33]/10 tabular-nums inline-flex items-center gap-1">
+            <span>Saldo: {flowersCount}</span>
+            <Flower2 size={13} className="text-[#A8435F]" />
           </span>
         </div>
 
@@ -203,7 +191,7 @@ export default function InviteModal({
             {/* BOTÃO PRINCIPAL: CONFIRMAR INDICAÇÃO */}
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-[#294D33] hover:bg-[#1f3c27] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
+              className="fl-depth w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-[#294D33] hover:bg-[#1f3c27] text-white font-bold text-sm   transition-all active:scale-[0.98] cursor-pointer"
             >
               <Send size={16} />
               <span>Concluir Indicação (+3 Flores Solidárias)</span>
@@ -260,7 +248,7 @@ export default function InviteModal({
 
             <div className="p-3 bg-[#FCF7F9] rounded-2xl border border-[#E8A9BB]/40 flex items-center justify-between text-xs font-medium text-[#294D33]">
               <span>Novo saldo acumulado:</span>
-              <span className="font-bold text-base">{flowersCount} 🌸</span>
+              <span className="font-bold text-base inline-flex items-center gap-1">{flowersCount} <Flower2 size={15} className="text-[#A8435F]" /></span>
             </div>
 
             <div className="space-y-2 pt-2">
@@ -292,7 +280,6 @@ export default function InviteModal({
         {invitedList.length > 0 && (
           <div className="mt-6 pt-5 border-t border-stone-100">
             <h5 className="text-xs font-bold uppercase tracking-wider text-stone-400 mb-3 flex items-center gap-1.5">
-              <HeartHandshake size={14} className="text-[#6E9473]" />
               Mães que você já acolheu ({invitedList.length})
             </h5>
             <div className="space-y-2 max-h-36 overflow-y-auto pr-1">
@@ -305,7 +292,7 @@ export default function InviteModal({
                     <p className="font-bold text-[#2B2829] truncate">{inv.name}</p>
                     <p className="text-[11px] text-stone-500">{inv.contact} · {inv.date}</p>
                   </div>
-                  <span className="shrink-0 text-[11px] font-bold text-[#294D33] bg-[#EBF3ED] px-2 py-0.5 rounded-full ml-2">
+                  <span className="shrink-0 text-[11px] font-bold text-[#294D33] bg-[#EBF3ED] px-2 py-0.5 rounded-md ml-2">
                     {inv.status}
                   </span>
                 </div>

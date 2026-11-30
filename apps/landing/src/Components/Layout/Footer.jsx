@@ -1,8 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { X, ShieldCheck, FileText, HeartHandshake, Award } from "lucide-react";
+import { X, ShieldCheck, FileText, HeartHandshake, Award, Smartphone, ExternalLink } from "lucide-react";
 import FloravelLogo from "../Common/FloravelLogo";
 import { APP_LINKS } from "../../utils/appLinks";
+
+let landingInstallPrompt = null;
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    landingInstallPrompt = e;
+  });
+}
 
 const redes = [
   { 
@@ -13,11 +21,6 @@ const redes = [
   { 
     nome: "LinkedIn", 
     href: "https://www.linkedin.com/company/flor%C3%A1vel/",
-    target: "_blank"
-  },
-  { 
-    nome: "WhatsApp", 
-    href: "https://api.whatsapp.com/send?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Flor%C3%A1vel.",
     target: "_blank"
   },
 ];
@@ -80,6 +83,17 @@ export default function Footer() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [activeLegalModal, setActiveLegalModal] = useState(null);
+  const [showPwaModal, setShowPwaModal] = useState(false);
+
+  const handleInstallPwa = async () => {
+    if (landingInstallPrompt) {
+      landingInstallPrompt.prompt();
+      await landingInstallPrompt.userChoice;
+      landingInstallPrompt = null;
+      return;
+    }
+    setShowPwaModal(true);
+  };
 
   const goTo = (id) => (e) => {
     e.preventDefault();
@@ -111,9 +125,19 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={r.nome}
                   title={r.nome}
-                  className="w-8 h-8 rounded-full bg-[#F4DDE5] text-[#294D33] flex items-center justify-center text-xs font-bold hover:bg-[#294D33] hover:text-[#FCF7F9] transition-colors"
+                  className="w-9 h-9 rounded-full bg-[#F4DDE5] text-[#294D33] flex items-center justify-center hover:bg-[#294D33] hover:text-[#FCF7F9] transition-colors"
                 >
-                  {r.nome[0]}
+                  {r.nome === "Instagram" ? (
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  ) : (
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  )}
                 </a>
               ))}
             </div>
@@ -152,7 +176,7 @@ export default function Footer() {
                       className="text-[#516B55] hover:text-[#294D33] transition-colors flex items-center gap-1.5"
                     >
                       <span>{item.label}</span>
-                      <span className="text-[10px] text-emerald-800 font-semibold">↗</span>
+                      <span className="text-[12px] text-emerald-800 font-semibold" aria-hidden="true">→</span>
                     </a>
                   ) : (
                     <Link
@@ -210,9 +234,38 @@ export default function Footer() {
                 </button>
               </li>
             </ul>
-            <div className="pt-2 text-xs text-[#516B55]">
+            <div className="pt-2 text-xs text-[#516B55] space-y-1">
               <p className="font-semibold text-[#294D33]">Em crise emocional?</p>
               <p>Ligue 188 (CVV - 24h gratuito)</p>
+            </div>
+
+            <div className="pt-3 border-t border-[#E8A9BB]/25 space-y-2 text-xs sm:text-sm">
+              <button
+                type="button"
+                onClick={handleInstallPwa}
+                className="w-full text-left text-[#294D33] font-semibold hover:text-[#1F3A27] transition-colors flex items-center gap-2 cursor-pointer"
+              >
+                <Smartphone size={14} aria-hidden="true" />
+                <span>Baixar Aplicativo (PWA)</span>
+              </button>
+              <a
+                href="https://linktr.ee/floraveloficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#516B55] hover:text-[#294D33] transition-colors flex items-center gap-1.5"
+              >
+                <span>Linktree Florável</span>
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/floravelprojeto/Froravel-Front"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#516B55] hover:text-[#294D33] transition-colors flex items-center gap-1.5"
+              >
+                <span>GitHub (Frontend)</span>
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -240,7 +293,7 @@ export default function Footer() {
           >
             <button
               onClick={() => setActiveLegalModal(null)}
-              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-full transition cursor-pointer"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -262,10 +315,66 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => setActiveLegalModal(null)}
-                className="py-2.5 px-6 rounded-full bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
+                className="fl-depth py-2.5 px-6 rounded-control bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
               >
                 Fechar
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Modal de Instalação do Aplicativo PWA */}
+      {showPwaModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#294D33]/40 backdrop-blur-xs animate-fadeIn"
+          onClick={() => setShowPwaModal(false)}
+        >
+          <div
+            className="relative w-full max-w-md bg-[#FCF7F9] rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-[#E8A9BB]/60 text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowPwaModal(false)}
+              aria-label="Fechar"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition cursor-pointer"
+            >
+              <X size={20} />
+            </button>
+
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#294D33]">
+              Aplicativo Florável (PWA)
+            </span>
+            <h3 className="font-serif text-2xl font-normal text-[#294D33] mt-1 mb-3">
+              Instale no seu celular
+            </h3>
+            <p className="text-xs sm:text-sm text-[#3A443E] leading-relaxed mb-4">
+              O Espaço da Mãe funciona como aplicativo direto no seu aparelho, sem precisar da loja de apps:
+            </p>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#3A443E] mb-6 list-disc pl-5">
+              <li>
+                <strong>Android (Chrome/Edge):</strong> abra o Espaço da Mãe, toque no menu <strong>⋮</strong> e escolha <strong>Instalar aplicativo</strong>.
+              </li>
+              <li>
+                <strong>iPhone/iPad (Safari):</strong> toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.
+              </li>
+            </ul>
+
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E8A9BB]/30">
+              <button
+                type="button"
+                onClick={() => setShowPwaModal(false)}
+                className="py-2.5 px-4 rounded-control text-xs font-semibold text-[#516B55] hover:bg-[#F4DDE5]/50 transition cursor-pointer"
+              >
+                Fechar
+              </button>
+              <a
+                href={APP_LINKS.mae}
+                className="fl-depth py-2.5 px-5 rounded-control bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27] transition inline-flex items-center gap-1.5"
+              >
+                <span>Abrir Espaço da Mãe</span>
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

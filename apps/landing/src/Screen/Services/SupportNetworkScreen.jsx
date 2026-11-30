@@ -1,22 +1,6 @@
 // src/Screen/Services/SupportNetworkScreen.jsx
 import React, { useState, useMemo } from "react";
-import {
-  HeartHandshake,
-  Search,
-  Video,
-  ArrowLeft,
-  Calendar,
-  Clock,
-  CheckCircle,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  Users,
-  SearchX,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2,
-} from "lucide-react";
+import { Video, ArrowLeft, Clock, CheckCircle, ChevronLeft, ChevronRight, Loader2, SearchX } from 'lucide-react';
 
 import FilterToolbar from "./FilterToolbar";
 import PsychologistCard from "./PsychologistCard";
@@ -321,7 +305,7 @@ export default function SupportNetworkScreen({
             {profEmFoco.tags && (
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {profEmFoco.tags.map((t) => (
-                  <span key={t} className="px-2.5 py-0.5 rounded-full text-xs bg-[#FCF7F9] text-[#294D33] border border-[#E8A9BB]/40 font-medium">
+                  <span key={t} className="px-2.5 py-0.5 rounded-md text-xs bg-[#FCF7F9] text-[#294D33] border border-[#E8A9BB]/40 font-medium">
                     {t}
                   </span>
                 ))}
@@ -353,9 +337,7 @@ export default function SupportNetworkScreen({
           <div className="lg:col-span-3 bg-white border border-stone-100 rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
             {isConfirmed ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-16 animate-fadeIn">
-                <div className="w-20 h-20 rounded-full bg-[#DEF7EC] text-[#03543F] flex items-center justify-center mb-6 animate-bounce">
-                  <CheckCircle size={40} />
-                </div>
+                <span className="fl-done-mark mb-6 w-14 h-14" aria-hidden="true" />
                 <h3 
                   className="text-2xl font-bold text-[#294D33] mb-2"
                   style={{ fontFamily: "'Fraunces', serif" }}
@@ -412,7 +394,7 @@ export default function SupportNetworkScreen({
                         key={hora}
                         type="button"
                         onClick={() => setSelectedTime(hora)}
-                        className={`flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-bold transition cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-4 py-2 rounded-control border text-xs font-bold transition cursor-pointer ${
                           selectedTime === hora
                             ? "border-[#294D33] bg-[#294D33] text-white shadow-sm"
                             : "border-stone-200 text-stone-700 hover:border-[#E8A9BB] hover:bg-[#FCF7F9]"
@@ -428,7 +410,7 @@ export default function SupportNetworkScreen({
                     type="button"
                     onClick={handleConfirmarAgendamento}
                     disabled={!selectedTime || isBooking}
-                    className={`w-full py-3.5 rounded-full text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
+                    className={`w-full py-3.5 rounded-control text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
                       !selectedTime
                         ? "bg-stone-200 text-stone-400 cursor-not-allowed"
                         : isBooking
@@ -467,7 +449,6 @@ export default function SupportNetworkScreen({
       {/* ========================================================= */}
       <header className="mb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FCE7F0] text-[#294D33] text-xs font-bold uppercase tracking-wider mb-3 border border-[#E8A9BB]/40 shadow-2xs">
-          <HeartHandshake size={15} className="text-[#294D33]" aria-hidden="true" />
           <span>Escuta que acolhe mães</span>
         </div>
 
@@ -550,7 +531,7 @@ export default function SupportNetworkScreen({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-6 py-2.5 rounded-full bg-[#294D33] hover:bg-[#1e3c27] text-white text-xs font-bold transition shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33]"
+              className="fl-depth px-6 py-2.5 rounded-control bg-[#294D33] hover:bg-[#1e3c27] text-white text-xs font-bold transition  cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33]"
             >
               Limpar todos os filtros
             </button>

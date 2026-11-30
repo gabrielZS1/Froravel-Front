@@ -1,18 +1,5 @@
 import { useState, useId, useRef, useEffect, useCallback } from "react";
-import {
-  Building2,
-  Users,
-  Bell,
-  CheckCircle2,
-  AlertCircle,
-  AlertTriangle,
-  ShieldCheck,
-  Save,
-  Sparkles,
-  RefreshCw,
-  Info,
-  LogIn,
-} from "lucide-react";
+import { Building2, Users, Bell, CheckCircle2, Save, RefreshCw, LogIn } from 'lucide-react';
 import {
   obterEmpresaAtual,
   atualizarEmpresa,
@@ -233,7 +220,7 @@ export default function SettingsScreen({
 
       <div>
         <h2
-          className="text-2xl sm:text-3xl font-bold text-[#294D33] tracking-tight"
+          className="text-2xl sm:text-3xl font-normal text-[#1F3A27] tracking-tight"
           style={{ fontFamily: "'Fraunces', serif" }}
         >
           Configurações Corporativas
@@ -292,15 +279,14 @@ export default function SettingsScreen({
           className="bg-white border border-red-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-[#9B1C1C] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-xs sm:text-sm text-[#9B1C1C] font-medium">{loadError}</p>
+            <p className="text-xs sm:text-sm text-[#7A2E3A] font-medium">{loadError}</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {activeError?.isAuthError && onLogout && (
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#294D33] text-white text-xs font-bold hover:bg-[#1e3a27] transition cursor-pointer"
+                className="fl-depth inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-[#294D33] text-white text-xs font-bold hover:bg-[#1e3a27] transition cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Fazer login novamente</span>
@@ -309,7 +295,7 @@ export default function SettingsScreen({
             <button
               type="button"
               onClick={() => (onRetry ? onRetry() : fetchCompany())}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-200 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-control border border-stone-200 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer shrink-0"
             >
               <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Tentar novamente</span>
@@ -338,7 +324,7 @@ export default function SettingsScreen({
                 As informações abaixo identificam a sua organização nos relatórios de K-Anonimato.
               </p>
             </div>
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold bg-[#DEF7EC] text-[#03543F]">
+            <span className="inline-flex items-center px-3 py-1 rounded-md text-[11px] font-bold bg-[#DEF7EC] text-[#03543F]">
               Status: {company.status}
             </span>
           </div>
@@ -346,9 +332,8 @@ export default function SettingsScreen({
           {saveError && (
             <div
               role="alert"
-              className="p-3 rounded-xl bg-[#FDE8E8] border border-red-200 text-xs text-[#9B1C1C] font-semibold flex items-center gap-2"
+              className="p-3 rounded-xl bg-[#FBF0F0] border border-red-200 text-xs text-[#7A2E3A] font-semibold flex items-center gap-2"
             >
-              <AlertCircle size={15} aria-hidden="true" />
               <span>{saveError}</span>
             </div>
           )}
@@ -371,7 +356,7 @@ export default function SettingsScreen({
                   className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2 transition"
                 />
                 {validationErrors.nome && (
-                  <p role="alert" className="mt-1.5 text-xs text-[#9B1C1C] font-semibold">
+                  <p role="alert" className="mt-1.5 text-xs text-[#7A2E3A] font-semibold">
                     {validationErrors.nome}
                   </p>
                 )}
@@ -394,7 +379,7 @@ export default function SettingsScreen({
                   aria-describedby={validationErrors.cnpj ? "cnpj-error" : undefined}
                   className={`w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2 transition ${
                     validationErrors.cnpj
-                      ? "border-red-400 bg-[#FDE8E8]/30 text-[#9B1C1C]"
+                      ? "border-red-400 bg-[#FBF0F0]/30 text-[#7A2E3A]"
                       : "border-stone-200 text-stone-800"
                   }`}
                 />
@@ -403,9 +388,8 @@ export default function SettingsScreen({
                     id="cnpj-error"
                     role="alert"
                     aria-live="polite"
-                    className="mt-1.5 text-xs text-[#9B1C1C] flex items-center gap-1 font-semibold"
+                    className="mt-1.5 text-xs text-[#7A2E3A] flex items-center gap-1 font-semibold"
                   >
-                    <AlertCircle size={13} aria-hidden="true" />
                     <span>{validationErrors.cnpj}</span>
                   </p>
                 )}
@@ -414,7 +398,6 @@ export default function SettingsScreen({
 
             <div className="p-4 rounded-xl bg-[#FCF7F9] border border-[#F4C4D4]/40 flex items-center justify-between flex-wrap gap-3 text-xs text-[#516B55]">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck size={20} className="text-[#294D33] shrink-0" aria-hidden="true" />
                 <span>
                   Identificador corporativo: <strong className="font-mono">{company.id}</strong>
                 </span>
@@ -428,7 +411,6 @@ export default function SettingsScreen({
               <div className="text-xs text-stone-600">
                 {isModified ? (
                   <span className="text-[#294D33] font-bold flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-[#516B55]" />
                     Você possui alterações pendentes para salvar.
                   </span>
                 ) : (
@@ -447,7 +429,7 @@ export default function SettingsScreen({
                       setValidationErrors({});
                       setSaveError("");
                     }}
-                    className="px-4 py-2.5 rounded-full border border-stone-200 text-stone-600 hover:bg-stone-50 text-xs font-bold transition cursor-pointer"
+                    className="px-4 py-2.5 rounded-control border border-stone-200 text-stone-600 hover:bg-stone-50 text-xs font-bold transition cursor-pointer"
                   >
                     Descartar
                   </button>
@@ -456,7 +438,7 @@ export default function SettingsScreen({
                 <button
                   type="submit"
                   disabled={!isModified || Object.keys(validationErrors).length > 0 || isSaving}
-                  className={`w-full sm:w-auto px-7 py-2.5 rounded-full text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 shadow-xs ${
+                  className={`w-full sm:w-auto px-7 py-2.5 rounded-control text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 shadow-xs ${
                     isModified && Object.keys(validationErrors).length === 0
                       ? "bg-[#294D33] hover:bg-[#1f3a27] text-white shadow-md cursor-pointer"
                       : "bg-stone-200 text-stone-400 cursor-not-allowed"
@@ -506,8 +488,7 @@ export default function SettingsScreen({
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FCF7F9] border border-stone-200/80 flex items-start gap-3 text-xs text-[#516B55]">
-              <Info size={18} className="text-[#294D33] shrink-0 mt-0.5" aria-hidden="true" />
+            <div role="note" className="fl-notice fl-notice--info">
               <p>
                 O provisionamento multi-administrador via API está indisponível nesta versão. Somente o gestor autenticado vinculado à empresa possui acesso administrativo ativo.
               </p>

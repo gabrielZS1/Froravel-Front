@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from 'lucide-react';
 import { APP_LINKS } from "../../../utils/appLinks";
 
 const TRANSFORMATION_STEPS = [
@@ -197,7 +197,6 @@ export default function OrionixTransformationPillars({ onOpenTriagem }) {
             </div>
 
             <div className="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-full border border-[#294D33]/10 shadow-2xs">
-              <Sparkles className="w-4 h-4 text-[#D98A9C]" />
               <span className="text-xs font-medium text-[#294D33]">
                 Programa de Flores Solidárias integrado ao seu autocuidado
               </span>
@@ -213,7 +212,7 @@ export default function OrionixTransformationPillars({ onOpenTriagem }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className="px-3.5 py-1 rounded-full bg-white text-[11px] font-semibold text-[#294D33] border border-[#294D33]/10">
+                    <span className="px-3.5 py-1 rounded-md bg-white text-[11px] font-semibold text-[#294D33] border border-[#294D33]/10">
                       {pillar.category}
                     </span>
                     <span className="font-mono text-sm text-[#6E9473] font-semibold">
@@ -234,7 +233,7 @@ export default function OrionixTransformationPillars({ onOpenTriagem }) {
                     {pillar.chips.map((chip) => (
                       <span
                         key={chip}
-                        className="px-3.5 py-1.5 rounded-full bg-white text-xs font-medium text-[#1F3A27] border border-[#294D33]/8 shadow-2xs"
+                        className="px-3.5 py-1.5 rounded-md bg-white text-xs font-medium text-[#1F3A27] border border-[#294D33]/8 shadow-2xs"
                       >
                         {chip}
                       </span>

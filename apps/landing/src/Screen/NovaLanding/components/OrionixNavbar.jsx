@@ -86,7 +86,7 @@ export default function OrionixNavbar({ onOpenTriagem }) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={scrollToSection(item.id)}
-                className="px-3 py-1.5 rounded-full text-xs font-medium text-[#3A443E] hover:text-[#294D33] hover:bg-[#F4DDE5]/55 transition-colors whitespace-nowrap"
+                className="px-3 py-1.5 rounded-control text-xs font-medium text-[#3A443E] hover:text-[#294D33] hover:bg-[#F4DDE5]/55 transition-colors whitespace-nowrap"
               >
                 {item.label}
               </a>
@@ -129,7 +129,7 @@ export default function OrionixNavbar({ onOpenTriagem }) {
               <button
                 type="button"
                 onClick={() => setPortalOpen((prev) => !prev)}
-                className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#294D33] text-xs font-semibold border border-[#294D33]/12 shadow-2xs hover:border-[#294D33]/30 transition cursor-pointer whitespace-nowrap"
+                className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-white text-[#294D33] text-xs font-semibold border border-[#294D33]/12 shadow-2xs hover:border-[#294D33]/30 transition cursor-pointer whitespace-nowrap"
                 aria-expanded={portalOpen}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D98A9C]" />
@@ -203,7 +203,7 @@ export default function OrionixNavbar({ onOpenTriagem }) {
             {/* Orionix Primary Pill Button */}
             <a
               href={APP_LINKS.mae}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#294D33] hover:bg-[#1E3926] text-[#FCF7F9] text-xs font-semibold tracking-wide transition-all duration-300 shadow-[0_4px_14px_rgba(41,77,51,0.22)] cursor-pointer whitespace-nowrap shrink-0"
+              className="fl-depth inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-control bg-[#294D33] hover:bg-[#1E3926] text-[#FCF7F9] text-xs font-semibold tracking-wide transition-all duration-300  cursor-pointer whitespace-nowrap shrink-0"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#D98A9C] shrink-0" />
               <span>Começar acolhimento</span>

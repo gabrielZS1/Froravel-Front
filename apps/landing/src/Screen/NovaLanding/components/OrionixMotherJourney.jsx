@@ -166,7 +166,7 @@ export default function OrionixMotherJourney() {
                 key={st.number}
                 type="button"
                 onClick={() => scrollToStep(idx)}
-                className={`shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
+                className={`shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-control text-xs font-medium transition-all duration-300 cursor-pointer ${
                   isAct
                     ? "bg-[#1F3A27] text-white shadow-xs"
                     : "bg-white text-[#1F3A27]/80 border border-[#1F3A27]/12 hover:border-[#1F3A27]/30"
@@ -293,7 +293,7 @@ export default function OrionixMotherJourney() {
                     {st.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1.5 rounded-full bg-white text-xs font-medium text-[#1F3A27] border border-[#294D33]/8 shadow-[0_0_0_1px_rgba(0,0,0,0.02),0_1px_2px_0_rgba(0,0,0,0.06)]"
+                        className="px-3 py-1.5 rounded-md bg-white text-xs font-medium text-[#1F3A27] border border-[#294D33]/8 shadow-[0_0_0_1px_rgba(0,0,0,0.02),0_1px_2px_0_rgba(0,0,0,0.06)]"
                       >
                         {tag}
                       </span>

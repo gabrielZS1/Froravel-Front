@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShieldAlert, LogOut } from "lucide-react";
+import { LogOut } from 'lucide-react';
 import DashboardRh from "./DashboardRh";
 import {
   hidratarSessaoDoHash,
@@ -30,9 +30,6 @@ function App() {
           data-testid="rh-auth-guard"
           className="max-w-md w-full bg-white rounded-3xl p-8 border border-stone-200 shadow-sm text-center space-y-5"
         >
-          <div className="w-12 h-12 rounded-2xl bg-[#FDE8E8] text-[#9B1C1C] mx-auto flex items-center justify-center">
-            <ShieldAlert className="w-6 h-6" aria-hidden="true" />
-          </div>
           <div className="space-y-2">
             <h1
               className="text-xl font-bold text-[#294D33]"
@@ -47,7 +44,7 @@ function App() {
           <button
             type="button"
             onClick={() => logoutAndRedirect()}
-            className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-full bg-[#294D33] hover:bg-[#1e3a27] text-white text-sm font-bold transition shadow-xs cursor-pointer"
+            className="fl-depth inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-control bg-[#294D33] hover:bg-[#1e3a27] text-white text-sm font-bold transition  cursor-pointer"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
             <span>Sair e entrar com conta RH</span>

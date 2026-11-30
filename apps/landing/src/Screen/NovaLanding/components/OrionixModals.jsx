@@ -120,7 +120,7 @@ export function TriagemModal({ isOpen, onClose }) {
               type="button"
               disabled={selected === null}
               onClick={handleNext}
-              className={`w-full py-3.5 rounded-full text-xs sm:text-sm font-semibold transition ${
+              className={`w-full py-3.5 rounded-control text-xs sm:text-sm font-semibold transition ${
                 selected !== null
                   ? "bg-[#294D33] hover:bg-[#1B3122] text-white cursor-pointer"
                   : "bg-[#294D33]/15 text-[#516B55] cursor-not-allowed"
@@ -133,7 +133,7 @@ export function TriagemModal({ isOpen, onClose }) {
           </div>
         ) : (
           <div className="py-3 text-center space-y-4">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4DDE5] text-xs font-semibold text-[#294D33]">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#F4DDE5] text-xs font-semibold text-[#294D33]">
               Escuta sem Julgamentos
             </span>
             <h3
@@ -148,14 +148,14 @@ export function TriagemModal({ isOpen, onClose }) {
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
               <a
                 href={APP_LINKS.mae}
-                className="flex-1 py-3.5 px-6 rounded-full bg-[#294D33] hover:bg-[#1B3122] text-white text-xs sm:text-sm font-semibold text-center transition"
+                className="fl-depth flex-1 py-3.5 px-6 rounded-control bg-[#294D33] hover:bg-[#1B3122] text-white text-xs sm:text-sm font-semibold text-center transition"
               >
                 Entrar no Espaço da Mãe
               </a>
               <button
                 type="button"
                 onClick={handleReset}
-                className="py-3.5 px-6 rounded-full bg-white border border-[#294D33]/15 text-[#294D33] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="py-3.5 px-6 rounded-control bg-white border border-[#294D33]/15 text-[#294D33] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Fechar
               </button>
@@ -268,7 +268,7 @@ export function PartnerModal({ isOpen, onClose }) {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full bg-[#294D33] hover:bg-[#1B3122] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+              className="fl-depth w-full py-3.5 rounded-control bg-[#294D33] hover:bg-[#1B3122] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
             >
               Enviar solicitação de credenciamento
             </button>
@@ -287,7 +287,7 @@ export function PartnerModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={handleClose}
-              className="mt-2 px-7 py-3 rounded-full bg-[#294D33] text-white text-xs font-semibold cursor-pointer"
+              className="fl-depth mt-2 px-7 py-3 rounded-control bg-[#294D33] text-white text-xs font-semibold cursor-pointer"
             >
               Concluir
             </button>
@@ -405,7 +405,7 @@ export function CorporateEsgModal({ isOpen, mode = "corporate", onClose }) {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full bg-[#294D33] hover:bg-[#1B3122] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+              className="fl-depth w-full py-3.5 rounded-control bg-[#294D33] hover:bg-[#1B3122] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
             >
               {isEsg ? "Receber apresentação de impacto ESG" : "Agendar demonstração executiva"}
             </button>
@@ -424,7 +424,7 @@ export function CorporateEsgModal({ isOpen, mode = "corporate", onClose }) {
             <button
               type="button"
               onClick={handleClose}
-              className="mt-2 px-7 py-3 rounded-full bg-[#294D33] text-white text-xs font-semibold cursor-pointer"
+              className="fl-depth mt-2 px-7 py-3 rounded-control bg-[#294D33] text-white text-xs font-semibold cursor-pointer"
             >
               Concluir
             </button>

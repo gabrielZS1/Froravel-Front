@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Mail, Lock, Calendar } from 'lucide-react';
+import { X, Mail, Calendar } from 'lucide-react';
 
 export default function TimeCapsuleModal({ isOpen, onClose, onSaveCapsule }) {
   const [recipient, setRecipient] = useState('baby');
@@ -77,11 +77,9 @@ export default function TimeCapsuleModal({ isOpen, onClose, onSaveCapsule }) {
         {/* FEEDBACK DE LACRE */}
         {isSealed ? (
           <div className="py-12 text-center space-y-4 animate-fadeIn">
-            <div className="w-16 h-16 rounded-full bg-[#F4DDE5] text-[#294D33] mx-auto flex items-center justify-center">
-              <Lock size={28} className="text-[#9C5369]" />
-            </div>
+            <span className="fl-done-mark fl-done-mark--blush" aria-hidden="true" />
             <h4 className="text-[22px] font-fraunces font-bold text-[#294D33]">
-              Carta guardada e lacrada! 💌
+              Carta guardada e lacrada!
             </h4>
             <p className="text-[14px] text-stone-600 max-w-xs mx-auto">
               Sua memória foi criptografada. Ela permanecerá em silêncio e será entregue no momento exato escolhido.
@@ -110,8 +108,7 @@ export default function TimeCapsuleModal({ isOpen, onClose, onSaveCapsule }) {
                         : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-white'
                     }`}
                   >
-                    <span className="text-lg">{item.icon}</span>
-                    <span className="text-[11px]">{item.label}</span>
+                    <span className="text-[13px]">{item.label}</span>
                   </button>
                 ))}
               </div>
@@ -181,16 +178,15 @@ export default function TimeCapsuleModal({ isOpen, onClose, onSaveCapsule }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-full border border-stone-200 text-stone-600 text-[13px] font-semibold hover:bg-stone-50 cursor-pointer"
+                className="px-5 py-2.5 rounded-control border border-stone-200 text-stone-600 text-[13px] font-semibold hover:bg-stone-50 cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={!letterContent.trim()}
-                className="px-6 py-2.5 rounded-full bg-[#294D33] text-white text-[13px] font-bold hover:bg-[#1e3b26] transition flex items-center gap-2 shadow-sm disabled:opacity-50 cursor-pointer"
+                className="fl-depth px-6 py-2.5 rounded-control bg-[#294D33] text-white text-[13px] font-bold hover:bg-[#1e3b26] transition flex items-center gap-2  disabled:opacity-50 cursor-pointer"
               >
-                <Lock size={15} />
                 <span>Lacrar Cápsula</span>
               </button>
             </div>

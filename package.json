@@ -19,7 +19,9 @@
     "build:all": "npm run build --workspaces --if-present",
     "lint:all": "npm run lint --workspaces --if-present",
     "test:all": "npm run test --workspaces --if-present",
-    "test:landing": "npm --workspace=@floravel/landing run test"
+    "test:landing": "npm --workspace=@floravel/landing run test",
+    "ip:backend": "node scripts/atualizar-ip-backend.mjs",
+    "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch(e){}\""
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

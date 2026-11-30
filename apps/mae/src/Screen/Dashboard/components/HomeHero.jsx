@@ -100,7 +100,7 @@ export default function HomeHero({
             <button
               type="button"
               onClick={onStartPause}
-              className={`group inline-flex items-center gap-2 rounded-lg @2xl:rounded-md bg-[#294D33] px-4 py-2.5 @2xl:px-5 @2xl:py-3.5 text-[14px] @2xl:text-[15px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
+              className={`fl-depth group inline-flex items-center gap-2 rounded-lg @2xl:rounded-md bg-[#294D33] px-4 py-2.5 @2xl:px-5 @2xl:py-3.5 text-[14px] @2xl:text-[15px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
             >
               Pausa de 1 min
               <ArrowRight

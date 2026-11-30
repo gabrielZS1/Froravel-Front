@@ -1,15 +1,6 @@
 // src/Components/Accessibility/LiveCaptionBar.jsx
 import React from "react";
-import {
-  Volume2,
-  VolumeX,
-  Play,
-  Pause,
-  X,
-  Minus,
-  Plus,
-  Type,
-} from "lucide-react";
+import { Play, Pause, X, Minus, Plus, Type } from 'lucide-react';
 import { useAccessibility } from "./AccessibilityContext";
 
 export default function LiveCaptionBar() {

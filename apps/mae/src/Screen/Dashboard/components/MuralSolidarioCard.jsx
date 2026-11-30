@@ -132,7 +132,7 @@ export default function MuralSolidarioCard({ onSendFlower }) {
               <button
                 type="submit"
                 disabled={!novoTexto.trim()}
-                className={`mt-3 rounded-md bg-[#294D33] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#1F3A27] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer ${focusRing}`}
+                className={`fl-depth mt-3 rounded-md bg-[#294D33] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#1F3A27] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer ${focusRing}`}
               >
                 Publicar no mural
               </button>

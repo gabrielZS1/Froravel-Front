@@ -1,6 +1,6 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Minus, ArrowLeft, ArrowRight, HeartHandshake } from "lucide-react";
+import { Plus, Minus, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const PSYCHOLOGISTS = [
   {
@@ -14,7 +14,7 @@ const PSYCHOLOGISTS = [
     photoBg: "bg-[#294D33]",
     mensagem:
       "Você não precisa dar conta de tudo em silêncio. No puerpério, sentir exaustão ou tristeza não te faz menos mãe — significa apenas que você também precisa de colo, escuta e cuidado especializado.",
-    social: "Vagas sociais a R$ 40",
+    social: "Escuta clínica online acolhedora",
   },
   {
     id: "beatriz-albuquerque",
@@ -40,7 +40,7 @@ const PSYCHOLOGISTS = [
     photoBg: "bg-[#1F3224]",
     mensagem:
       "Tornar-se mãe transforma quem você é, mas não apaga a mulher que existe em você. Vamos juntas resgatar sua identidade, seus limites e sua saúde emocional no retorno ao trabalho e à rotina.",
-    social: "Vagas sociais a R$ 40",
+    social: "Escuta clínica online acolhedora",
   },
   {
     id: "helena-souza",
@@ -55,12 +55,45 @@ const PSYCHOLOGISTS = [
       "Quando uma mulher compartilha o que sente em uma roda segura, outras mães percebem que não estão sozinhas. A escuta em comunidade cura a solidão silenciosa da maternidade.",
     social: "Rodas gratuitas semanais",
   },
+  {
+    id: "juliana-martins",
+    nome: "Dra. Juliana Martins",
+    cargo: "Psicóloga Obstétrica",
+    subtitulo: "Gestação de Risco & Medo do Parto",
+    crp: "CRP 06/17305",
+    foto: "/img/fotopsicologo/download8.jpg",
+    cardBg: "bg-[#F4DDE5]",
+    photoBg: "bg-[#516B55]",
+    mensagem:
+      "Medo e insegurança na gestação não precisam ser silenciados. Cuidar das suas emoções antes do parto fortalece sua confiança e protege a sua saúde mental no pós-parto.",
+    social: "Escuta clínica online acolhedora",
+  },
+  {
+    id: "rafael-mendes",
+    nome: "Dr. Rafael Mendes",
+    cargo: "Psicólogo Clínico",
+    subtitulo: "Parentalidade & Rede Familiar",
+    crp: "CRP 06/16542",
+    foto: "/img/fotopsicologo/psicologos7.jpg",
+    cardBg: "bg-[#EBF1ED]",
+    photoBg: "bg-[#1F3224]",
+    mensagem:
+      "Acolher quem cuida transforma toda a família. Trabalhamos juntos para reconstruir limites saudáveis, descanso possível e apoio emocional real na rotina com o bebê.",
+    social: "Atendimento online acolhedor",
+  },
+];
+
+const LOOP_PSYCHOLOGISTS = [
+  ...PSYCHOLOGISTS.map((p) => ({ ...p, loopKey: `a-${p.id}` })),
+  ...PSYCHOLOGISTS.map((p) => ({ ...p, loopKey: `b-${p.id}` })),
 ];
 
 export default function PsychologistsFlipSection() {
   const [flippedIds, setFlippedIds] = useState({});
   const [hoveredId, setHoveredId] = useState(null);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const scrollContainerRef = useRef(null);
+  const manualScrollUntilRef = useRef(0);
 
   const toggleCard = (id) => {
     setFlippedIds((prev) => ({
@@ -69,10 +102,60 @@ export default function PsychologistsFlipSection() {
     }));
   };
 
+  // Loop contínuo lento e suave (pausa automaticamente ao passar o mouse, virar card ou usar as setas)
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    let rafId = null;
+    let accum = 0;
+    const SPEED_PX_PER_FRAME = 0.32;
+
+    const tick = () => {
+      const hasFlipped = Object.values(flippedIds).some(Boolean);
+      const isManualScrolling = Date.now() < manualScrollUntilRef.current;
+      if (!isCarouselPaused && !hoveredId && !hasFlipped && !isManualScrolling) {
+        accum += SPEED_PX_PER_FRAME;
+        if (accum >= 1) {
+          const step = Math.floor(accum);
+          accum -= step;
+          container.scrollLeft += step;
+          const half = container.scrollWidth / 2;
+          if (half > 0 && container.scrollLeft >= half) {
+            container.scrollLeft -= half;
+          }
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [isCarouselPaused, hoveredId, flippedIds]);
+
   const scrollByCard = (direction) => {
-    if (!scrollContainerRef.current) return;
-    const step = 330;
-    scrollContainerRef.current.scrollBy({
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const step = 334;
+    const half = container.scrollWidth / 2;
+
+    // Pausa o auto-scroll durante a transição das setas para não cancelar o scrollBy
+    manualScrollUntilRef.current = Date.now() + 750;
+
+    if (direction === "prev" && container.scrollLeft <= step && half > 0) {
+      container.scrollLeft += half;
+    } else if (direction === "next" && half > 0 && container.scrollLeft + step >= half) {
+      container.scrollLeft -= half;
+    }
+
+    container.scrollBy({
       left: direction === "next" ? step : -step,
       behavior: "smooth",
     });
@@ -99,7 +182,7 @@ export default function PsychologistsFlipSection() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/profissionais"
-              className="inline-flex items-center gap-2 rounded-full bg-[#294D33] text-[#FCF7F9] hover:bg-[#1f3c27] px-6 py-3 text-sm font-semibold transition shadow-sm font-sans"
+              className="fl-depth inline-flex items-center gap-2 rounded-control bg-[#294D33] text-[#FCF7F9] hover:bg-[#1f3c27] px-6 py-3 text-sm font-semibold transition  font-sans"
             >
               <span>Ver rede e modelo clínico</span>
               <ArrowRight size={16} />
@@ -107,24 +190,28 @@ export default function PsychologistsFlipSection() {
           </div>
         </div>
 
-        {/* Carrossel horizontal de Flip Cards */}
+        {/* Carrossel horizontal de Flip Cards (Loop Infinito Lento) */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-none"
+          onMouseEnter={() => setIsCarouselPaused(true)}
+          onMouseLeave={() => setIsCarouselPaused(false)}
+          onTouchStart={() => setIsCarouselPaused(true)}
+          onTouchEnd={() => setIsCarouselPaused(false)}
+          className="flex gap-6 overflow-x-auto pb-6 scrollbar-none"
           style={{ scrollbarWidth: "none" }}
         >
-          {PSYCHOLOGISTS.map((psi) => {
-            const isFlipped = hoveredId === psi.id || !!flippedIds[psi.id];
+          {LOOP_PSYCHOLOGISTS.map((psi) => {
+            const isFlipped = hoveredId === psi.loopKey || !!flippedIds[psi.loopKey];
 
             return (
               <div
-                key={psi.id}
-                onMouseEnter={() => setHoveredId(psi.id)}
+                key={psi.loopKey}
+                onMouseEnter={() => setHoveredId(psi.loopKey)}
                 onMouseLeave={() => setHoveredId(null)}
-                className="snap-start shrink-0 w-[290px] sm:w-[310px] h-[440px] [perspective:1200px]"
+                className="shrink-0 w-[290px] sm:w-[310px] h-[470px] sm:h-[455px] [perspective:1200px]"
               >
                 <div
-                  className={`relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] ${
+                  className={`relative w-full h-full transition-transform duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] ${
                     isFlipped ? "[transform:rotateY(180deg)]" : ""
                   }`}
                 >
@@ -148,7 +235,7 @@ export default function PsychologistsFlipSection() {
                       {/* Botão circular + no canto superior direito */}
                       <button
                         type="button"
-                        onClick={() => toggleCard(psi.id)}
+                        onClick={() => toggleCard(psi.loopKey)}
                         aria-label={`Ler mensagem de ${psi.nome}`}
                         className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white text-[#294D33] hover:bg-[#FCF7F9] shadow-md flex items-center justify-center transition-transform duration-200 hover:scale-110 cursor-pointer"
                       >
@@ -156,7 +243,7 @@ export default function PsychologistsFlipSection() {
                       </button>
 
                       {/* Tag sutil no rodapé da foto */}
-                      <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-bold text-[#294D33] font-sans">
+                      <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs text-[10px] font-bold text-[#294D33] font-sans">
                         {psi.crp}
                       </span>
                     </div>
@@ -177,12 +264,12 @@ export default function PsychologistsFlipSection() {
 
                   {/* VERSO DO CARD (MENSAGEM DO PSICÓLOGO) */}
                   <div
-                    className={`absolute inset-0 rounded-[1.75rem] ${psi.cardBg} p-6 flex flex-col justify-between border border-[#294D33]/20 shadow-md [transform:rotateY(180deg)] [backface-visibility:hidden]`}
+                    className={`absolute inset-0 rounded-[1.75rem] ${psi.cardBg} p-5 sm:p-6 flex flex-col justify-between overflow-hidden border border-[#294D33]/20 shadow-md [transform:rotateY(180deg)] [backface-visibility:hidden]`}
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#294D33]/15">
-                        <div className="text-left">
-                          <h3 className="font-serif text-xl font-semibold text-[#294D33] leading-tight">
+                    <div className="flex-1 min-h-0 flex flex-col">
+                      <div className="flex items-start justify-between gap-2.5 pb-3 border-b border-[#294D33]/15 shrink-0">
+                        <div className="text-left min-w-0">
+                          <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#294D33] leading-tight">
                             {psi.nome}
                           </h3>
                           <p className="text-xs font-medium text-[#516B55] mt-0.5 font-sans">
@@ -192,32 +279,31 @@ export default function PsychologistsFlipSection() {
 
                         <button
                           type="button"
-                          onClick={() => toggleCard(psi.id)}
+                          onClick={() => toggleCard(psi.loopKey)}
                           aria-label={`Voltar para foto de ${psi.nome}`}
-                          className="w-10 h-10 rounded-full bg-white text-[#294D33] hover:bg-[#FCF7F9] shadow-sm flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-110 cursor-pointer"
+                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#294D33] hover:bg-[#FCF7F9] shadow-sm flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-110 cursor-pointer"
                         >
                           <Minus size={18} strokeWidth={2.4} />
                         </button>
                       </div>
 
-                      <div className="mt-5 text-left">
-                        <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A8435F] mb-2">
-                          <HeartHandshake size={14} />
+                      <div className="mt-3.5 text-left flex-1 min-h-0 overflow-y-auto pr-1">
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A8435F] mb-1.5">
                           <span>Mensagem para você</span>
                         </div>
-                        <p className="font-serif italic text-[15px] sm:text-base text-[#294D33] leading-relaxed">
+                        <p className="font-serif italic text-sm sm:text-[15px] text-[#294D33] leading-relaxed">
                           “{psi.mensagem}”
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-[#294D33]/10 flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#516B55] font-sans">
+                    <div className="pt-3 border-t border-[#294D33]/10 flex items-center justify-between gap-2 shrink-0">
+                      <span className="text-[11px] sm:text-xs font-semibold text-[#516B55] font-sans truncate">
                         {psi.social}
                       </span>
                       <Link
                         to="/cadastro"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#294D33] text-white px-4 py-2 text-xs font-semibold hover:bg-[#1f3c27] transition"
+                        className="fl-depth inline-flex items-center gap-1.5 rounded-control bg-[#294D33] text-white px-4 py-2 text-xs font-semibold hover:bg-[#1f3c27] transition shrink-0"
                       >
                         <span>Agendar</span>
                         <ArrowRight size={13} />

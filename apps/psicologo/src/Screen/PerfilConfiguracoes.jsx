@@ -1,17 +1,6 @@
 import { useState, useRef } from 'react';
 import { getApiBase, uploadProfilePhoto, updateProfilePhotoUrl } from '@floravel/shared';
-import {
-  Camera,
-  Award,
-  GraduationCap,
-  Plus,
-  Trash2,
-  CheckCircle2,
-  Save,
-  Sparkles,
-  Copy,
-  ShieldCheck,
-} from 'lucide-react';
+import { Camera, Award, GraduationCap, Plus, Trash2, CheckCircle2, Save, Copy } from 'lucide-react';
 import { usePsiAccessibility } from '../Components/Accessibility/PsiAccessibilityContext';
 import FloravelMedalBadge from '../Components/Badges/FloravelMedalBadge';
 
@@ -185,10 +174,9 @@ export default function PerfilConfiguracoes() {
               navigator.clipboard?.writeText(code).catch(() => {});
               showToast(`Código público ${code} copiado!`);
             }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#294D33]/20 text-xs font-bold text-[#1F3A27] hover:bg-white transition cursor-pointer self-start"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-control bg-white/90 border border-[#294D33]/20 text-xs font-bold text-[#1F3A27] hover:bg-white transition cursor-pointer self-start"
             title="Seu código público opaco protege seu CPF e UUID interno (padrão OWASP Dual-ID)"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#294D33]" />
             <span>ID Público:</span>
             <span className="font-mono text-[#294D33]">
               #{String(psiProfile.codigoPublico || 'FLR-PSI842').replace(/^#/, '')}
@@ -221,7 +209,6 @@ export default function PerfilConfiguracoes() {
             </p>
           </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4DDE5] text-[#294D33] text-xs font-bold self-start">
-            <Sparkles className="w-4 h-4" />
             <span>{totalConquistadas} de {medalhas.length} Selos Ativos</span>
           </div>
         </div>
@@ -229,13 +216,12 @@ export default function PerfilConfiguracoes() {
         {/* NOTA DE ESCLARECIMENTO ÉTICO CFP (EVITA QUE MÃES INTERPRETEM COMO QUALIDADE DO ATENDIMENTO) */}
         <div className="rounded-2xl bg-[#EBF3ED]/80 border border-[#294D33]/20 p-4 mb-6">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#294D33] shrink-0 mt-0.5" />
-            <div className="text-xs text-[#1F3A27]">
-              <p className="font-bold text-[13px] text-[#1F3A27]">
-                Compromisso Ético & Transparência (Diretriz do Conselho Federal de Psicologia)
+            <div className="text-sm text-[#1F3A27]">
+              <p className="font-bold text-sm sm:text-base text-[#1F3A27]">
+                Compromisso Ético & Transparência (CFP)
               </p>
-              <p className="text-stone-600 mt-1 leading-relaxed">
-                Os selos da Florável são <strong>atestados de credenciamento técnico, conformidade documental (CRP ativo) e áreas de atuação</strong> (como rodas comunitárias e acolhimento social). Conforme as normas éticas do CFP, <strong>os selos não representam ranqueamento nem indicam qualidade superior ou inferior do atendimento clínico</strong> — garantindo que todas as mães saibam que qualquer profissional credenciada na plataforma oferece acolhimento técnico, ético e humanizado com a mesma excelência.
+              <p className="text-stone-700 mt-1 leading-relaxed">
+                Os selos atestam <strong>credenciamento técnico (CRP ativo)</strong> e áreas de atuação. Conforme o CFP, <strong>não representam ranqueamento</strong> entre profissionais.
               </p>
             </div>
           </div>
@@ -260,7 +246,7 @@ export default function PerfilConfiguracoes() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-stone-200/70 text-[#294D33] mb-1.5">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-white border border-stone-200/70 text-[#294D33] mb-1.5">
                       {m.selo}
                     </span>
                     <h3 className="font-fraunces text-base sm:text-lg font-bold text-[#1F3A27] leading-snug">
@@ -309,7 +295,7 @@ export default function PerfilConfiguracoes() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="absolute -bottom-2 -right-2 p-2.5 rounded-full bg-[#294D33] text-white shadow-lg hover:bg-[#1F3A27] transition cursor-pointer"
+              className="absolute -bottom-2 -right-2 p-2.5 rounded-control bg-[#294D33] text-white shadow-lg hover:bg-[#1F3A27] transition cursor-pointer"
               title="Enviar nova foto"
             >
               <Camera className="w-4 h-4" />
@@ -334,7 +320,7 @@ export default function PerfilConfiguracoes() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-3.5 py-1.5 rounded-full bg-[#EBF3ED] text-[#294D33] text-xs font-bold hover:bg-[#d8e8dc] transition cursor-pointer"
+                className="px-3.5 py-1.5 rounded-control bg-[#EBF3ED] text-[#294D33] text-xs font-bold hover:bg-[#d8e8dc] transition cursor-pointer"
               >
                 Enviar foto do computador
               </button>
@@ -343,7 +329,7 @@ export default function PerfilConfiguracoes() {
                   key={url}
                   type="button"
                   onClick={() => setForm((prev) => ({ ...prev, fotoUrl: url }))}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                  className={`px-3 py-1 rounded-control text-xs font-semibold border transition cursor-pointer ${
                     form.fotoUrl === url
                       ? 'border-[#294D33] bg-[#294D33] text-white'
                       : 'border-stone-200 text-stone-600 hover:bg-stone-50'
@@ -463,7 +449,7 @@ export default function PerfilConfiguracoes() {
                 key={idx}
                 className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#FCF7F9] border border-[#EFE9EB] text-xs sm:text-sm text-[#1F3A27]"
               >
-                <span className="font-medium">🎓 {grad}</span>
+                <span className="font-medium">{grad}</span>
                 <button
                   type="button"
                   onClick={() => handleRemoveGraduacao(idx)}
@@ -498,7 +484,7 @@ export default function PerfilConfiguracoes() {
         <div className="pt-4 border-t border-stone-100 flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-full bg-[#294D33] px-8 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#1F3A27] transition cursor-pointer"
+            className="fl-depth inline-flex items-center gap-2 rounded-control bg-[#294D33] px-8 py-3.5 text-sm font-bold text-white  hover:bg-[#1F3A27] transition cursor-pointer"
           >
             <Save className="w-4 h-4" />
             Salvar Perfil e Configurações

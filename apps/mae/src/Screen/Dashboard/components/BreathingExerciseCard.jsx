@@ -152,7 +152,7 @@ export default function BreathingExerciseCard({ startSignal = 0 }) {
               ref={startButtonRef}
               type="button"
               onClick={handleStartPause}
-              className={`inline-flex items-center gap-2 rounded-lg @xl:rounded-md bg-[#294D33] px-4 py-2.5 @xl:px-5 @xl:py-3 text-[14px] @xl:text-[15px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
+              className={`fl-depth inline-flex items-center gap-2 rounded-lg @xl:rounded-md bg-[#294D33] px-4 py-2.5 @xl:px-5 @xl:py-3 text-[14px] @xl:text-[15px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
             >
               {isActive ? (
                 <><Pause size={16} strokeWidth={1.75} aria-hidden="true" /> Pausar</>
@@ -188,7 +188,7 @@ export default function BreathingExerciseCard({ startSignal = 0 }) {
           <button
             type="button"
             onClick={handleStartPause}
-            className={`@xl:hidden shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#294D33] px-3.5 py-2.5 text-[13.5px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
+            className={`fl-depth @xl:hidden shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#294D33] px-3.5 py-2.5 text-[13.5px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
           >
             <Play size={15} strokeWidth={1.75} aria-hidden="true" />
             Começar

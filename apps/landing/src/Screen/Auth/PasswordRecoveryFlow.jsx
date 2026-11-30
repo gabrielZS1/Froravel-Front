@@ -216,7 +216,7 @@ export default function PasswordRecoveryFlow({
         <button
           type="button"
           onClick={handleGoToLogin}
-          className="w-full py-3 rounded-full bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27] shadow-md transition cursor-pointer"
+          className="fl-depth w-full py-3 rounded-control bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27]  transition cursor-pointer"
         >
           Ir para o Login
         </button>
@@ -341,7 +341,7 @@ export default function PasswordRecoveryFlow({
         <button
           type="submit"
           disabled={loading || resending}
-          className="w-full py-3 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] disabled:opacity-60 shadow-md transition cursor-pointer"
+          className="fl-depth w-full py-3 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] disabled:opacity-60  transition cursor-pointer"
         >
           {loading ? 'Redefinindo senha...' : 'Redefinir senha'}
         </button>
@@ -412,7 +412,7 @@ export default function PasswordRecoveryFlow({
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-3.5 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] disabled:opacity-60 shadow-md transition cursor-pointer"
+        className="fl-depth w-full py-3.5 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] disabled:opacity-60  transition cursor-pointer"
       >
         {loading ? 'Enviando código...' : 'Enviar código de recuperação'}
       </button>

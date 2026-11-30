@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from 'lucide-react';
 import { APP_LINKS } from "../../../utils/appLinks";
 
 const MARQUEE_PHRASES = [
@@ -50,7 +50,7 @@ export default function OrionixHero({ onOpenTriagem }) {
             </span>
           </div>
 
-          <span className="hidden md:inline-block text-xs font-medium text-[#516B55] bg-white/85 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-[#294D33]/8">
+          <span className="hidden md:inline-block text-xs font-medium text-[#516B55] bg-white/85 backdrop-blur-xs px-3.5 py-1.5 rounded-md border border-[#294D33]/8">
             Protagonismo da mulher em cada fase do puerpério
           </span>
         </div>
@@ -83,7 +83,7 @@ export default function OrionixHero({ onOpenTriagem }) {
               <button
                 type="button"
                 onClick={onOpenTriagem}
-                className="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-[#294D33] hover:bg-[#1B3322] text-[#FCF7F9] text-sm sm:text-[15px] font-semibold transition-all duration-300 shadow-[0_12px_32px_-8px_rgba(41,77,51,0.35)] hover:-translate-y-0.5 cursor-pointer"
+                className="fl-depth group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-control bg-[#294D33] hover:bg-[#1B3322] text-[#FCF7F9] text-sm sm:text-[15px] font-semibold transition-all duration-300  hover:-translate-y-0.5 cursor-pointer"
               >
                 <span>Fazer autoavaliação gratuita</span>
                 <span className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
@@ -93,7 +93,7 @@ export default function OrionixHero({ onOpenTriagem }) {
 
               <a
                 href="#orionix-jornada"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white hover:bg-[#F4DDE5]/50 text-[#294D33] border border-[#294D33]/12 text-sm sm:text-[15px] font-semibold transition-all duration-300 shadow-2xs"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-control bg-white hover:bg-[#F4DDE5]/50 text-[#294D33] border border-[#294D33]/12 text-sm sm:text-[15px] font-semibold transition-all duration-300 shadow-2xs"
               >
                 <span>Conhecer a Jornada da Mãe</span>
               </a>
@@ -196,7 +196,6 @@ export default function OrionixHero({ onOpenTriagem }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-5 space-y-3 text-left">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#6E9473]">
-                <Sparkles size={13} className="text-[#D98A9C]" />
                 <span>Cuidado centrado na mulher</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl text-[#1F3A27] leading-[1.15] tracking-tight">

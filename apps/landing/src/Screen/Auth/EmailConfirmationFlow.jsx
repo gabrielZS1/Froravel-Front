@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle, MailCheck, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle, MailCheck, RefreshCw } from 'lucide-react';
 import { getApiBase, navigateToApp } from '../../utils/appLinks';
 
 const LOGO = '/img/fotoheader/logo.png';
@@ -185,7 +185,6 @@ export default function EmailConfirmationFlow({
           <CheckCircle size={26} />
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCE7F0] text-[#294D33] text-[11px] font-semibold">
-          <Sparkles size={13} />
           <span>Boas-vindas à Florável</span>
         </div>
         <h3 className="font-serif text-2xl font-normal text-[#294D33]">
@@ -206,7 +205,7 @@ export default function EmailConfirmationFlow({
         <button
           type="button"
           onClick={handleEnterApp}
-          className="w-full py-3 rounded-full bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27] shadow-md transition cursor-pointer"
+          className="fl-depth w-full py-3 rounded-control bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27]  transition cursor-pointer"
         >
           {hasSession ? 'Entrar no Espaço Florável' : 'Ir para o Login'}
         </button>
@@ -282,7 +281,7 @@ export default function EmailConfirmationFlow({
       <button
         type="submit"
         disabled={loading || resending}
-        className="w-full py-3 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] disabled:opacity-60 shadow-md transition cursor-pointer"
+        className="fl-depth w-full py-3 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] disabled:opacity-60  transition cursor-pointer"
       >
         {loading ? 'Confirmando...' : 'Confirmar e-mail'}
       </button>

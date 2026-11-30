@@ -80,7 +80,7 @@ export default function InstallAppButton({ className = '' }) {
                 type="button"
                 onClick={() => setShowIosHelp(false)}
                 aria-label="Fechar"
-                className="absolute top-4 right-4 p-1.5 rounded-full text-stone-500 hover:bg-stone-100 cursor-pointer"
+                className="absolute top-4 right-4 p-1.5 rounded-control text-stone-500 hover:bg-stone-100 cursor-pointer"
               >
                 <X size={18} />
               </button>

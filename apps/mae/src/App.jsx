@@ -1,11 +1,7 @@
 // src/App.jsx
 import { Component, useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  Home, ClipboardList, HeartHandshake, MessageSquare, Calendar, Bell,
-  LogOut, ArrowRight, ChevronLeft, BookOpen, Eye, Menu, X, Users,
-  Star, ShieldAlert
-} from 'lucide-react';
+import { Bell, LogOut, ChevronLeft, Menu, X } from 'lucide-react';
 import InstallAppButton from './Components/Pwa/InstallAppButton';
 import { getApiBase, fetchCurrentUserProfile } from '@floravel/shared';
 
@@ -21,6 +17,7 @@ import BibliotecaScreen from './Screen/Community/BibliotecaScreen';
 import FeedbacksScreen from './Screen/Feedback/FeedbacksScreen';
 import AcessibilidadeScreen from './Screen/Accessibility/AcessibilidadeScreen';
 import DenunciasScreen from './Screen/Safety/DenunciasScreen';
+import LojinhaFloresScreen from './Screen/Gamification/LojinhaFloresScreen';
 
 // CONTEXTO E BARRA DE ACESSIBILIDADE
 import {
@@ -34,42 +31,19 @@ import InviteModal from './Screen/Dashboard/components/InviteModal';
 import OnboardingQuizModal from './Components/Onboarding/OnboardingQuizModal';
 import DenunciaModal from './Components/Safety/DenunciaModal';
 
-// ITEM DE NAVEGAÇÃO COM FEEDBACK TÁTIL E HOVER VISÍVEL
-const NavItem = ({ icon, label, active, onClick, badge }) => (
+// ITEM DE NAVEGAÇÃO: tipográfico, com a folha Florável marcando onde a mãe está
+// (estilo em packages/shared/src/styles/floravel-ui.css → .fl-nav-item)
+const NavItem = ({ label, active, onClick, badge }) => (
   <button
     type="button"
     onClick={onClick}
-    className={`group relative w-full flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] font-medium transition-all duration-200 font-dmsans cursor-pointer select-none active:scale-[0.98] ${
-      active
-        ? 'bg-[#F4DDE5] text-[#294D33] font-bold shadow-xs border border-[#E8A9BB]/40'
-        : 'text-stone-700 hover:bg-[#F4DDE5]/45 hover:text-[#294D33]'
-    }`}
+    aria-current={active ? 'page' : undefined}
+    className="fl-nav-item font-dmsans select-none"
   >
-    <span
-      className={`absolute left-0 top-2.5 bottom-2.5 w-1.5 rounded-r-full transition-all duration-300 ${
-        active
-          ? 'bg-[#294D33] scale-y-100 opacity-100'
-          : 'bg-[#E8A9BB] scale-y-0 opacity-0 group-hover:scale-y-100 group-hover:opacity-100'
-      }`}
-    />
-
-    <div className="flex items-center gap-3.5 min-w-0">
-      <span
-        className={`shrink-0 transition-all duration-200 ${
-          active
-            ? 'text-[#294D33] scale-105'
-            : 'text-stone-500 group-hover:text-[#294D33]'
-        }`}
-      >
-        {icon}
-      </span>
-      <span className="truncate">
-        {label}
-      </span>
-    </div>
+    <span className="truncate">{label}</span>
 
     {badge && (
-      <span className="shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#294D33] text-white shadow-2xs">
+      <span className="fl-tag shrink-0 bg-[#294D33] text-[#FBF7F2]">
         {badge}
       </span>
     )}
@@ -100,26 +74,23 @@ const LogoutModal = ({ isOpen, onConfirm, onCancel }) => {
       onClick={onCancel}
     >
       <div 
-        className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center font-dmsans border border-stone-100 text-[#2B2829]"
+        className="bg-[#FFFDFC] rounded-[18px] p-8 max-w-sm w-full shadow-[0_2px_6px_rgba(43,40,41,.06),0_28px_56px_-24px_rgba(31,58,39,.4)] text-center font-dmsans border border-[#EADFDA] text-[#2B2829] animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-16 h-16 rounded-full bg-[#F4DDE5] text-red-600 mx-auto flex items-center justify-center mb-4 shadow-xs">
-          <LogOut size={28} />
-        </div>
-        <h3 className="text-[24px] font-fraunces font-bold text-[#2B2829] mb-2">Sair da conta?</h3>
-        <p className="text-[14px] text-stone-600 mb-8 font-medium">Tem certeza de que deseja sair do seu espaço seguro?</p>
+        <h3 className="text-[26px] font-fraunces font-normal tracking-[-0.015em] text-[#1F3A27] mb-2">Sair da conta?</h3>
+        <p className="text-[14.5px] text-[#5A5254] mb-7 leading-relaxed">Tem certeza de que deseja sair do seu espaço seguro?</p>
         <div className="flex gap-3">
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 px-6 py-3 rounded-full border border-stone-200 text-stone-700 font-bold hover:bg-stone-50 transition cursor-pointer"
+            className="fl-btn fl-btn--secondary flex-1"
           >
             Cancelar
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="flex-1 px-6 py-3 rounded-full bg-red-600 text-white font-bold hover:bg-red-700 transition shadow-sm cursor-pointer"
+            className="fl-btn fl-btn--danger flex-1"
           >
             Sim, sair
           </button>
@@ -206,7 +177,56 @@ function AppContent() {
 
   const [agendamentosGlobais, setAgendamentosGlobais] = useState([]);
   const [profEmFoco, setProfEmFoco] = useState(null);
-  const [flowersCount, setFlowersCount] = useState(12);
+  const [flowersCount, setFlowersCount] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem('floravel_flores_saldo'));
+      return Number.isFinite(saved) && saved >= 0 ? saved : 12;
+    } catch {
+      return 12;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('floravel_flores_saldo', String(flowersCount));
+    } catch {}
+  }, [flowersCount]);
+
+  useEffect(() => {
+    let active = true;
+    try {
+      const token = localStorage.getItem('floravel_jwt');
+      const sessao = JSON.parse(localStorage.getItem('floravel_mae_sessao') || '{}');
+      const maeId = sessao?.perfilId || sessao?.usuarioId;
+      if (!token || !maeId) return;
+
+      fetch(`${getApiBase()}/api/maes/${encodeURIComponent(maeId)}/flores`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!active || !data) return;
+          if (typeof data.saldoFlores === 'number') {
+            setFlowersCount(data.saldoFlores);
+          }
+          if (Array.isArray(data.resgates)) {
+            const normalizados = data.resgates.map((r) => ({
+              id: r.id,
+              titulo: r.titulo,
+              custo: r.custo,
+              codigo: r.codigoVoucher || r.codigo,
+              data: r.dataResgate
+                ? new Date(r.dataResgate).toLocaleDateString('pt-BR')
+                : new Date().toLocaleDateString('pt-BR'),
+            }));
+            localStorage.setItem('floravel_resgates_flores', JSON.stringify(normalizados));
+          }
+        })
+        .catch(() => {});
+    } catch {}
+    return () => {
+      active = false;
+    };
+  }, []);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [isGlobalDenunciaOpen, setIsGlobalDenunciaOpen] = useState(false);
   const [denunciaTarget, setDenunciaTarget] = useState({ targetUser: '', targetCodigoPublico: '', context: 'Plataforma Geral' });
@@ -292,8 +312,10 @@ function AppContent() {
         return 'Feedbacks & Avaliações';
       case 'accessibility':
         return 'Acessibilidade & Inclusão';
+      case 'flores':
+        return 'Clube & Lojinha de Flores';
       default:
-        return 'Florável';
+        return 'FLORÁVEL';
     }
   };
 
@@ -325,8 +347,8 @@ function AppContent() {
               alt="Logo Florável" 
               className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="text-[26px] font-fraunces text-[#294D33] font-bold tracking-tight transition-opacity duration-300 group-hover:opacity-85">
-              florável
+            <span className="text-[24px] font-fraunces text-black font-bold tracking-wider uppercase transition-opacity duration-300 group-hover:opacity-85">
+              FLORÁVEL
             </span>
           </div>
 
@@ -346,50 +368,60 @@ function AppContent() {
             import.meta.env.VITE_LANDING_URL ||
             (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
               ? 'http://localhost:5173'
-              : 'https://froravel-front.vercel.app')
+              : 'https://www.floravel.com.br')
           }
-          className="flex items-center justify-between px-3.5 py-2 mx-2 mb-4 rounded-xl text-xs font-semibold text-[#516B55] bg-[#FCF7F9] hover:bg-[#F4DDE5]/60 border border-[#E8A9BB]/40 transition"
+          className="group flex items-center justify-between min-h-[40px] px-3.5 mx-1 mb-5 rounded-control text-[13px] font-semibold text-[#516B55] hover:text-[#1F3A27] bg-[#FCF7F9] hover:bg-[#F7EEF1] border border-[#EADFDA] hover:border-[#E3CBD3]"
           title="Voltar para a Landing Page principal"
         >
-          <span>← Portal Principal</span>
-          <span className="text-[10px] text-stone-400">Início</span>
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
+            Portal Principal
+          </span>
+          <span className="text-[11px] font-medium text-[#8C8386]">Início</span>
         </a>
 
-        <nav className="space-y-1">
-          <NavItem icon={<Home size={20} />} label="Início" active={activeTab === 'home'} onClick={() => handleTabChange('home')} />
-          <NavItem icon={<ClipboardList size={20} />} label="Diário & Triagem" active={activeTab === 'quiz'} onClick={() => handleTabChange('quiz')} />
-          <NavItem icon={<HeartHandshake size={20} />} label="Rede de Apoio" active={activeTab === 'network'} onClick={() => handleTabChange('network')} />
-          <NavItem icon={<MessageSquare size={20} />} label="Rodas de Conversa" active={activeTab === 'groups'} onClick={() => handleTabChange('groups')} />
-          <NavItem icon={<Users size={20} />} label="Comunidade" active={activeTab === 'feed'} onClick={() => handleTabChange('feed')} />
-          <NavItem icon={<Calendar size={20} />} label="Meus Agendamentos" active={activeTab === 'booking'} onClick={() => handleTabChange('booking')} />
-          <NavItem icon={<BookOpen size={20} />} label="Biblioteca & Conteúdos" active={activeTab === 'library'} onClick={() => handleTabChange('library')} />
-          <NavItem icon={<ShieldAlert size={20} />} label="Denúncias" active={activeTab === 'safety'} onClick={() => handleTabChange('safety')} />
-          <NavItem icon={<Eye size={20} />} label="Acessibilidade" active={activeTab === 'accessibility'} onClick={() => handleTabChange('accessibility')} />
+        <nav className="space-y-0.5" aria-label="Navegação do portal da mãe">
+          <NavItem label="Início" active={activeTab === 'home'} onClick={() => handleTabChange('home')} />
+          <NavItem label="Diário & Triagem" active={activeTab === 'quiz'} onClick={() => handleTabChange('quiz')} />
+          <NavItem label="Rede de Apoio" active={activeTab === 'network'} onClick={() => handleTabChange('network')} />
+          <NavItem label="Rodas de Conversa" active={activeTab === 'groups'} onClick={() => handleTabChange('groups')} />
+          <NavItem label="Comunidade" active={activeTab === 'feed'} onClick={() => handleTabChange('feed')} />
+          <NavItem label="Meus Agendamentos" active={activeTab === 'booking'} onClick={() => handleTabChange('booking')} />
+          <NavItem label="Biblioteca & Conteúdos" active={activeTab === 'library'} onClick={() => handleTabChange('library')} />
+          <NavItem label="Lojinha de Flores" active={activeTab === 'flores'} onClick={() => handleTabChange('flores')} />
+          <NavItem label="Denúncias" active={activeTab === 'safety'} onClick={() => handleTabChange('safety')} />
+          <NavItem label="Acessibilidade" active={activeTab === 'accessibility'} onClick={() => handleTabChange('accessibility')} />
         </nav>
 
         {/* CARD DE ACOLHIMENTO RÁPIDO */}
         <div
-          className="mt-5 bg-[#F4DDE5] p-4 rounded-3xl mx-1 cursor-pointer transition-all duration-300 border border-[#E8A9BB]/30 hover:border-[#E8A9BB]/70 hover:shadow-md group"
+          className="fl-lift mt-6 mx-1 overflow-hidden rounded-card bg-[#F4DDE5] border border-[#EBCBD5] cursor-pointer group"
           onClick={() => handleTabChange('network')}
         >
-          <div className="w-9 h-9 rounded-2xl bg-white/80 text-[#294D33] flex items-center justify-center mb-2.5 shadow-2xs">
-            <HeartHandshake className="text-[#294D33]" size={18} />
+          <img
+            src="/img/ilustracoes/hero-rede.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="block w-full h-[60px] object-cover object-[50%_35%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+          <div className="p-4 pt-3.5">
+            <p className="font-fraunces text-[17px] leading-snug tracking-[-0.01em] text-[#1F3A27] mb-1">Você não está sozinha.</p>
+            <p className="text-[12.5px] text-[#5B4A50] mb-3 leading-relaxed">
+              Estamos aqui para acolher você a qualquer hora.
+            </p>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleTabChange('network');
+              }}
+              className="fl-btn fl-btn--sm fl-btn--primary w-full justify-between"
+            >
+              <span>Preciso de ajuda</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+            </button>
           </div>
-          <p className="text-[14px] font-bold text-[#2B2829] mb-1">Você não está sozinha.</p>
-          <p className="text-[12px] text-stone-700 mb-3 leading-relaxed font-medium">
-            Estamos aqui para acolher você a qualquer hora.
-          </p>
-          <button 
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleTabChange('network');
-            }}
-            className="text-[#294D33] text-[13px] font-bold flex items-center gap-1.5 group-hover:gap-2.5 transition-all cursor-pointer"
-          >
-            <span>Preciso de ajuda</span>
-            <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
         </div>
       </div>
 
@@ -415,8 +447,9 @@ function AppContent() {
         </div>
         <button 
           onClick={() => setIsLogoutModalOpen(true)} 
-          className="p-2 text-stone-400 hover:text-red-600 hover:bg-red-50 transition-all duration-200 rounded-xl cursor-pointer shrink-0"
+          className="p-2.5 text-[#8C8386] hover:text-red-700 hover:bg-red-50 rounded-control cursor-pointer shrink-0"
           title="Sair da conta"
+          aria-label="Sair da conta"
         >
           <LogOut size={19} />
         </button>
@@ -439,7 +472,7 @@ function AppContent() {
             import.meta.env.VITE_LANDING_URL ||
             (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
               ? 'http://localhost:5173'
-              : 'https://froravel-front.vercel.app');
+              : 'https://www.floravel.com.br');
           window.location.href = landingTarget;
         }}
         onCancel={() => setIsLogoutModalOpen(false)}
@@ -502,6 +535,7 @@ function AppContent() {
               flowersCount={flowersCount}
               targetFlowers={15}
               onOpenInvite={() => setIsInviteModalOpen(true)}
+              onOpenLojinha={() => handleTabChange('flores')}
             />
 
             <div className="hidden md:block">
@@ -524,7 +558,7 @@ function AppContent() {
                 )}
               </button>
               {isNotifOpen && (
-                <div className="fixed left-3 right-3 sm:left-auto sm:right-0 top-18 sm:top-full mt-2 sm:w-80 max-w-sm sm:max-w-none mx-auto sm:mx-0 bg-white rounded-3xl shadow-2xl border border-stone-100 overflow-hidden animate-fadeIn z-50">
+                <div className="fixed left-3 right-3 sm:absolute sm:left-auto sm:right-0 top-18 sm:top-full mt-2 sm:w-80 max-w-sm sm:max-w-none mx-auto sm:mx-0 bg-white rounded-3xl shadow-2xl border border-stone-100 overflow-hidden animate-fadeIn z-50">
                   <div className="p-4 border-b border-stone-100 flex items-center justify-between">
                     <h4 className="font-bold text-[#2B2829] text-[15px]">Notificações</h4>
                     <span className="text-[12px] text-[#294D33] font-bold">Tudo lido</span>
@@ -559,6 +593,7 @@ function AppContent() {
 
         {/* ÁREA DINÂMICA DE CONTEÚDO */}
         <div className="flex-1 overflow-y-auto scroll-smooth p-4 sm:p-8 lg:px-12 xl:px-16 pb-28 lg:pb-20 bg-[#FCF7F9]">
+          <div key={activeTab} className="fl-rise">
           {activeTab === 'home' && (
             <DashboardScreen
               setActiveTab={handleTabChange}
@@ -604,6 +639,20 @@ function AppContent() {
             />
           )}
           {activeTab === 'accessibility' && <AcessibilidadeScreen />}
+          {activeTab === 'flores' && (
+            <LojinhaFloresScreen
+              flowersCount={flowersCount}
+              onSpendFlowers={(custo, novoSaldoServidor) =>
+                setFlowersCount((prev) =>
+                  typeof novoSaldoServidor === 'number'
+                    ? novoSaldoServidor
+                    : Math.max(0, prev - custo)
+                )
+              }
+              onOpenInvite={() => setIsInviteModalOpen(true)}
+              onGoToNetwork={() => handleTabChange('network')}
+            />
+          )}
 
           {activeTab === 'booking' && (
             <AgendamentoScreen
@@ -620,19 +669,20 @@ function AppContent() {
               setProfEmFoco={setProfEmFoco}
             />
           )}
+          </div>
         </div>
 
         {/* BARRA DE NAVEGAÇÃO INFERIOR PARA MOBILE */}
         <nav
-          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E4DAD5] px-2 py-1.5 flex items-center justify-around"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FFFDFC]/95 backdrop-blur-md border-t border-[#E4DAD5] shadow-[0_-8px_24px_-16px_rgba(31,58,39,.25)] px-2 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))] flex items-center justify-around"
           aria-label="Navegação principal mobile"
         >
           {[
-            { id: 'home', label: 'Início', icon: <Home size={19} /> },
-            { id: 'network', label: 'Rede', icon: <HeartHandshake size={19} /> },
-            { id: 'quiz', label: 'Diário', icon: <ClipboardList size={19} /> },
-            { id: 'groups', label: 'Rodas', icon: <MessageSquare size={19} /> },
-            { id: 'booking', label: 'Agenda', icon: <Calendar size={19} /> },
+            { id: 'home', label: 'Início' },
+            { id: 'network', label: 'Rede' },
+            { id: 'quiz', label: 'Diário' },
+            { id: 'groups', label: 'Rodas' },
+            { id: 'booking', label: 'Agenda' },
           ].map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -640,14 +690,10 @@ function AppContent() {
                 key={item.id}
                 type="button"
                 onClick={() => handleTabChange(item.id)}
-                className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-medium transition cursor-pointer ${
-                  isActive
-                    ? 'text-[#1F3A27] font-bold bg-[#F4DDE5]/60'
-                    : 'text-[#6B6365] hover:text-[#1F3A27]'
-                }`}
+                aria-current={isActive ? 'page' : undefined}
+                className="fl-tab"
               >
-                {item.icon}
-                <span className="mt-0.5">{item.label}</span>
+                <span>{item.label}</span>
               </button>
             );
           })}
@@ -656,7 +702,7 @@ function AppContent() {
         <InviteModal
           isOpen={isInviteModalOpen}
           onClose={() => setIsInviteModalOpen(false)}
-          userName="Mariana"
+          userName={primeiroNomeAtual}
           flowersCount={flowersCount}
           onInviteSuccess={(bonus) => setFlowersCount((prev) => prev + bonus)}
         />
@@ -736,7 +782,7 @@ class AppErrorBoundary extends Component {
             <button
               type="button"
               onClick={this.handleRecover}
-              className="px-6 py-3 rounded-full bg-[#294D33] text-white font-bold text-sm hover:bg-[#1f3c27] transition cursor-pointer"
+              className="fl-depth px-6 py-3 rounded-control bg-[#294D33] text-white font-bold text-sm hover:bg-[#1f3c27] transition cursor-pointer"
             >
               Limpar cache e recarregar
             </button>

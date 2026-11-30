@@ -1,16 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { 
-  ClipboardCheck, 
-  CalendarHeart, 
-  Users, 
-  Stethoscope, 
-  Check, 
-  Sparkles, 
-  ShieldCheck, 
-  ArrowRight,
-  Heart
-} from "lucide-react";
+import { ClipboardCheck, CalendarHeart, Users, Stethoscope, Check, ArrowRight } from 'lucide-react';
 import { BotanicalBranch, MaternalLineArt } from "../../Components/Common/BotanicalDecor";
 
 const passosJornada = [
@@ -127,7 +117,6 @@ export default function JornadaMaeScreen() {
             
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white shadow-xs border border-[#73937E]/20 text-[#2F3A36] text-xs font-bold uppercase tracking-wider">
-                <ShieldCheck size={14} className="text-[#73937E]" />
                 Transparência & Acesso Democrático
               </div>
 
@@ -164,7 +153,6 @@ export default function JornadaMaeScreen() {
             {/* Coluna de Plano Opcional e Extensão */}
             <div className="lg:col-span-4 bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-[#F4C4D4] shadow-sm">
               <div className="flex items-center gap-2 text-xs font-bold text-[#C96E82] uppercase tracking-wider mb-2">
-                <Sparkles size={16} />
                 Plano Opcional Estendido
               </div>
               <h4 className="font-display text-lg font-medium text-[#27272A] mb-2">
@@ -175,7 +163,7 @@ export default function JornadaMaeScreen() {
               </p>
               <Link
                 to="/cadastro"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#2F3A36] hover:bg-[#1F3224] text-white text-xs font-semibold shadow-xs transition"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-control bg-[#2F3A36] hover:bg-[#1F3224] text-white text-xs font-semibold shadow-xs transition"
               >
                 <span>Acessar ferramentas gratuitas</span>
                 <ArrowRight size={14} />

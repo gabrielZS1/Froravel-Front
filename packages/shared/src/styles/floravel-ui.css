@@ -1,0 +1,681 @@
+/* ==========================================================================
+   Florável · camada visual compartilhada
+   Importada pelos quatro apps (landing, mãe, psicólogo, RH) logo depois do
+   Tailwind. Concentra o que antes estava espalhado em classes soltas:
+   superfícies, botões, avisos, campos, navegação e movimento.
+
+   Regras da casa:
+   - Nada de pílula como padrão: controles usam --fl-r-control (10px).
+   - Profundidade vem de tom + sombra com deslocamento, nunca halo colorido.
+   - Avisos nunca usam o amarelo genérico; cada tom nasce da paleta Florável.
+   - Todo movimento respeita prefers-reduced-motion e a classe .reduce-motion.
+   ========================================================================== */
+
+@theme {
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
+
+  /* Escalas semânticas reescritas na paleta Florável.
+     O código usa amber/yellow/red/emerald/green em ~260 pontos; em vez de
+     caçar cada um, a própria escala passa a falar a língua da marca:
+     - amber/yellow → areia e terra (atenção sem o amarelo de biblioteca)
+     - red          → rosa vinho (erro e ação destrutiva sem alarme)
+     - emerald/green→ verdes botânicos da marca (sucesso, confirmação)
+     Os tons 600+ mantêm contraste AA sobre branco e sobre o tom 50. */
+  --color-amber-50: #FAF4EC;
+  --color-amber-100: #F4E8D8;
+  --color-amber-200: #EAD6BC;
+  --color-amber-300: #DDBF9A;
+  --color-amber-400: #CDA275;
+  --color-amber-500: #B8864F;
+  --color-amber-600: #9C6C3A;
+  --color-amber-700: #7E552D;
+  --color-amber-800: #634325;
+  --color-amber-900: #4E351F;
+  --color-amber-950: #2E1F12;
+
+  --color-yellow-50: #FAF4EC;
+  --color-yellow-100: #F4E8D8;
+  --color-yellow-200: #EAD6BC;
+  --color-yellow-300: #DDBF9A;
+  --color-yellow-400: #CDA275;
+  --color-yellow-500: #B8864F;
+  --color-yellow-600: #9C6C3A;
+  --color-yellow-700: #7E552D;
+  --color-yellow-800: #634325;
+  --color-yellow-900: #4E351F;
+  --color-yellow-950: #2E1F12;
+
+  --color-red-50: #FBF1F1;
+  --color-red-100: #F6E0E1;
+  --color-red-200: #EDC5C8;
+  --color-red-300: #E0A1A7;
+  --color-red-400: #CC7883;
+  --color-red-500: #B4505F;
+  --color-red-600: #9A3D4C;
+  --color-red-700: #7F3140;
+  --color-red-800: #682936;
+  --color-red-900: #55232E;
+  --color-red-950: #331218;
+
+  --color-emerald-50: #EEF4EE;
+  --color-emerald-100: #DDE9DD;
+  --color-emerald-200: #C1D6C3;
+  --color-emerald-300: #9DBDA1;
+  --color-emerald-400: #75A07C;
+  --color-emerald-500: #4F8059;
+  --color-emerald-600: #3B6845;
+  --color-emerald-700: #2E5438;
+  --color-emerald-800: #26452E;
+  --color-emerald-900: #1F3A27;
+  --color-emerald-950: #13241A;
+
+  --color-green-50: #EEF4EE;
+  --color-green-100: #DDE9DD;
+  --color-green-200: #C1D6C3;
+  --color-green-300: #9DBDA1;
+  --color-green-400: #75A07C;
+  --color-green-500: #4F8059;
+  --color-green-600: #3B6845;
+  --color-green-700: #2E5438;
+  --color-green-800: #26452E;
+  --color-green-900: #1F3A27;
+  --color-green-950: #13241A;
+
+  /* Tokens de estado que os portais já declaram, agora na paleta */
+  --color-info: #516B55;
+  --color-success: #3B6845;
+  --color-warning: #B07D48;
+  --color-error: #9A3D4C;
+}
+
+:root {
+  /* Superfícies e tinta */
+  --fl-canvas: #FCF7F9;
+  --fl-paper: #FFFDFC;
+  --fl-linen: #F5ECE3;
+  --fl-blush: #F4DDE5;
+  --fl-blush-deep: #E8A9BB;
+  --fl-forest: #294D33;
+  --fl-forest-deep: #1F3A27;
+  --fl-forest-ink: #22422B;
+  --fl-sage: #516B55;
+  --fl-ink: #2B2829;
+  --fl-ink-soft: #5A5254;
+  --fl-hairline: #E4DAD5;
+  --fl-line-strong: #D6CAC4;
+
+  /* Raios */
+  --fl-r-control: 10px;
+  --fl-r-card: 14px;
+  --fl-r-panel: 18px;
+
+  /* Profundidade: luz vem de cima, sombra quente puxada para o verde */
+  --fl-shadow-rest: 0 1px 1px rgba(43, 40, 41, .04), 0 2px 6px -2px rgba(41, 77, 51, .08);
+  --fl-shadow-raised: 0 1px 2px rgba(43, 40, 41, .05), 0 10px 24px -12px rgba(41, 77, 51, .22);
+  --fl-shadow-float: 0 2px 6px rgba(43, 40, 41, .06), 0 24px 48px -20px rgba(31, 58, 39, .32);
+
+  /* Movimento */
+  --fl-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --fl-ease-press: cubic-bezier(.3, .7, .4, 1);
+  --fl-dur-quick: 160ms;
+  --fl-dur-base: 240ms;
+
+  /* Folha: marca botânica mínima usada em avisos, navegação e erros */
+  --fl-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 14.5C1.2 7.4 5.6 1.8 14.6 1.4c.5 8.4-4.6 13.4-13.1 13.1z'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Base: superfícies do navegador que ninguém desenhou
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    accent-color: var(--fl-forest);
+    caret-color: var(--fl-forest);
+    scrollbar-color: #D9CFCB transparent;
+    -webkit-tap-highlight-color: rgba(41, 77, 51, .08);
+  }
+
+  ::selection {
+    background-color: #E6AEB7;
+    color: var(--fl-forest-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fl-forest);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: .22em;
+    text-decoration-thickness: from-font;
+  }
+
+  /* Substitui o antigo "transition: all" (caro e com saltos de layout) */
+  button,
+  [role="button"],
+  a {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity, text-decoration-color;
+    transition-duration: var(--fl-dur-quick);
+    transition-timing-function: var(--fl-ease-out);
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:active {
+    transform: translateY(1px) scale(.985);
+    transition-duration: 60ms;
+  }
+
+  input,
+  select,
+  textarea {
+    transition-property: border-color, box-shadow, background-color;
+    transition-duration: var(--fl-dur-quick);
+    transition-timing-function: var(--fl-ease-out);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #756C6F;
+    opacity: 1;
+  }
+
+  /* Campos marcados como inválidos ficam claros sem gritar */
+  :is(input, select, textarea)[aria-invalid="true"] {
+    border-color: #C98C96;
+    background-color: #FFFBFB;
+  }
+
+  :is(input, select, textarea)[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px rgba(180, 80, 95, .12);
+  }
+
+  /* Números de agenda, saldo e contadores alinham em coluna */
+  time,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Componentes
+   -------------------------------------------------------------------------- */
+@layer components {
+
+  /* ---------- Botões ---------- */
+  .fl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 46px;
+    padding: 0 1.375rem;
+    border: 1px solid transparent;
+    border-radius: var(--fl-r-control);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .003em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+  }
+
+  .fl-btn:disabled,
+  .fl-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .fl-btn--sm { min-height: 38px; padding: 0 .875rem; font-size: .875rem; border-radius: 8px; }
+  .fl-btn--lg { min-height: 54px; padding: 0 1.75rem; font-size: 1rem; }
+  .fl-btn--block { display: flex; width: 100%; }
+
+  /* Primário: verde profundo com luz no topo e uma sombra que assenta o botão */
+  .fl-btn--primary {
+    background-color: var(--fl-forest);
+    color: #FBF7F2;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .14),
+      inset 0 -1px 0 rgba(0, 0, 0, .12),
+      0 1px 1px rgba(31, 58, 39, .2),
+      0 6px 14px -6px rgba(31, 58, 39, .5);
+  }
+  .fl-btn--primary:hover:not(:disabled) {
+    background-color: var(--fl-forest-ink);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .16),
+      inset 0 -1px 0 rgba(0, 0, 0, .14),
+      0 2px 3px rgba(31, 58, 39, .2),
+      0 12px 22px -10px rgba(31, 58, 39, .55);
+  }
+  .fl-btn--primary:active:not(:disabled) {
+    background-color: var(--fl-forest-deep);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .18), 0 1px 1px rgba(31, 58, 39, .2);
+  }
+  .fl-btn--primary:disabled,
+  .fl-btn--primary[aria-disabled="true"] {
+    background-color: #A9B8AC;
+    color: #F6F3EF;
+  }
+
+  /* Rosa antigo: CTA afetivo da landing sobre fundo verde */
+  .fl-btn--blush {
+    background-color: var(--fl-blush-deep);
+    color: var(--fl-forest-deep);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .35),
+      inset 0 -1px 0 rgba(122, 46, 58, .14),
+      0 6px 16px -8px rgba(0, 0, 0, .35);
+  }
+  .fl-btn--blush:hover:not(:disabled) {
+    background-color: #EDB8C7;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .4),
+      inset 0 -1px 0 rgba(122, 46, 58, .16),
+      0 12px 24px -10px rgba(0, 0, 0, .4);
+  }
+
+  /* Secundário: papel com contorno firme, sem competir com o primário */
+  .fl-btn--secondary {
+    background-color: var(--fl-paper);
+    border-color: var(--fl-line-strong);
+    color: var(--fl-forest);
+    box-shadow: 0 1px 0 rgba(43, 40, 41, .04), inset 0 -1px 0 rgba(43, 40, 41, .03);
+  }
+  .fl-btn--secondary:hover:not(:disabled) {
+    background-color: #F8F1EE;
+    border-color: #C7B9B2;
+    color: var(--fl-forest-deep);
+  }
+
+  /* Contorno claro para fundos escuros (seções verdes) */
+  .fl-btn--on-dark {
+    background-color: rgba(251, 246, 242, .06);
+    border-color: rgba(251, 246, 242, .34);
+    color: #FBF6F2;
+  }
+  .fl-btn--on-dark:hover:not(:disabled) {
+    background-color: rgba(251, 246, 242, .12);
+    border-color: rgba(251, 246, 242, .55);
+  }
+
+  /* Terciário: texto com sublinhado deslocado (padrão do DESIGN.md) */
+  .fl-btn--quiet {
+    min-height: 40px;
+    padding: 0 .25rem;
+    background: none;
+    color: var(--fl-forest);
+    text-decoration: underline;
+    text-decoration-color: rgba(41, 77, 51, .3);
+    text-underline-offset: .3em;
+  }
+  .fl-btn--quiet:hover:not(:disabled) {
+    text-decoration-color: currentColor;
+  }
+
+  /* Destrutivo: vinho sóbrio, sem vermelho de alarme */
+  .fl-btn--danger {
+    background-color: #7A2E3A;
+    color: #FFF7F6;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .12),
+      0 6px 14px -8px rgba(122, 46, 58, .6);
+  }
+  .fl-btn--danger:hover:not(:disabled) {
+    background-color: #6A2632;
+    transform: translateY(-1px);
+  }
+  .fl-btn--danger-soft {
+    background-color: #FBEDEE;
+    border-color: #EDC5C8;
+    color: #7A2E3A;
+  }
+  .fl-btn--danger-soft:hover:not(:disabled) {
+    background-color: #F6DFE1;
+    border-color: #E2AEB4;
+  }
+
+  /* ---------- Avisos e mensagens ----------
+     Estrutura: <div class="fl-notice fl-notice--attention" role="note">
+                  <p class="fl-notice__title">Título</p>
+                  <p>Texto…</p>
+                </div>
+     A folha à esquerda é a única marca; cada tom carrega o significado. */
+  .fl-notice {
+    --n-bg: #F1F5F0;
+    --n-line: #D3DFD4;
+    --n-ink: #2C4A35;
+    --n-mark: #6F8F75;
+    position: relative;
+    display: block;
+    padding: .875rem 1rem .875rem 2.5rem;
+    border: 1px solid var(--n-line);
+    border-radius: 12px;
+    background-color: var(--n-bg);
+    color: var(--n-ink);
+    font-size: .84375rem;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .fl-notice::before {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    top: 1.0625rem;
+    width: 12px;
+    height: 12px;
+    background-color: var(--n-mark);
+    -webkit-mask: var(--fl-leaf) center / contain no-repeat;
+    mask: var(--fl-leaf) center / contain no-repeat;
+  }
+  .fl-notice__title {
+    margin: 0 0 .125rem;
+    font-weight: 600;
+    font-size: .875rem;
+    letter-spacing: .002em;
+    color: var(--n-ink);
+  }
+  .fl-notice :is(p, ul, li) { color: inherit; }
+  .fl-notice strong { font-weight: 650; color: var(--n-ink); }
+  .fl-notice a { color: var(--n-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--n-ink) 35%, transparent); }
+  .fl-notice a:hover { text-decoration-color: currentColor; }
+  .fl-notice--compact { padding: .625rem .875rem .625rem 2.125rem; font-size: .8125rem; }
+  .fl-notice--compact::before { left: .8125rem; top: .8125rem; width: 10px; height: 10px; }
+
+  /* Orientação / informação: sálvia */
+  .fl-notice--info { --n-bg: #F1F5F0; --n-line: #D3DFD4; --n-ink: #2C4A35; --n-mark: #6F8F75; }
+  /* Atenção: areia quente com tinta de terra, no lugar do amarelo */
+  .fl-notice--attention { --n-bg: #F8F0E6; --n-line: #E8D5BD; --n-ink: #5C3F22; --n-mark: #B07D48; }
+  /* Erro: rosa vinho suave; diz o que houve sem punir */
+  .fl-notice--error { --n-bg: #FBF0F0; --n-line: #EFCDD0; --n-ink: #7A2E3A; --n-mark: #B4505F; }
+  /* Sucesso: verde folha */
+  .fl-notice--success { --n-bg: #EDF4EC; --n-line: #C9DDCB; --n-ink: #23432C; --n-mark: #3F7A4E; }
+  /* Acolhimento: blush da marca */
+  .fl-notice--care { --n-bg: #FBEFF3; --n-line: #EFCFD9; --n-ink: #5B2C3B; --n-mark: #C97C93; }
+  /* Privacidade e segurança: linho com tinta verde profunda */
+  .fl-notice--privacy { --n-bg: #F6F1E9; --n-line: #E2D7C6; --n-ink: #263A2C; --n-mark: #294D33; }
+  /* Versão para fundos escuros */
+  .fl-notice--on-dark { --n-bg: rgba(251, 246, 242, .07); --n-line: rgba(251, 246, 242, .18); --n-ink: #FBF6F2; --n-mark: #E8A9BB; }
+
+  /* ---------- Campos de formulário ---------- */
+  .fl-label {
+    display: block;
+    margin-bottom: .375rem;
+    font-size: .84375rem;
+    font-weight: 600;
+    color: #3A3537;
+  }
+  .fl-input {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: .75rem .9375rem;
+    border: 1px solid #DCD2CD;
+    border-radius: var(--fl-r-control);
+    background-color: var(--fl-paper);
+    color: var(--fl-ink);
+    font-size: .9375rem;
+    line-height: 1.4;
+    box-shadow: inset 0 1px 1px rgba(43, 40, 41, .03);
+  }
+  .fl-input:hover:not(:disabled):not(:focus) { border-color: #CBBEB8; }
+  .fl-input:focus {
+    outline: none;
+    border-color: var(--fl-forest);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(41, 77, 51, .12);
+  }
+  .fl-input:disabled { background-color: #F4EFEC; color: #8C8386; cursor: not-allowed; }
+  .fl-hint { margin-top: .375rem; font-size: .8125rem; line-height: 1.45; color: var(--fl-ink-soft); }
+  .fl-field-error {
+    position: relative;
+    margin-top: .375rem;
+    padding-left: 1rem;
+    font-size: .8125rem;
+    line-height: 1.45;
+    color: #8A3B48;
+  }
+  .fl-field-error::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .3em;
+    width: 9px;
+    height: 9px;
+    background-color: #B4505F;
+    -webkit-mask: var(--fl-leaf) center / contain no-repeat;
+    mask: var(--fl-leaf) center / contain no-repeat;
+  }
+
+  /* ---------- Seletor segmentado (abas Entrar/Criar, perfis, 30/50/90 min) ---------- */
+  .fl-segmented {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 12px;
+    background-color: #EFE8E4;
+    box-shadow: inset 0 1px 2px rgba(43, 40, 41, .06);
+  }
+  .fl-segmented > * {
+    flex: 1 1 0;
+    min-height: 42px;
+    border-radius: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #5E5759;
+  }
+  .fl-segmented > *:hover { color: var(--fl-forest); background-color: rgba(255, 255, 255, .45); }
+  .fl-segmented > [aria-selected="true"],
+  .fl-segmented > [aria-pressed="true"],
+  .fl-segmented > [data-active="true"] {
+    background-color: #fff;
+    color: var(--fl-forest);
+    box-shadow: 0 1px 2px rgba(43, 40, 41, .08), 0 2px 6px -2px rgba(41, 77, 51, .14);
+  }
+
+  /* ---------- Navegação lateral dos portais ---------- */
+  .fl-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    width: 100%;
+    min-height: 46px;
+    padding: .625rem .875rem .625rem 2rem;
+    border-radius: var(--fl-r-control);
+    font-size: .96875rem;
+    font-weight: 500;
+    color: #4A4345;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* Folha que brota no item ativo e aparece discreta no hover */
+  .fl-nav-item::before {
+    content: "";
+    position: absolute;
+    left: .875rem;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    background-color: var(--fl-blush-deep);
+    -webkit-mask: var(--fl-leaf) center / contain no-repeat;
+    mask: var(--fl-leaf) center / contain no-repeat;
+    opacity: 0;
+    transform: scale(.4) rotate(-30deg);
+    transition: opacity var(--fl-dur-base) var(--fl-ease-out), transform var(--fl-dur-base) var(--fl-ease-out), background-color var(--fl-dur-quick);
+  }
+  .fl-nav-item:hover { background-color: rgba(244, 221, 229, .42); color: var(--fl-forest-deep); }
+  .fl-nav-item:hover::before { opacity: .8; transform: scale(.8) rotate(-10deg); }
+  .fl-nav-item[aria-current="page"] {
+    background-color: var(--fl-blush);
+    color: var(--fl-forest-deep);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(232, 169, 187, .45), 0 1px 2px rgba(122, 46, 58, .06);
+  }
+  .fl-nav-item[aria-current="page"]::before {
+    background-color: var(--fl-forest);
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Abas da barra inferior mobile: texto com a folha brotando acima do ativo */
+  .fl-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    min-width: 58px;
+    min-height: 52px;
+    padding: 6px 10px 6px;
+    border-radius: var(--fl-r-control);
+    font-size: .78125rem;
+    font-weight: 500;
+    color: #6B6365;
+    cursor: pointer;
+  }
+  .fl-tab::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    background-color: #D9CFCB;
+    -webkit-mask: var(--fl-leaf) center / contain no-repeat;
+    mask: var(--fl-leaf) center / contain no-repeat;
+    transition: background-color var(--fl-dur-base) var(--fl-ease-out), transform var(--fl-dur-base) var(--fl-ease-out);
+  }
+  .fl-tab:hover { color: var(--fl-forest-deep); }
+  .fl-tab[aria-current="page"] { color: var(--fl-forest-deep); font-weight: 650; background-color: rgba(244, 221, 229, .55); }
+  .fl-tab[aria-current="page"]::before { background-color: var(--fl-forest); transform: scale(1.25) rotate(-8deg); }
+
+  /* ---------- Superfícies ---------- */
+  .fl-surface {
+    background-color: var(--fl-paper);
+    border: 1px solid var(--fl-hairline);
+    border-radius: var(--fl-r-panel);
+    box-shadow: var(--fl-shadow-rest);
+  }
+  .fl-surface--raised { box-shadow: var(--fl-shadow-raised); }
+  .fl-surface--tonal { background-color: var(--fl-linen); border-color: #EADBCB; box-shadow: none; }
+
+  .fl-lift {
+    transition: transform var(--fl-dur-base) var(--fl-ease-out), box-shadow var(--fl-dur-base) var(--fl-ease-out), border-color var(--fl-dur-base);
+  }
+  @media (hover: hover) {
+    .fl-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--fl-shadow-raised);
+    }
+  }
+
+  /* Profundidade para botões primários já escritos em utilitários */
+  .fl-depth {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .14),
+      inset 0 -1px 0 rgba(0, 0, 0, .12),
+      0 1px 1px rgba(31, 58, 39, .18),
+      0 6px 14px -7px rgba(31, 58, 39, .5);
+  }
+  @media (hover: hover) {
+    .fl-depth:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .16),
+        inset 0 -1px 0 rgba(0, 0, 0, .14),
+        0 2px 3px rgba(31, 58, 39, .18),
+        0 12px 22px -10px rgba(31, 58, 39, .55);
+    }
+  }
+  .fl-depth:disabled { box-shadow: none; }
+
+  /* Marca de conclusão: a folha Florável brota quando algo é salvo */
+  .fl-done-mark {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-inline: auto;
+    background-color: var(--fl-forest);
+    -webkit-mask: var(--fl-leaf) center / contain no-repeat;
+    mask: var(--fl-leaf) center / contain no-repeat;
+    animation: fl-sprout 620ms var(--fl-ease-out) 80ms backwards;
+  }
+  .fl-done-mark--blush { background-color: #C97C93; }
+
+  /* Lista de benefícios com folhas no lugar de checks em círculo */
+  .fl-leaf-list > li {
+    position: relative;
+    padding-left: 1.625rem;
+  }
+  .fl-leaf-list > li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: .36em;
+    width: 12px;
+    height: 12px;
+    background-color: var(--fl-leaf-color, #6F8F75);
+    -webkit-mask: var(--fl-leaf) center / contain no-repeat;
+    mask: var(--fl-leaf) center / contain no-repeat;
+  }
+
+  /* Etiqueta discreta (substitui as pílulas em caixa alta) */
+  .fl-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .25rem .5rem;
+    border-radius: 6px;
+    font-size: .78125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: .005em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Movimento
+   -------------------------------------------------------------------------- */
+@keyframes fl-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fl-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fl-sprout {
+  0% { opacity: 0; transform: scale(.6) rotate(-24deg); }
+  60% { opacity: 1; transform: scale(1.06) rotate(4deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Entrada de tela: uma vez, curta, sem preencher depois (não prende modais fixed) */
+.fl-rise { animation: fl-rise 420ms var(--fl-ease-out) backwards; }
+.fl-stagger > * { animation: fl-rise 460ms var(--fl-ease-out) backwards; }
+.fl-stagger > :nth-child(2) { animation-delay: 50ms; }
+.fl-stagger > :nth-child(3) { animation-delay: 100ms; }
+.fl-stagger > :nth-child(4) { animation-delay: 150ms; }
+.fl-stagger > :nth-child(n + 5) { animation-delay: 200ms; }
+
+/* Menus e popovers */
+.fl-pop { transform-origin: top right; animation: fl-pop 180ms var(--fl-ease-out) backwards; }
+
+/* Confirmação: a folha brota uma vez quando algo é concluído */
+.fl-sprout { animation: fl-sprout 520ms var(--fl-ease-out) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-rise, .fl-stagger > *, .fl-pop, .fl-sprout { animation: none; }
+  .fl-lift:hover, .fl-depth:hover, .fl-btn:hover { transform: none !important; }
+  button:active, [role="button"]:active { transform: none; }
+  .fl-nav-item::before { transition: none; }
+}
+.reduce-motion :is(.fl-rise, .fl-stagger > *, .fl-pop, .fl-sprout) { animation: none !important; }

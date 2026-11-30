@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, ChevronLeft, LogOut, Menu, Volume2, Sun, Eye } from 'lucide-react';
+import { Bell, ChevronLeft, Menu } from 'lucide-react';
 import Sidebar from './Sidebar';
 import { menuItems } from './menuItems';
 import InstallAppButton from '../Pwa/InstallAppButton';
@@ -78,28 +78,25 @@ function LogoutModal({ isOpen, onConfirm, onCancel }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="logout-titulo"
-        className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center font-dmsans border border-stone-100 text-[#2B2829]"
+        className="bg-[#FFFDFC] rounded-[18px] p-8 max-w-sm w-full shadow-[0_2px_6px_rgba(43,40,41,.06),0_28px_56px_-24px_rgba(31,58,39,.4)] text-center font-dmsans border border-[#EADFDA] text-[#2B2829] animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-16 h-16 rounded-full bg-[#F4DDE5] text-red-600 mx-auto flex items-center justify-center mb-4 shadow-xs">
-          <LogOut size={28} />
-        </div>
-        <h3 id="logout-titulo" className="text-[24px] font-fraunces font-bold text-[#2B2829] mb-2">
+        <h3 id="logout-titulo" className="text-[26px] font-fraunces font-normal tracking-[-0.015em] text-[#1F3A27] mb-2">
           Sair da conta?
         </h3>
-        <p className="text-[14px] text-stone-600 mb-8 font-medium">Você vai voltar para a página inicial da Florável.</p>
+        <p className="text-[14.5px] text-[#5A5254] mb-7 leading-relaxed">Você vai voltar para a página inicial da Florável.</p>
         <div className="flex gap-3">
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 px-6 py-3 rounded-full border border-stone-200 text-stone-700 font-bold hover:bg-stone-50 transition cursor-pointer"
+            className="fl-btn fl-btn--secondary flex-1"
           >
             Cancelar
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="flex-1 px-6 py-3 rounded-full bg-red-600 text-white font-bold hover:bg-red-700 transition shadow-sm cursor-pointer"
+            className="fl-btn fl-btn--danger flex-1"
           >
             Sim, sair
           </button>
@@ -130,7 +127,7 @@ export default function DashboardLayout() {
   const isLocal =
     typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const landingUrl =
-    import.meta.env.VITE_LANDING_URL || (isLocal ? 'http://localhost:5173' : 'https://froravel-front.vercel.app');
+    import.meta.env.VITE_LANDING_URL || (isLocal ? 'http://localhost:5173' : 'https://www.floravel.com.br');
   const {
     psiProfile,
     cycleFontSize,
@@ -254,7 +251,7 @@ export default function DashboardLayout() {
             >
               <ChevronLeft size={20} />
             </button>
-            <span className="font-bold text-[#294D33] text-[15px] sm:text-lg truncate">
+            <span className="font-bold text-[#294D33] text-[0.9375rem] sm:text-lg truncate">
               {TITULOS[pathname] || 'Portal do Terapeuta'}
             </span>
           </div>
@@ -263,18 +260,17 @@ export default function DashboardLayout() {
             <InstallAppButton className="p-2 sm:px-3.5 bg-[#294D33] text-white hover:bg-[#1f3c27]" />
 
             {/* BARRA RÁPIDA DE ACESSIBILIDADE CLÍNICA PARA A PSICÓLOGA */}
-            <div className="hidden md:flex items-center gap-1 bg-[#FCF7F9] border border-[#E4DAD5] rounded-full px-2 py-1">
+            <div className="hidden md:flex items-center gap-0.5 bg-[#F6F0EC] border border-[#E4DAD5] rounded-[12px] p-1 shadow-[inset_0_1px_2px_rgba(43,40,41,.05)]">
               <button
                 type="button"
                 onClick={toggleClinicalVoiceSummary}
-                className={`px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 transition cursor-pointer ${
+                className={`min-h-[34px] px-3 rounded-[8px] text-[13px] font-semibold flex items-center cursor-pointer ${
                   isSpeaking
-                    ? 'bg-red-600 text-white'
-                    : 'text-[#294D33] hover:bg-[#EBF3ED]'
+                    ? 'bg-[#7A2E3A] text-white shadow-[0_1px_2px_rgba(0,0,0,.15)]'
+                    : 'text-[#294D33] hover:bg-white'
                 }`}
                 title="Ouvir resumo da agenda por voz (descanso ocular entre sessões)"
               >
-                <Volume2 size={14} />
                 <span>{isSpeaking ? 'Parar' : 'Ouvir Agenda'}</span>
               </button>
 
@@ -283,21 +279,21 @@ export default function DashboardLayout() {
                 onClick={() =>
                   setColorFilter(colorFilter === 'sepia_clinico' ? 'none' : 'sepia_clinico')
                 }
-                className={`px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 transition cursor-pointer ${
+                aria-pressed={colorFilter === 'sepia_clinico'}
+                className={`min-h-[34px] px-3 rounded-[8px] text-[13px] font-semibold flex items-center cursor-pointer ${
                   colorFilter === 'sepia_clinico'
-                    ? 'bg-[#294D33] text-white'
-                    : 'text-stone-600 hover:bg-stone-100'
+                    ? 'bg-[#294D33] text-white shadow-[0_1px_2px_rgba(0,0,0,.15)]'
+                    : 'text-[#5A5254] hover:bg-white hover:text-[#294D33]'
                 }`}
                 title="Modo Consultório (Filtro de Luz Quente anti-fadiga ocular)"
               >
-                <Sun size={13} />
                 <span>Consultório</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => cycleFontSize(-1)}
-                className="px-2 py-1 rounded-full text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer"
+                className="min-h-[34px] min-w-[34px] px-2 rounded-[8px] text-[13px] font-semibold text-[#5A5254] hover:bg-white hover:text-[#294D33] cursor-pointer"
                 title="Diminuir fonte"
               >
                 A-
@@ -305,7 +301,7 @@ export default function DashboardLayout() {
               <button
                 type="button"
                 onClick={() => cycleFontSize(1)}
-                className="px-2 py-1 rounded-full text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer"
+                className="min-h-[34px] min-w-[34px] px-2 rounded-[8px] text-[13px] font-semibold text-[#5A5254] hover:bg-white hover:text-[#294D33] cursor-pointer"
                 title="Aumentar fonte"
               >
                 A+
@@ -314,10 +310,10 @@ export default function DashboardLayout() {
               <button
                 type="button"
                 onClick={() => navigate('/acessibilidade')}
-                className="p-1.5 rounded-full text-[#294D33] hover:bg-[#EBF3ED] cursor-pointer"
+                className="min-h-[34px] px-3 rounded-[8px] text-[13px] font-semibold text-[#294D33] hover:bg-white cursor-pointer"
                 title="Abrir painel de Acessibilidade Clínica"
               >
-                <Eye size={14} />
+                Opções
               </button>
             </div>
 
@@ -332,7 +328,7 @@ export default function DashboardLayout() {
               >
                 <Bell size={20} />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-[#294D33] text-white text-[10px] font-bold rounded-full ring-2 ring-white flex items-center justify-center">
+                  <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-[#294D33] text-white text-[10px] font-bold rounded-md ring-2 ring-white flex items-center justify-center">
                     {unreadCount}
                   </span>
                 )}
@@ -406,29 +402,24 @@ export default function DashboardLayout() {
           ref={contentRef}
           className="flex-1 overflow-y-auto scroll-smooth p-4 sm:p-8 lg:px-12 xl:px-16 pb-24 lg:pb-20 bg-[#FCF7F9]"
         >
-          <div className="w-full max-w-6xl mx-auto animate-fadeIn" key={pathname}>
+          <div className="w-full max-w-6xl mx-auto fl-rise" key={pathname}>
             <Outlet />
           </div>
         </div>
 
         {/* BARRA INFERIOR NO CELULAR */}
         <nav
-          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E4DAD5] px-1 py-1.5 flex items-center justify-around overflow-x-auto scrollbar-none"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FFFDFC]/95 backdrop-blur-md border-t border-[#E4DAD5] shadow-[0_-8px_24px_-16px_rgba(31,58,39,.25)] px-1 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))] flex items-center justify-around overflow-x-auto scrollbar-none"
           aria-label="Navegação principal mobile"
         >
-          {menuItems.map(({ path, short, icon: Icon }) => (
+          {menuItems.map(({ path, short }) => (
             <NavLink
               key={path}
               to={path}
               end
-              className={({ isActive }) =>
-                `flex flex-col items-center justify-center py-1 px-1.5 min-w-[48px] rounded-xl text-[10px] sm:text-[11px] font-medium transition cursor-pointer shrink-0 ${
-                  isActive ? 'text-[#1F3A27] font-bold bg-[#F4DDE5]/70 shadow-2xs' : 'text-[#6B6365] hover:text-[#1F3A27]'
-                }`
-              }
+              className="fl-tab flex-1 min-w-0 px-1 text-[11px]"
             >
-              <Icon size={18} className="shrink-0" />
-              <span className="mt-0.5 leading-tight truncate">{short}</span>
+              <span className="leading-tight truncate">{short}</span>
             </NavLink>
           ))}
         </nav>

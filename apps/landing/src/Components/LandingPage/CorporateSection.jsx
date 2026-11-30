@@ -108,7 +108,7 @@ export default function CorporateSection() {
               className="liquid-glass p-8 rounded-[2.5rem] transition-all duration-300 text-left flex flex-col justify-between"
             >
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F4DDE5] text-[#294D33] border border-[#E8A9BB]/40">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-md bg-[#F4DDE5] text-[#294D33] border border-[#E8A9BB]/40">
                   {item.badge}
                 </span>
 
@@ -153,7 +153,7 @@ export default function CorporateSection() {
             <div className="flex items-center gap-3">
               <a
                 href={APP_LINKS.rh}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#F4DDE5] text-[#294D33] text-xs font-semibold hover:bg-[#E8A9BB]/60 transition"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-control bg-[#F4DDE5] text-[#294D33] text-xs font-semibold hover:bg-[#E8A9BB]/60 transition"
               >
                 <span>Ver demonstração interativa</span>
               </a>
@@ -234,7 +234,7 @@ export default function CorporateSection() {
                     </div>
 
                     <span
-                      className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                      className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-md ${
                         isDark
                           ? "bg-white/10 text-[#E8A9BB]"
                           : p.highlight
@@ -281,7 +281,7 @@ export default function CorporateSection() {
                 <button
                   type="button"
                   onClick={() => setShowDemoModal(true)}
-                  className={`w-full py-4 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer shadow-sm ${
+                  className={`w-full py-4 rounded-control text-xs font-semibold uppercase tracking-wider transition cursor-pointer shadow-sm ${
                     isDark
                       ? "bg-white text-[#16281B] hover:bg-[#F4DDE5]"
                       : p.highlight
@@ -306,7 +306,7 @@ export default function CorporateSection() {
           <div className="relative w-full max-w-lg bg-[#FCF7F9] rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-[#E8A9BB]/60">
             <button
               onClick={() => { setShowDemoModal(false); setDemoSent(false); }}
-              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-full transition"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition"
             >
               <X size={20} />
             </button>
@@ -373,7 +373,7 @@ export default function CorporateSection() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] shadow-md transition mt-2 cursor-pointer"
+                  className="fl-depth w-full py-4 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27]  transition mt-2 cursor-pointer"
                 >
                   Solicitar contato do time corporativo
                 </button>
@@ -388,7 +388,7 @@ export default function CorporateSection() {
                 </p>
                 <button
                   onClick={() => { setShowDemoModal(false); setDemoSent(false); }}
-                  className="py-3 px-8 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
+                  className="fl-depth py-3 px-8 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
                 >
                   Concluir
                 </button>

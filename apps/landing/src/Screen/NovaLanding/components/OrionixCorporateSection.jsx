@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, ShieldCheck, Check } from "lucide-react";
+import { ArrowUpRight, Check } from 'lucide-react';
 import { APP_LINKS } from "../../../utils/appLinks";
 
 const CORPORATE_PILLARS = [
@@ -110,14 +110,14 @@ export default function OrionixCorporateSection({ onOpenCorporateModal }) {
               <button
                 type="button"
                 onClick={onOpenCorporateModal}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#294D33] hover:bg-[#1B3322] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+                className="fl-depth inline-flex items-center gap-2 px-6 py-3 rounded-control bg-[#294D33] hover:bg-[#1B3322] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
               >
                 <span>Solicitar demonstração para o RH</span>
                 <ArrowUpRight size={15} />
               </button>
               <a
                 href={APP_LINKS.rh}
-                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white hover:bg-[#F4DDE5]/40 text-[#294D33] border border-[#294D33]/12 text-xs sm:text-sm font-semibold transition"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-control bg-white hover:bg-[#F4DDE5]/40 text-[#294D33] border border-[#294D33]/12 text-xs sm:text-sm font-semibold transition"
               >
                 <span>Abrir Dashboard RH</span>
               </a>
@@ -134,7 +134,7 @@ export default function OrionixCorporateSection({ onOpenCorporateModal }) {
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="px-3 py-1 rounded-full bg-[#F4DDE5]/55 text-[11px] font-semibold text-[#294D33]">
+                  <span className="px-3 py-1 rounded-md bg-[#F4DDE5]/55 text-[11px] font-semibold text-[#294D33]">
                     {item.tag}
                   </span>
                   <span className="font-mono text-xs text-[#6E9473] font-semibold">
@@ -150,7 +150,6 @@ export default function OrionixCorporateSection({ onOpenCorporateModal }) {
               </div>
 
               <div className="pt-4 mt-6 border-t border-[#294D33]/8 flex items-center gap-2 text-xs font-medium text-[#516B55]">
-                <ShieldCheck size={15} className="text-[#6E9473]" />
                 <span>Implementação simples com apoio ao RH</span>
               </div>
             </div>
@@ -174,7 +173,7 @@ export default function OrionixCorporateSection({ onOpenCorporateModal }) {
                   {/* Top Row: Badge + Orionix 3-Dot Indicator */}
                   <div className="flex items-center justify-between gap-2 mb-6">
                     <span
-                      className={`px-3.5 py-1 rounded-full text-xs font-semibold ${
+                      className={`px-3.5 py-1 rounded-md text-xs font-semibold ${
                         isDark
                           ? "bg-white/12 text-[#F4DDE5] border border-white/15"
                           : "bg-[#F9F8F6] text-[#294D33] border border-[#294D33]/10"
@@ -252,7 +251,7 @@ export default function OrionixCorporateSection({ onOpenCorporateModal }) {
                 <button
                   type="button"
                   onClick={onOpenCorporateModal}
-                  className={`w-full py-4 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`w-full py-4 rounded-control text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 ${
                     isDark
                       ? "bg-white hover:bg-[#F4DDE5] text-[#1B3122]"
                       : "bg-[#294D33] hover:bg-[#1B3122] text-white"

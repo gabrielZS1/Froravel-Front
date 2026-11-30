@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, Heart, ShieldCheck, CheckCircle2, X } from "lucide-react";
+import { ArrowRight, Heart, CheckCircle2, X } from 'lucide-react';
 import { BotanicalBranch, MaternalLineArt, OrganicHeroBackdrop } from "../../Components/Common/BotanicalDecor";
 
 export default function HomeScreen({ onOpenQuiz }) {
@@ -93,7 +93,7 @@ export default function HomeScreen({ onOpenQuiz }) {
             <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
               <button
                 onClick={() => setShowModal(true)}
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#2F3A36] hover:bg-[#1F3224] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#2F3A36]/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
+                className="group inline-flex items-center justify-center gap-3 rounded-control bg-[#2F3A36] hover:bg-[#1F3224] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-[#2F3A36]/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
               >
                 <span>Fazer autoavaliação gratuita</span>
                 <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -101,7 +101,7 @@ export default function HomeScreen({ onOpenQuiz }) {
 
               <a
                 href="#jornada"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white/80 hover:bg-white px-7 py-4 text-base font-semibold text-[#27272A] border border-[#F4C4D4] shadow-xs hover:border-[#73937E] transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 rounded-control bg-white/80 hover:bg-white px-7 py-4 text-base font-semibold text-[#27272A] border border-[#F4C4D4] shadow-xs hover:border-[#73937E] transition-all duration-300"
               >
                 Conhecer a jornada
               </a>
@@ -110,7 +110,6 @@ export default function HomeScreen({ onOpenQuiz }) {
             {/* Chips de Confiança e Metodologia Científica */}
             <div className="mt-10 pt-8 border-t border-[#73937E]/15 grid grid-cols-2 sm:grid-cols-3 gap-4 w-full">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck size={18} className="text-[#73937E] flex-shrink-0" />
                 <span className="text-xs font-medium text-[#52525B]">Triagem confidencial (Edimburgo)</span>
               </div>
               <div className="flex items-center gap-2.5">
@@ -118,7 +117,6 @@ export default function HomeScreen({ onOpenQuiz }) {
                 <span className="text-xs font-medium text-[#52525B]">100% livre de julgamentos</span>
               </div>
               <div className="flex items-center gap-2.5 col-span-2 sm:col-span-1">
-                <Sparkles size={18} className="text-[#73937E] flex-shrink-0" />
                 <span className="text-xs font-medium text-[#52525B]">Apoio clínico com psicólogas</span>
               </div>
             </div>
@@ -190,7 +188,7 @@ export default function HomeScreen({ onOpenQuiz }) {
             {/* Botão de Fechar */}
             <button
               onClick={handleResetQuiz}
-              className="absolute top-5 right-5 p-2 rounded-full text-[#52525B] hover:text-[#27272A] hover:bg-gray-100 transition"
+              className="absolute top-5 right-5 p-2 rounded-control text-[#52525B] hover:text-[#27272A] hover:bg-gray-100 transition"
               aria-label="Fechar"
             >
               <X size={20} />
@@ -236,7 +234,7 @@ export default function HomeScreen({ onOpenQuiz }) {
                 <button
                   disabled={selectedAnswer === null}
                   onClick={handleNext}
-                  className={`w-full py-3.5 rounded-full text-sm font-semibold transition-all ${
+                  className={`w-full py-3.5 rounded-control text-sm font-semibold transition-all ${
                     selectedAnswer !== null
                       ? "bg-[#2F3A36] text-white hover:bg-[#1F3224] shadow-md"
                       : "bg-gray-200 text-gray-400 cursor-not-allowed"
@@ -275,13 +273,13 @@ export default function HomeScreen({ onOpenQuiz }) {
                   <Link
                     to="/cadastro"
                     onClick={handleResetQuiz}
-                    className="flex-1 py-3.5 px-6 rounded-full bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] transition text-center shadow-md"
+                    className="flex-1 py-3.5 px-6 rounded-control bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] transition text-center shadow-md"
                   >
                     Criar conta gratuita
                   </Link>
                   <button
                     onClick={handleResetQuiz}
-                    className="py-3.5 px-6 rounded-full bg-white text-[#27272A] border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition"
+                    className="py-3.5 px-6 rounded-control bg-white text-[#27272A] border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition"
                   >
                     Fechar
                   </button>

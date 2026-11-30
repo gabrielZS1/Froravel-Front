@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Calendar, ArrowRight, ShieldCheck } from 'lucide-react';
+import { X, Calendar, ArrowRight } from 'lucide-react';
 
 const RECENT_RECORDS = [
-  { date: 'Hoje (01/11)', mood: '🌸 Serena', epds: 'Triagem estável', notes: 'Conseguiu dormir melhor à tarde. Bebê mamou tranquilo.', status: 'low' },
-  { date: 'Ontem (31/10)', mood: '🌿 Apoiada', epds: '-', notes: 'Roda de conversa com outras mães trouxe muito alívio.', status: 'low' },
-  { date: '30/10', mood: '☕ Cansada', epds: '-', notes: 'Noite com cólica e despertares de hora em hora.', status: 'medium' },
-  { date: '29/10', mood: '🤍 Acolhida', epds: '-', notes: 'Parceiro assumiu o banho do bebê, tempo para um banho quente.', status: 'low' },
-  { date: '18/10', mood: '🌧️ Sensível', epds: 'EPDS: 6/30 (Baixo risco)', notes: 'Triagem quinzenal realizada. Sensação de baby blues passageiro.', status: 'low' },
+  { date: 'Hoje (01/11)', mood: 'Serena', epds: 'Triagem estável', notes: 'Conseguiu dormir melhor à tarde. Bebê mamou tranquilo.', status: 'low' },
+  { date: 'Ontem (31/10)', mood: 'Apoiada', epds: '-', notes: 'Roda de conversa com outras mães trouxe muito alívio.', status: 'low' },
+  { date: '30/10', mood: 'Cansada', epds: '-', notes: 'Noite com cólica e despertares de hora em hora.', status: 'medium' },
+  { date: '29/10', mood: 'Acolhida', epds: '-', notes: 'Parceiro assumiu o banho do bebê, tempo para um banho quente.', status: 'low' },
+  { date: '18/10', mood: 'Sensível', epds: 'EPDS: 6/30 (Baixo risco)', notes: 'Triagem quinzenal realizada. Sensação de baby blues passageiro.', status: 'low' },
 ];
 
 export default function HistoryModal({ isOpen, onClose, onStartQuiz }) {
@@ -88,14 +88,14 @@ export default function HistoryModal({ isOpen, onClose, onStartQuiz }) {
                 <div key={index} className="p-3.5 rounded-2xl bg-stone-50 border border-stone-100 text-[13px]">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="font-bold text-stone-800">{rec.date}</span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-stone-200 text-stone-700">
+                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-white border border-stone-200 text-stone-700">
                       {rec.mood}
                     </span>
                   </div>
                   <p className="text-stone-600 text-[12px] leading-relaxed mb-1">{rec.notes}</p>
                   {rec.epds !== '-' && (
                     <div className="text-[11px] font-bold text-[#294D33] flex items-center gap-1 mt-1">
-                      <ShieldCheck size={13} /> {rec.epds}
+                      {rec.epds}
                     </div>
                   )}
                 </div>
@@ -115,7 +115,7 @@ export default function HistoryModal({ isOpen, onClose, onStartQuiz }) {
                 onClose();
                 if (onStartQuiz) onStartQuiz();
               }}
-              className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#294D33] hover:bg-[#1f3b26] text-white font-bold text-[13px] flex items-center justify-center gap-2 transition shadow-sm cursor-pointer"
+              className="fl-depth w-full sm:w-auto px-6 py-3 rounded-control bg-[#294D33] hover:bg-[#1f3b26] text-white font-bold text-[13px] flex items-center justify-center gap-2 transition  cursor-pointer"
             >
               <span>Fazer Nova Autoavaliação EPDS</span>
               <ArrowRight size={15} />

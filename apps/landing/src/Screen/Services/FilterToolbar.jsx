@@ -1,18 +1,6 @@
 // src/Screen/Services/FilterToolbar.jsx
 import React, { useState, useId } from "react";
-import {
-  Search,
-  SlidersHorizontal,
-  X,
-  RotateCcw,
-  Check,
-  ChevronDown,
-  DollarSign,
-  Brain,
-  Video,
-  Sparkles,
-  Heart,
-} from "lucide-react";
+import { Search, SlidersHorizontal, X, RotateCcw, Check, DollarSign, Brain, Video } from 'lucide-react';
 
 export default function FilterToolbar({
   searchTerm,
@@ -86,7 +74,7 @@ export default function FilterToolbar({
             <button
               type="button"
               onClick={() => setSearchTerm("")}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33]"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33]"
               aria-label="Limpar pesquisa"
             >
               <X size={16} />
@@ -148,7 +136,7 @@ export default function FilterToolbar({
               <button
                 type="button"
                 onClick={() => setIsAdvancedFiltersOpen(false)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100"
+                className="p-1 rounded-control text-stone-400 hover:text-stone-700 hover:bg-stone-100"
                 aria-label="Fechar filtros avançados"
               >
                 <X size={18} />
@@ -260,7 +248,7 @@ export default function FilterToolbar({
               key={spec}
               type="button"
               onClick={() => setActiveSpecialty(spec)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2 ${
+              className={`px-4 py-2 rounded-control text-xs font-bold transition-all shrink-0 cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2 ${
                 isActive
                   ? "bg-[#E8A9BB] text-[#294D33] shadow-xs"
                   : "bg-white text-stone-600 border border-stone-200 hover:border-[#E8A9BB] hover:bg-[#FCF7F9]"

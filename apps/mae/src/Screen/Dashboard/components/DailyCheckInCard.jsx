@@ -1,6 +1,6 @@
 // src/Screen/Dashboard/components/DailyCheckInCard.jsx
 import { useState } from 'react';
-import { ArrowRight, BookOpen, Heart, ShieldCheck, Check } from 'lucide-react';
+import { ArrowRight, BookOpen, Heart, Check } from 'lucide-react';
 
 const MOOD_OPTIONS = [
   { id: 'calm', label: 'Em Paz', emoji: '🌸' },
@@ -58,7 +58,6 @@ export default function DailyCheckInCard({ onOpenDiary, onSelectMood, currentMoo
                           : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-white hover:border-[#294D33]/40'
                       }`}
                     >
-                      <span className="text-lg">{mood.emoji}</span>
                       <span>{mood.label}</span>
                       {isSelected && <Check size={16} className="text-white ml-0.5" />}
                     </button>
@@ -79,7 +78,7 @@ export default function DailyCheckInCard({ onOpenDiary, onSelectMood, currentMoo
             <button
               type="button"
               onClick={onOpenDiary}
-              className="inline-flex items-center justify-center gap-2.5 bg-[#294D33] hover:bg-[#1e3b26] text-white px-8 py-4 rounded-full text-base font-bold transition-all shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer"
+              className="fl-depth inline-flex items-center justify-center gap-2.5 bg-[#294D33] hover:bg-[#1e3b26] text-white px-8 py-4 rounded-control text-base font-bold transition-all  hover:scale-[1.02] active:scale-[0.98] group cursor-pointer"
             >
               <BookOpen size={19} className="transition-transform group-hover:rotate-6" />
               <span>Escrever no Diário</span>
@@ -87,7 +86,6 @@ export default function DailyCheckInCard({ onOpenDiary, onSelectMood, currentMoo
             </button>
 
             <div className="flex items-center gap-2 text-sm text-stone-600 font-medium">
-              <ShieldCheck size={17} className="text-[#294D33] shrink-0" />
               <span>100% privado e seguro</span>
             </div>
           </div>
@@ -106,9 +104,7 @@ export default function DailyCheckInCard({ onOpenDiary, onSelectMood, currentMoo
 
           {/* Selo flutuante de acolhimento com texto limpo */}
           <div className="absolute bottom-4 right-4 left-4 lg:left-auto lg:max-w-[260px] bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-stone-100 shadow-sm z-20 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#F4DDE5] text-[#294D33] flex items-center justify-center shrink-0 text-base">
-              🌸
-            </div>
+            <span className="w-3 h-3 shrink-0 bg-[#C97C93] [mask:var(--fl-leaf)_center/contain_no-repeat]" aria-hidden="true" />
             <div>
               <p className="text-sm font-bold text-[#2B2829] leading-tight">Você é importante</p>
               <p className="text-xs text-stone-500">Respire no seu tempo.</p>

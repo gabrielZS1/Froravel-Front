@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { Search, X, Calendar, ShieldCheck, ShieldAlert, CheckCircle2, ChevronRight, Activity, Users, Lock } from 'lucide-react';
+import { Search, X, Calendar, CheckCircle2, ChevronRight, Activity, Users } from 'lucide-react';
 
 /* ---------- Dados iniciais (Sem Prontuário Eletrônico — Diretriz Zero Prontuário) ---------- */
 const maesIniciais = [
@@ -148,8 +148,7 @@ export default function MaesAtendidas() {
       </header>
 
       {/* Banner de Conformidade Zero Prontuário */}
-      <div className="mt-6 rounded-2xl bg-[#EBF3ED] border border-[#294D33]/15 p-4 flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#294D33] shrink-0 mt-0.5" />
+      <div role="note" className="fl-notice fl-notice--privacy mt-6">
         <p className="text-xs text-[#1F3A27] leading-relaxed">
           <strong>Diretriz de Sigilo Profissional (CFP & LGPD):</strong> A Florável é uma comunidade de apoio mútuo e ponte terapêutica, <strong>não armazenando prontuários clínicos ou evoluções médicas</strong> em nuvem. Seus registros formais de sessão devem ser mantidos em seu controle profissional privado externo.
         </p>
@@ -163,7 +162,7 @@ export default function MaesAtendidas() {
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar por nome da mãe"
-          className="w-full rounded-full border border-[#E4DAD5] bg-white py-3.5 pl-12 pr-5 text-sm text-[#2B2829] placeholder-stone-400 outline-none transition focus:border-[#294D33] focus:ring-2 focus:ring-[#F4DDE5]"
+          className="w-full rounded-control border border-[#E4DAD5] bg-white py-3.5 pl-12 pr-5 text-sm text-[#2B2829] placeholder-stone-400 outline-none transition focus:border-[#294D33] focus:ring-2 focus:ring-[#F4DDE5]"
         />
       </div>
 
@@ -186,18 +185,18 @@ export default function MaesAtendidas() {
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-[#2B2829] text-base">{m.nome}</p>
+                      <p className="font-bold text-[#2B2829] text-lg sm:text-xl">{m.nome}</p>
                       {m.menorDeIdade && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-900">
-                          <Lock className="w-3 h-3" /> {m.statusSalvaguarda || 'ECA Art. 17'}
+                        <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
+                          {m.statusSalvaguarda || 'ECA Art. 17'}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-stone-500">{m.bebe} · {m.tempo}</p>
-                    <p className="text-sm text-[#4A5E4D] mt-1">
+                    <p className="text-sm text-stone-600 mt-0.5">{m.bebe} · {m.tempo}</p>
+                    <p className="text-sm sm:text-base text-[#4A5E4D] mt-1">
                       Próximo encontro: {formatarDia(proxima)} · {formatarHora(proxima)} · {m.grupos} roda(s)
                     </p>
-                    <p className="mt-1 text-xs text-stone-500">
+                    <p className="mt-1 text-sm text-stone-600">
                       {m.triagemCompartilhada
                         ? `Indicador de acolhimento: ${m.triagemCompartilhada.nivel} (${formatarDia(dataLocal(m.triagemCompartilhada.data))})`
                         : 'Sem check-in recente compartilhado.'}
@@ -205,8 +204,8 @@ export default function MaesAtendidas() {
                   </div>
                 </div>
 
-                <div className="hidden sm:flex items-center gap-2 text-stone-400">
-                  <span className="text-xs font-semibold text-[#294D33]">Ver vínculo</span>
+                <div className="hidden sm:flex items-center gap-2 text-stone-400 shrink-0">
+                  <span className="text-sm font-semibold text-[#294D33]">Ver vínculo</span>
                   <ChevronRight className="w-5 h-5 text-stone-400" />
                 </div>
               </button>
@@ -246,7 +245,7 @@ export default function MaesAtendidas() {
               </div>
               <button
                 onClick={() => setSelectedMae(null)}
-                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                className="p-1.5 rounded-control text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -262,7 +261,7 @@ export default function MaesAtendidas() {
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-stone-700">Status de Prioridade:</span>
-                    <span className="px-3 py-1 rounded-full font-bold bg-[#F4DDE5] text-[#294D33]">
+                    <span className="px-3 py-1 rounded-md font-bold bg-[#F4DDE5] text-[#294D33]">
                       {selectedMae.triagemCompartilhada.nivel}
                     </span>
                   </div>
@@ -305,7 +304,7 @@ export default function MaesAtendidas() {
               {selectedMae.statusSalvaguarda && (
                 <div className="pt-2 border-t border-stone-200 flex items-center justify-between gap-2">
                   <span className="font-bold text-[#1F3A27]">Status Civil / ECA:</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-[11px] font-semibold text-[#294D33]">
+                  <span className="px-2.5 py-0.5 rounded-md bg-white border border-stone-200 text-[11px] font-semibold text-[#294D33]">
                     {selectedMae.statusSalvaguarda}
                   </span>
                 </div>
@@ -319,7 +318,7 @@ export default function MaesAtendidas() {
                   setSelectedMae(null);
                   navigate('/agenda');
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#F4DDE5] px-4 py-2.5 text-xs font-bold text-[#294D33] hover:bg-[#E8A9BB]/50 transition cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-control bg-[#F4DDE5] px-4 py-2.5 text-xs font-bold text-[#294D33] hover:bg-[#E8A9BB]/50 transition cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
                 Ver na Agenda
@@ -329,17 +328,16 @@ export default function MaesAtendidas() {
                 <button
                   type="button"
                   onClick={() => handleSinalizarMenor(selectedMae)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-amber-50 border border-amber-300 px-4 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-control bg-amber-50 border border-amber-300 px-4 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer"
                   title="Caso perceba em atendimento que a mãe é adolescente e informou data incorreta"
                 >
-                  <ShieldAlert className="w-4 h-4" />
                   Sinalizar Menor (ECA)
                 </button>
               )}
 
               <button
                 onClick={() => setSelectedMae(null)}
-                className="px-5 py-2.5 rounded-full border border-stone-200 text-stone-600 text-xs font-semibold hover:bg-stone-50 transition cursor-pointer"
+                className="px-5 py-2.5 rounded-control border border-stone-200 text-stone-600 text-xs font-semibold hover:bg-stone-50 transition cursor-pointer"
               >
                 Fechar
               </button>

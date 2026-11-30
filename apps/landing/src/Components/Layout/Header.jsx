@@ -86,17 +86,18 @@ export default function Header() {
           {/* ========================================================
               2. NAVEGAÇÃO CENTRAL EDITORIAL (PÍLULA ENXUTA COM FONTE MAIOR)
           ======================================================== */}
-          <nav className="liquid-glass hidden lg:flex items-center gap-1.5 rounded-full px-3 py-1.5 shrink-0">
+          <nav className="liquid-glass hidden lg:flex items-center gap-1 rounded-[14px] p-1.5 shrink-0" aria-label="Navegação principal">
             {navLinks.map(({ label, path }) => {
               const isActive = pathname === path;
               return (
                 <Link
                   key={path}
                   to={path}
-                  className={`relative px-4 py-1.5 text-[15px] font-semibold rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative inline-flex items-center min-h-[42px] px-[1.125rem] text-[15.5px] font-semibold rounded-control cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? "bg-[#F4DDE5] text-[#294D33] font-bold shadow-2xs"
-                      : "text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5]/50"
+                      ? "bg-[#F4DDE5] text-[#1F3A27] shadow-[inset_0_0_0_1px_rgba(232,169,187,.6),0_1px_2px_rgba(122,46,58,.08)]"
+                      : "text-[#4A5E4D] hover:text-[#1F3A27] hover:bg-white/70"
                   }`}
                 >
                   {label}
@@ -115,19 +116,19 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setPortalDropdownOpen(!portalDropdownOpen)}
-                className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4DDE5] hover:bg-[#E8A9BB]/60 text-[#294D33] text-xs font-bold border border-[#E8A9BB]/60 transition shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33]"
+                className="hidden md:inline-flex items-center gap-2 min-h-[42px] px-4 rounded-control bg-[#F4DDE5] hover:bg-[#EFCCD7] text-[#1F3A27] text-[14px] font-semibold border border-[#E3BAC7] shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_1px_2px_rgba(122,46,58,.08)] cursor-pointer"
                 aria-expanded={portalDropdownOpen}
                 aria-label="Abrir menu de acesso aos portais da plataforma"
               >
                 <span>Acessar Portais</span>
-                <ChevronDown size={13} className={`transition-transform duration-200 ${portalDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown size={15} aria-hidden="true" className={`transition-transform duration-200 ${portalDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {/* Menu Suspenso dos 3 Portais Integrados */}
               {portalDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-3xl shadow-xl border border-stone-100 p-2.5 z-50 animate-fadeIn text-left space-y-1">
-                  <div className="px-3 py-1.5 border-b border-stone-100 mb-1">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                <div className="fl-pop absolute right-0 mt-2 w-[21rem] bg-[#FFFDFC] rounded-[14px] shadow-[0_2px_6px_rgba(43,40,41,.06),0_24px_48px_-20px_rgba(31,58,39,.32)] border border-[#E4DAD5] p-2 z-50 text-left space-y-0.5">
+                  <div className="px-3 pt-2 pb-2.5 border-b border-[#EFE6E1] mb-1">
+                    <p className="text-[12.5px] font-medium text-[#4A5E4D]">
                       Escolha seu ambiente de acesso
                     </p>
                   </div>
@@ -136,18 +137,13 @@ export default function Header() {
                   <Link
                     to="/login?perfil=mae"
                     onClick={() => setPortalDropdownOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-[#FCF7F9] transition group"
+                    className="flex items-start gap-3 px-3 py-2.5 rounded-control hover:bg-[#F7EEF1] group"
                   >
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-[#294D33] group-hover:text-[#1e3c27]">
-                          Espaço da Mãe
-                        </p>
-                        <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded-md">
-                          Ativo
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-stone-500 leading-tight mt-0.5">
+                      <p className="text-[14px] font-semibold text-[#1F3A27] group-hover:text-[#294D33]">
+                        Espaço da Mãe
+                      </p>
+                      <p className="text-[12.5px] text-[#5A5254] leading-snug mt-0.5">
                         Diário emocional, triagem EPDS, rodas e rede de apoio solidária
                       </p>
                     </div>
@@ -157,18 +153,13 @@ export default function Header() {
                   <Link
                     to="/login?perfil=terapeuta"
                     onClick={() => setPortalDropdownOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-[#FCF7F9] transition group"
+                    className="flex items-start gap-3 px-3 py-2.5 rounded-control hover:bg-[#F7EEF1] group"
                   >
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-[#294D33] group-hover:text-[#1e3c27]">
-                          Portal do Terapeuta
-                        </p>
-                        <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded-md">
-                          Clínico
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-stone-500 leading-tight mt-0.5">
+                      <p className="text-[14px] font-semibold text-[#1F3A27] group-hover:text-[#294D33]">
+                        Portal do Terapeuta
+                      </p>
+                      <p className="text-[12.5px] text-[#5A5254] leading-snug mt-0.5">
                         Agenda clínica, mães atendidas e sala de acolhimento
                       </p>
                     </div>
@@ -178,18 +169,13 @@ export default function Header() {
                   <Link
                     to="/login?perfil=rh"
                     onClick={() => setPortalDropdownOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-[#FCF7F9] transition group"
+                    className="flex items-start gap-3 px-3 py-2.5 rounded-control hover:bg-[#F7EEF1] group"
                   >
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-[#294D33] group-hover:text-[#1e3c27]">
-                          Dashboard RH
-                        </p>
-                        <span className="text-[10px] font-semibold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded-md">
-                          B2B
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-stone-500 leading-tight mt-0.5">
+                      <p className="text-[14px] font-semibold text-[#1F3A27] group-hover:text-[#294D33]">
+                        Dashboard RH
+                      </p>
+                      <p className="text-[12.5px] text-[#5A5254] leading-snug mt-0.5">
                         Gestão de licenças, relatórios de saúde e faturamento
                       </p>
                     </div>
@@ -201,7 +187,7 @@ export default function Header() {
             {/* LINK ENTRAR / LOGIN */}
             <Link 
               to="/login" 
-              className="liquid-button inline-flex rounded-full px-4 py-2 md:px-4 md:py-1.5 text-xs font-bold text-[#294D33] transition-colors font-sans whitespace-nowrap"
+              className="liquid-button inline-flex items-center min-h-[42px] rounded-control px-4 text-[14px] font-semibold text-[#1F3A27] font-sans whitespace-nowrap"
             >
               Entrar
             </Link>
@@ -210,7 +196,7 @@ export default function Header() {
             <a
               href="#inicio"
               onClick={goTo("inicio")}
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#294D33] hover:bg-[#1f3c27] px-5 py-2 text-xs font-bold text-[#FCF7F9] shadow-sm transition-all duration-200 hover:scale-[1.03] active:scale-95 font-sans whitespace-nowrap cursor-pointer shrink-0"
+              className="fl-btn fl-btn--primary hidden md:inline-flex min-h-[42px] px-5 text-[14px] shrink-0"
             >
               <span>Autoavaliação</span>
             </a>
@@ -219,7 +205,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#294D33] hover:bg-[#F4DDE5] rounded-xl transition cursor-pointer shrink-0 ml-0.5"
+              className="lg:hidden p-2.5 text-[#294D33] hover:bg-[#F4DDE5] rounded-control cursor-pointer shrink-0 ml-0.5"
               aria-label={mobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
               aria-expanded={mobileMenuOpen}
             >
@@ -240,21 +226,21 @@ export default function Header() {
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="liquid-button flex-1 text-center py-3 text-sm font-bold text-[#294D33] rounded-full"
+                className="liquid-button flex-1 inline-flex items-center justify-center min-h-[48px] text-[15px] font-semibold text-[#1F3A27] rounded-control"
               >
                 Entrar
               </Link>
               <a
                 href="#inicio"
                 onClick={goTo("inicio")}
-                className="flex-1 text-center py-3 text-sm font-bold text-white bg-[#294D33] rounded-full shadow-md"
+                className="fl-btn fl-btn--primary flex-1 min-h-[48px]"
               >
                 Autoavaliação
               </a>
             </div>
 
             {/* Barra de Acessibilidade no Mobile */}
-            <div className="liquid-chip rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="liquid-chip rounded-[14px] p-3 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#294D33] flex items-center gap-1.5">
                 Acessibilidade
               </span>
@@ -262,7 +248,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={readPageOverview}
-                  className="p-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-white text-stone-700"
+                  className="p-2 min-h-[36px] rounded-[8px] border border-[#E4DAD5] bg-white/70 hover:bg-white text-[#3A3537]"
                   aria-label={isSpeaking ? "Parar leitura de voz" : "Ouvir audiodescrição da página"}
                 >
                   {isSpeaking ? <VolumeX size={14} /> : <Volume2 size={14} />}
@@ -270,7 +256,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={decreaseFontSize}
-                  className="px-2.5 py-1 text-xs font-bold rounded-lg border border-stone-200 bg-stone-50 hover:bg-white text-stone-700"
+                  className="min-h-[36px] min-w-[36px] px-2.5 text-[13px] font-semibold rounded-[8px] border border-[#E4DAD5] bg-white/70 hover:bg-white text-[#3A3537]"
                   aria-label="Diminuir fonte"
                 >
                   A-
@@ -279,7 +265,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={increaseFontSize}
-                  className="px-2.5 py-1 text-xs font-bold rounded-lg border border-stone-200 bg-stone-50 hover:bg-white text-stone-700"
+                  className="min-h-[36px] min-w-[36px] px-2.5 text-[13px] font-semibold rounded-[8px] border border-[#E4DAD5] bg-white/70 hover:bg-white text-[#3A3537]"
                   aria-label="Aumentar fonte"
                 >
                   A+
@@ -287,7 +273,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => { setMobileMenuOpen(false); openAccessibilityModal(); }}
-                  className="text-xs font-bold px-3 py-1 bg-[#F4DDE5] text-[#294D33] rounded-lg border border-[#E8A9BB]/40 ml-1"
+                  className="min-h-[36px] text-[13px] font-semibold px-3 bg-[#F4DDE5] text-[#1F3A27] rounded-[8px] border border-[#E3BAC7] ml-1"
                 >
                   Opções
                 </button>
@@ -301,7 +287,7 @@ export default function Header() {
                   key={path}
                   to={path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 text-[15px] font-semibold rounded-xl transition flex items-center justify-between ${
+                  className={`min-h-[46px] px-3 text-[16px] font-semibold rounded-control flex items-center justify-between ${
                     pathname === path
                       ? "bg-[#F4DDE5] text-[#294D33] font-bold"
                       : "text-[#294D33] hover:bg-[#F4DDE5]/60"
@@ -314,35 +300,35 @@ export default function Header() {
 
             {/* Ações Mobile - Acesso aos 3 Portais Integrados */}
             <div className="pt-3 border-t border-[#E8A9BB]/30 flex flex-col gap-2">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400 text-left px-1">
+              <p className="text-[12.5px] font-medium text-[#5A5254] text-left px-1">
                 Acessar Plataformas:
               </p>
 
               <Link
                 to="/login?perfil=mae"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-4 text-left text-xs font-bold text-[#294D33] bg-[#FCE7F0] rounded-xl flex items-center justify-between"
+                className="min-h-[46px] px-4 text-left text-[14px] font-semibold text-[#1F3A27] bg-[#F7E6EC] border border-[#EED3DC] rounded-control flex items-center justify-between"
               >
                 <span>Espaço da Mãe</span>
-                <span className="text-[10px] text-emerald-800 font-semibold">Acessar</span>
+                <span className="text-[12px] text-[#3B6845] font-semibold">Acessar</span>
               </Link>
 
               <Link
                 to="/login?perfil=terapeuta"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-4 text-left text-xs font-bold text-[#294D33] bg-[#EBF3EE] rounded-xl flex items-center justify-between"
+                className="min-h-[46px] px-4 text-left text-[14px] font-semibold text-[#1F3A27] bg-[#EBF3EE] border border-[#D3DFD4] rounded-control flex items-center justify-between"
               >
                 <span>Portal do Terapeuta</span>
-                <span className="text-[10px] text-emerald-800 font-semibold">Acessar</span>
+                <span className="text-[12px] text-[#3B6845] font-semibold">Acessar</span>
               </Link>
 
               <Link
                 to="/login?perfil=rh"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-4 text-left text-xs font-bold text-[#294D33] bg-[#FDF4E7] rounded-xl flex items-center justify-between"
+                className="min-h-[46px] px-4 text-left text-[14px] font-semibold text-[#1F3A27] bg-[#F5ECE3] border border-[#EADBCB] rounded-control flex items-center justify-between"
               >
                 <span>Dashboard RH Corporativo</span>
-                <span className="text-[10px] text-amber-800 font-semibold">Acessar</span>
+                <span className="text-[12px] text-[#634325] font-semibold">Acessar</span>
               </Link>
             </div>
 

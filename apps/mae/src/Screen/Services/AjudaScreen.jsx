@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, HeartHandshake, Video, ArrowRight, Calendar, Clock, CheckCircle } from 'lucide-react';
+import { Search, Video, Calendar, Clock, CheckCircle } from 'lucide-react';
 
 // DADOS SIMULADOS (No futuro, isto virá do Spring Boot: /api/profissionais)
 const PROFISSIONAIS_MOCK = [
@@ -9,7 +9,7 @@ const PROFISSIONAIS_MOCK = [
 ];
 
 const FilterPill = ({ text, active, onClick }) => (
-  <button onClick={onClick} className={`px-6 py-3 rounded-full text-[14px] font-bold whitespace-nowrap border transition ${
+  <button onClick={onClick} className={`px-6 py-3 rounded-control text-[14px] font-bold whitespace-nowrap border transition ${
     active ? 'bg-superficie border-superficie text-primary' : 'bg-white border-gray5 text-gray3 hover:border-gray4'
   }`}>
     {text}
@@ -41,10 +41,10 @@ export default function ApoioScreen({ setActiveTab }) {
     <div className="animate-fadeIn font-dmsans h-full">
       <div className="mb-10">
         <p className="text-secondary text-[14px] font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
-          <HeartHandshake size={16} /> ESCUTA QUE ACOLHE
+          ESCUTA QUE ACOLHE
         </p>
-        <h1 className="text-[32px] md:text-[40px] font-fraunces font-bold text-primary mb-2">Sua rede de apoio</h1>
-        <p className="text-gray2 text-[18px]">Encontre alguém para caminhar com você. No seu tempo, do seu jeito.</p>
+        <h1 className="text-2xl sm:text-3xl font-fraunces font-normal text-[#1F3A27] mb-1.5">Sua rede de apoio</h1>
+        <p className="text-sm text-[#4A5E4D] leading-relaxed">Encontre alguém para caminhar com você. No seu tempo, do seu jeito.</p>
       </div>
 
       <div className="relative mb-8 max-w-3xl">
@@ -89,7 +89,7 @@ export default function ApoioScreen({ setActiveTab }) {
               {/* Botão abre/fecha a agenda */}
               <button 
                 onClick={() => setSelectedProfId(selectedProfId === prof.id ? null : prof.id)}
-                className={`px-6 py-3 rounded-full border text-[15px] font-bold flex items-center gap-2 transition w-full md:w-auto justify-center ${
+                className={`px-6 py-3 rounded-control border text-[15px] font-bold flex items-center gap-2 transition w-full md:w-auto justify-center ${
                   selectedProfId === prof.id ? 'bg-primary text-white border-primary' : 'border-gray4 text-gray1 hover:bg-fundo'
                 }`}
               >

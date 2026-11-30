@@ -121,7 +121,7 @@ export default function HomeCheckIn({
               type="button"
               aria-pressed={isSelected}
               onClick={() => choose(mood)}
-              className={`inline-flex items-center gap-1.5 rounded-full @3xl:rounded-md border px-3.5 py-2 @3xl:px-4 @3xl:py-3 text-[13.5px] @3xl:text-[15px] font-medium cursor-pointer transition-colors ${focusRing} ${
+              className={`inline-flex items-center gap-1.5 rounded-control @3xl:rounded-md border px-3.5 py-2 @3xl:px-4 @3xl:py-3 text-[13.5px] @3xl:text-[15px] font-medium cursor-pointer transition-colors ${focusRing} ${
                 isSelected
                   ? 'bg-[#294D33] border-[#294D33] text-white'
                   : 'bg-[#FCF7F9] @3xl:bg-transparent border-[#D9CFCB] text-[#2B2829] hover:border-[#294D33] hover:text-[#294D33]'

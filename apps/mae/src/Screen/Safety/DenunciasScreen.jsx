@@ -1,15 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ShieldAlert,
-  Search,
-  Video,
-  MessageSquare,
-  UserCheck,
-  Clock,
-  ShieldCheck,
-  ChevronDown,
-  Users,
-} from 'lucide-react';
+import { Search, Video, MessageSquare, UserCheck, Clock, ChevronDown, Users } from 'lucide-react';
 import {
   carregarContatosSeguranca,
   carregarDenunciasRegistradas,
@@ -103,7 +93,6 @@ export default function DenunciasScreen({ onOpenDenuncia }) {
       {/* Cabeçalho Editorial */}
       <header className="rounded-xl bg-[#F1E6E1] border border-[#E4DAD5] p-6 sm:p-8 space-y-3">
         <div className="flex items-center gap-2.5 text-[#1F3A27]">
-          <ShieldCheck size={22} aria-hidden="true" />
           <h1 className="text-2xl sm:text-3xl font-fraunces font-normal text-[#1F3A27]">
             Canal de Denúncias e Segurança
           </h1>
@@ -269,7 +258,6 @@ export default function DenunciasScreen({ onOpenDenuncia }) {
                             }
                             className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-bold text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 transition shrink-0 cursor-pointer"
                           >
-                            <ShieldAlert size={14} aria-hidden="true" />
                             <span>Denunciar</span>
                           </button>
                         </div>

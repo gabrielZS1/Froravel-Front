@@ -1,20 +1,6 @@
 import React, { useState } from "react";
 import { APP_LINKS } from "../../utils/appLinks";
-import {
-  TrendingUp, 
-  DollarSign, 
-  AlertTriangle, 
-  CheckCircle, 
-  ShieldCheck, 
-  BarChart3, 
-  Users, 
-  ArrowRight,
-  ExternalLink,
-  PieChart as PieChartIcon,
-  Layers,
-  Sparkles,
-  Lock
-} from "lucide-react";
+import { CheckCircle, BarChart3, ExternalLink } from 'lucide-react';
 import { BotanicalBranch } from "../../Components/Common/BotanicalDecor";
 
 const dadosMercado = [
@@ -232,8 +218,7 @@ export default function CorporateScreen() {
               </div>
 
               {/* Box de Garantia LGPD Conforme Diretriz */}
-              <div className="p-4 rounded-2xl bg-[#FAFAF9] border border-[#73937E]/30 flex items-start gap-3">
-                <ShieldCheck size={24} className="text-[#73937E] flex-shrink-0 mt-0.5" />
+              <div role="note" className="fl-notice fl-notice--privacy">
                 <div>
                   <h6 className="text-xs font-bold text-[#27272A] uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     Garantia Absoluta de Privacidade (LGPD)
@@ -247,14 +232,14 @@ export default function CorporateScreen() {
               <div className="pt-2 flex flex-wrap gap-4">
                 <a
                   href={APP_LINKS.rh}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#2F3A36] hover:bg-[#1F3224] text-white text-sm font-semibold shadow-md transition-all duration-300 hover:scale-105"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-control bg-[#2F3A36] hover:bg-[#1F3224] text-white text-sm font-semibold shadow-md transition-all duration-300 hover:scale-105"
                 >
                   <span>Explorar Painel RH Interativo</span>
                   <ExternalLink size={16} />
                 </a>
                 <button
                   onClick={() => setShowDemoModal(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-gray-50 text-[#27272A] border border-gray-300 text-sm font-semibold transition"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-control bg-white hover:bg-gray-50 text-[#27272A] border border-gray-300 text-sm font-semibold transition"
                 >
                   Agendar demonstração corporativa
                 </button>
@@ -274,7 +259,7 @@ export default function CorporateScreen() {
                     <div className="w-3 h-3 rounded-full bg-[#73937E]" />
                     <span className="text-xs font-semibold text-gray-400 ml-2">Painel de Gestão &bull; Florável RH</span>
                   </div>
-                  <span className="text-[11px] font-bold text-[#73937E] bg-[#EBF3EE] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-[#73937E] bg-[#EBF3EE] px-2.5 py-0.5 rounded-md">
                     Dados Agregados
                   </span>
                 </div>
@@ -320,7 +305,7 @@ export default function CorporateScreen() {
                 {/* Nota de rodapé da simulação */}
                 <div className="flex items-center justify-between text-[11px] text-gray-400 pt-2 border-t border-gray-100">
                   <span className="flex items-center gap-1 text-[#73937E]">
-                    <Lock size={12} /> Criptografia de ponta a ponta
+                    Criptografia de ponta a ponta
                   </span>
                   <span>Atualizado hoje</span>
                 </div>
@@ -395,7 +380,7 @@ export default function CorporateScreen() {
               <div className="mt-8 pt-6 border-t border-gray-100">
                 <button
                   onClick={() => setShowDemoModal(true)}
-                  className={`w-full py-3.5 rounded-full text-xs font-bold uppercase tracking-wider transition ${
+                  className={`w-full py-3.5 rounded-control text-xs font-bold uppercase tracking-wider transition ${
                     plano.destaque
                       ? "bg-[#2F3A36] text-white hover:bg-[#1F3224] shadow-md"
                       : "bg-[#FAFAF9] text-[#27272A] border border-gray-200 hover:bg-gray-100"
@@ -495,7 +480,7 @@ export default function CorporateScreen() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] shadow-md transition mt-2"
+                  className="w-full py-3.5 rounded-control bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] shadow-md transition mt-2"
                 >
                   Confirmar agendamento
                 </button>
@@ -513,7 +498,7 @@ export default function CorporateScreen() {
                 </p>
                 <button
                   onClick={() => { setShowDemoModal(false); setDemoSent(false); }}
-                  className="py-3 px-8 rounded-full bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] transition"
+                  className="py-3 px-8 rounded-control bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] transition"
                 >
                   Fechar
                 </button>

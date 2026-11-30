@@ -99,11 +99,11 @@ export default function FeedbacksScreen() {
       
       {/* CABEÇALHO LIMPO */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-fraunces font-bold text-[#294D33]">
+        <div className="space-y-1">
+          <h1 className="text-2xl sm:text-3xl font-fraunces font-normal text-[#1F3A27]">
             Feedbacks
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+          <p className="text-sm text-[#4A5E4D]">
             Relatos reais de mães sobre nossas rodas e atendimentos.
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function FeedbacksScreen() {
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#294D33] text-white text-xs font-bold hover:bg-[#1f3c27] transition shadow-xs cursor-pointer self-start sm:self-auto"
+          className="fl-depth inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-control bg-[#294D33] text-white text-xs font-bold hover:bg-[#1f3c27] transition  cursor-pointer self-start sm:self-auto"
         >
           {showForm ? <X size={14} /> : <Plus size={14} />}
           {showForm ? 'Fechar' : 'Escrever relato'}
@@ -153,7 +153,7 @@ export default function FeedbacksScreen() {
                   key={cat}
                   type="button"
                   onClick={() => setNovaCategoria(cat)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                  className={`px-3 py-1 rounded-control text-[11px] font-bold transition cursor-pointer ${
                     novaCategoria === cat
                       ? 'bg-[#FCF7F9] text-[#294D33] border border-[#E8A9BB]'
                       : 'bg-stone-100 text-stone-600'
@@ -177,7 +177,7 @@ export default function FeedbacksScreen() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="py-2 px-5 rounded-full bg-[#294D33] text-white text-xs font-bold hover:bg-[#1f3c27] transition flex items-center gap-1.5 cursor-pointer"
+              className="fl-depth py-2 px-5 rounded-control bg-[#294D33] text-white text-xs font-bold hover:bg-[#1f3c27] transition flex items-center gap-1.5 cursor-pointer"
             >
               <Send size={12} />
               Publicar
@@ -193,7 +193,7 @@ export default function FeedbacksScreen() {
             key={cat}
             type="button"
             onClick={() => setActiveFilter(cat)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap cursor-pointer shrink-0 ${
+            className={`px-3.5 py-1.5 rounded-control text-xs font-bold transition whitespace-nowrap cursor-pointer shrink-0 ${
               activeFilter === cat
                 ? 'bg-[#294D33] text-white shadow-xs'
                 : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-50'
@@ -218,7 +218,7 @@ export default function FeedbacksScreen() {
                     <Star key={i} size={13} className="text-amber-400 fill-amber-400" />
                   ))}
                 </div>
-                <span className="text-[10px] font-bold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-md">
                   {item.category}
                 </span>
               </div>
@@ -237,7 +237,7 @@ export default function FeedbacksScreen() {
               <button
                 type="button"
                 onClick={() => handleCurtir(item.id)}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs text-stone-400 hover:text-pink-600 hover:bg-pink-50 transition cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-control text-xs text-stone-400 hover:text-pink-600 hover:bg-pink-50 transition cursor-pointer shrink-0"
               >
                 <Heart size={13} className={item.curtidas > 20 ? "text-pink-500 fill-pink-500" : ""} />
                 <span className="font-bold">{item.curtidas}</span>

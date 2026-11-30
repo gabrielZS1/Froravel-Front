@@ -119,14 +119,14 @@ export default function HeroSection() {
               <div className="mt-5 lg:mt-[clamp(0.9rem,3vh,2rem)] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
                   onClick={() => setShowModal(true)}
-                  className="btn-shine group inline-flex items-center justify-center gap-2 sm:gap-3 rounded-full bg-[#294D33] text-[#FCF7F9] hover:bg-[#1f3c27] hover:shadow-lg hover:shadow-[#294D33]/25 px-4 sm:px-8 py-3.5 lg:py-[clamp(0.7rem,1.9vh,1rem)] text-[15px] sm:text-base lg:text-[17px] font-medium transition-all duration-300 hover:scale-[1.02] cursor-pointer font-sans"
+                  className="fl-depth btn-shine group inline-flex items-center justify-center gap-2 sm:gap-3 rounded-control bg-[#294D33] text-[#FCF7F9] hover:bg-[#1f3c27]  hover:shadow-[#294D33]/25 px-4 sm:px-8 py-3.5 lg:py-[clamp(0.7rem,1.9vh,1rem)] text-[15px] sm:text-base lg:text-[17px] font-medium transition-all duration-300 hover:scale-[1.02] cursor-pointer font-sans"
                 >
                   <span>Fazer autoavaliação gratuita</span>
                 </button>
 
                 <a
                   href="#jornada"
-                  className="liquid-button inline-flex items-center justify-center gap-2 rounded-full text-[#294D33] px-7 py-3.5 lg:py-[clamp(0.7rem,1.9vh,1rem)] text-base lg:text-[17px] font-medium transition-all duration-300 text-center font-sans"
+                  className="liquid-button inline-flex items-center justify-center gap-2 rounded-control text-[#294D33] px-7 py-3.5 lg:py-[clamp(0.7rem,1.9vh,1rem)] text-base lg:text-[17px] font-medium transition-all duration-300 text-center font-sans"
                 >
                   Conhecer a jornada
                 </a>
@@ -158,7 +158,7 @@ export default function HeroSection() {
             
             <button
               onClick={handleResetQuiz}
-              className="absolute top-5 right-5 p-2 rounded-full text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] transition cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-control text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] transition cursor-pointer"
               aria-label="Fechar"
             >
               <X size={20} />
@@ -203,7 +203,7 @@ export default function HeroSection() {
                 <button
                   disabled={selectedAnswer === null}
                   onClick={handleNext}
-                  className={`w-full py-3.5 rounded-full text-sm font-semibold transition-all ${
+                  className={`w-full py-3.5 rounded-control text-sm font-semibold transition-all ${
                     selectedAnswer !== null
                       ? "bg-[#294D33] text-[#FCF7F9] hover:bg-[#1f3c27] shadow-md cursor-pointer"
                       : "bg-[#E8A9BB]/30 text-[#516B55]/60 cursor-not-allowed"
@@ -236,13 +236,13 @@ export default function HeroSection() {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
                     href={APP_LINKS.mae}
-                    className="flex-1 py-3.5 px-6 rounded-full bg-[#294D33] text-[#FCF7F9] text-sm font-semibold hover:bg-[#1f3c27] transition text-center shadow-md font-sans flex items-center justify-center gap-2 cursor-pointer"
+                    className="fl-depth flex-1 py-3.5 px-6 rounded-control bg-[#294D33] text-[#FCF7F9] text-sm font-semibold hover:bg-[#1f3c27] transition text-center  font-sans flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Entrar no Espaço da Mãe</span>
                   </a>
                   <button
                     onClick={handleResetQuiz}
-                    className="liquid-button py-3.5 px-6 rounded-full text-[#294D33] text-sm font-semibold transition cursor-pointer font-sans"
+                    className="liquid-button py-3.5 px-6 rounded-control text-[#294D33] text-sm font-semibold transition cursor-pointer font-sans"
                   >
                     Fechar
                   </button>

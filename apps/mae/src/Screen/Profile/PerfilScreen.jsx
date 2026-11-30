@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { User, Mail, Calendar, Baby, CheckCircle, Camera, Trash2, Sparkles, Copy, ShieldCheck, KeyRound, Eye, EyeOff, RefreshCw } from 'lucide-react';
+import { User, Mail, Calendar, Baby, CheckCircle, Camera, Trash2, Copy, KeyRound, Eye, EyeOff, RefreshCw } from 'lucide-react';
 import { getApiBase, uploadProfilePhoto, fetchCurrentUserProfile, updateProfilePhotoUrl } from '@floravel/shared';
 
 function extrairMensagemErro(errJson, fallback) {
@@ -124,7 +124,7 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
       );
       window.dispatchEvent(new Event('floravel_sessao_atualizada'));
     } catch (_) {}
-    setSaveMessage('Informações do perfil atualizadas com sucesso! 🌸');
+    setSaveMessage('Informações do perfil atualizadas com sucesso.');
     setIsSaved(true);
     setTimeout(() => setIsSaved(false), 3500);
   };
@@ -232,12 +232,12 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
 
   return (
     <div className="animate-fadeIn font-dmsans max-w-4xl pb-10">
-      <div className="mb-10">
-        <p className="text-secondary text-[14px] font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
-          <User size={16} /> O SEU ESPAÇO
-        </p>
-        <h1 className="text-[32px] md:text-[40px] font-fraunces font-bold text-primary mb-2">Meu Perfil</h1>
-        <p className="text-gray2 text-[18px]">Faça a gestão das suas informações e preferências pessoais.</p>
+      <div className="mb-8 space-y-1.5">
+        <div className="flex items-center gap-2.5 text-[#1F3A27]">
+          <User size={22} aria-hidden="true" />
+          <h1 className="text-2xl sm:text-3xl font-fraunces font-normal text-[#1F3A27]">Meu Perfil</h1>
+        </div>
+        <p className="text-sm text-[#4A5E4D] leading-relaxed">Faça a gestão das suas informações e preferências pessoais.</p>
       </div>
 
       <div className="bg-white p-8 md:p-10 rounded-3xl border border-gray5 shadow-sm relative">
@@ -248,7 +248,7 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
           </div>
         )}
         {photoError && (
-          <div className="mb-6 p-4 rounded-2xl bg-[#FDE8E8] border border-red-200 text-[#9B1C1C] text-sm font-semibold">
+          <div className="mb-6 p-4 rounded-2xl bg-[#FBF0F0] border border-red-200 text-[#7A2E3A] text-sm font-semibold">
             {photoError}
           </div>
         )}
@@ -275,10 +275,9 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
                   setIsSaved(true);
                   setTimeout(() => setIsSaved(false), 3000);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3ED] border border-[#294D33]/20 text-xs font-bold text-[#294D33] hover:bg-[#dceadf] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-control bg-[#EBF3ED] border border-[#294D33]/20 text-xs font-bold text-[#294D33] hover:bg-[#dceadf] transition cursor-pointer"
                 title="Identificador público opaco: protege seu CPF e UUID interno"
               >
-                <ShieldCheck size={14} />
                 <span>Código Público:</span>
                 <span className="font-mono">#{String(codigoPublico || 'FLR-M8R4K2').replace(/^#/, '')}</span>
                 <Copy size={12} className="opacity-70" />
@@ -300,7 +299,7 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
               <button 
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-[14px] font-bold text-primary border border-primary px-6 py-2.5 rounded-full hover:bg-superficie transition cursor-pointer flex items-center gap-2"
+                className="text-[14px] font-bold text-primary border border-primary px-6 py-2.5 rounded-control hover:bg-superficie transition cursor-pointer flex items-center gap-2"
               >
                 <Camera size={16} />
                 <span>Alterar foto</span>
@@ -382,7 +381,6 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
                   onClick={onRedoOnboarding}
                   className="text-[#294D33] font-bold hover:underline flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Sparkles size={14} />
                   <span>Refazer questionário de primeiro acesso</span>
                 </button>
               )}
@@ -390,7 +388,7 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
 
             <button 
               type="submit" 
-              className="bg-primary hover:bg-apoio text-fundo px-10 py-4 rounded-full text-[16px] font-bold transition shadow-sm w-full sm:w-auto cursor-pointer"
+              className="fl-depth bg-primary hover:bg-apoio text-fundo px-10 py-4 rounded-control text-[16px] font-bold transition  w-full sm:w-auto cursor-pointer"
             >
               Salvar Alterações
             </button>
@@ -416,7 +414,7 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
               type="button"
               onClick={handleSolicitarCodigoSenha}
               disabled={pwdLoading}
-              className="border border-primary text-primary hover:bg-superficie px-6 py-3 rounded-full text-sm font-bold transition cursor-pointer shrink-0 disabled:opacity-60"
+              className="border border-primary text-primary hover:bg-superficie px-6 py-3 rounded-control text-sm font-bold transition cursor-pointer shrink-0 disabled:opacity-60"
             >
               {pwdLoading ? 'Enviando código...' : 'Enviar código para meu e-mail'}
             </button>
@@ -424,7 +422,7 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
         </div>
 
         {pwdError && (
-          <div className="mb-5 p-4 rounded-2xl bg-[#FDE8E8] border border-red-200 text-[#9B1C1C] text-sm font-semibold">
+          <div className="mb-5 p-4 rounded-2xl bg-[#FBF0F0] border border-red-200 text-[#7A2E3A] text-sm font-semibold">
             {pwdError}
           </div>
         )}
@@ -523,7 +521,7 @@ export default function PerfilScreen({ onRedoOnboarding, onOpenDenuncia }) {
               <button
                 type="submit"
                 disabled={pwdLoading}
-                className="bg-primary hover:bg-apoio text-fundo px-8 py-3.5 rounded-full text-sm font-bold transition shadow-sm cursor-pointer disabled:opacity-60"
+                className="fl-depth bg-primary hover:bg-apoio text-fundo px-8 py-3.5 rounded-control text-sm font-bold transition  cursor-pointer disabled:opacity-60"
               >
                 {pwdLoading ? 'Salvando nova senha...' : 'Confirmar nova senha'}
               </button>

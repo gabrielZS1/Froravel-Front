@@ -1,18 +1,7 @@
 // src/Components/Accessibility/AccessibilityModal.jsx
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { 
-  X, 
-  Volume2, 
-  VolumeX, 
-  Type, 
-  Palette, 
-  Eye, 
-  RotateCcw, 
-  MousePointer, 
-  Check,
-  ZapOff
-} from "lucide-react";
+import { X, Volume2, VolumeX, Type, Palette, RotateCcw, MousePointer, Check } from 'lucide-react';
 import { useAccessibility, FONT_SCALES, COLOR_MODES } from "./AccessibilityContext";
 import UniversalAccessibilityIcon from "./UniversalAccessibilityIcon";
 
@@ -104,7 +93,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
                 </h3>
               </div>
               {isSpeaking && (
-                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3ED] text-[#294D33] text-xs font-bold animate-pulse">
+                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EBF3ED] text-[#294D33] text-xs font-bold animate-pulse">
                   <span className="w-2 h-2 rounded-full bg-[#294D33]"></span>
                   Reproduzindo áudio...
                 </span>
@@ -149,7 +138,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
                   Tamanho das Letras
                 </h3>
               </div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4DDE5] text-[#294D33]">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-[#F4DDE5] text-[#294D33]">
                 Escala Atual: {fontScaleText}
               </span>
             </div>
@@ -254,7 +243,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
                 <p className="text-xs font-bold">Régua de Leitura Visual</p>
                 <p className="text-[11px] text-stone-500">Linha guia de foco que acompanha a leitura</p>
               </div>
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${readingGuide ? "bg-[#294D33] text-white" : "bg-stone-100 text-stone-600"}`}>
+              <span className={`text-xs font-bold px-2.5 py-1 rounded-md ${readingGuide ? "bg-[#294D33] text-white" : "bg-stone-100 text-stone-600"}`}>
                 {readingGuide ? "Ligada" : "Desligada"}
               </span>
             </button>
@@ -272,7 +261,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
                 <p className="text-xs font-bold">Reduzir Animações</p>
                 <p className="text-[11px] text-stone-500">Para sensibilidade a movimento e labirinto</p>
               </div>
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${reducedMotion ? "bg-[#294D33] text-white" : "bg-stone-100 text-stone-600"}`}>
+              <span className={`text-xs font-bold px-2.5 py-1 rounded-md ${reducedMotion ? "bg-[#294D33] text-white" : "bg-stone-100 text-stone-600"}`}>
                 {reducedMotion ? "Ativa" : "Desativada"}
               </span>
             </button>
@@ -283,7 +272,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={resetAllAccessibility}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer hover:bg-white"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-control border border-stone-200 text-stone-600 hover:text-stone-900 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer hover:bg-white"
             >
               <RotateCcw size={14} />
               <span>Restaurar Padrão</span>
@@ -292,7 +281,7 @@ export default function AccessibilityModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto px-8 py-3 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-white text-xs font-bold uppercase tracking-wider transition shadow-md cursor-pointer"
+              className="fl-depth w-full sm:w-auto px-8 py-3 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-white text-xs font-bold uppercase tracking-wider transition  cursor-pointer"
             >
               Salvar e Fechar
             </button>

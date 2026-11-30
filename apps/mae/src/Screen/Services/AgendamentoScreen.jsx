@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, ArrowRight, Video, ShieldAlert } from 'lucide-react';
+import { Calendar, ArrowRight, Video } from 'lucide-react';
 import MeetingRoomModal from '../../Components/Meeting/MeetingRoomModal';
 import DenunciaModal from '../../Components/Safety/DenunciaModal';
 
@@ -36,14 +36,14 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
       />
 
       <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p className="text-apoio text-[13px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-2">
-            <Calendar size={16} /> SEU TEMPO DE CUIDADO
-          </p>
-          <h1 className="text-[32px] md:text-[40px] font-fraunces font-bold text-primary mb-1">
-            Meus Agendamentos
-          </h1>
-          <p className="text-gray2 text-[16px]">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2.5 text-[#1F3A27]">
+            <Calendar size={22} aria-hidden="true" />
+            <h1 className="text-2xl sm:text-3xl font-fraunces font-normal text-[#1F3A27]">
+              Meus Agendamentos
+            </h1>
+          </div>
+          <p className="text-sm text-[#4A5E4D] leading-relaxed">
             Seus próximos encontros de escuta e acolhimento in-app.
           </p>
         </div>
@@ -53,7 +53,6 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
           onClick={() => setIsDenunciaOpen(true)}
           className="self-start text-xs text-stone-500 hover:text-red-600 flex items-center gap-1.5 p-2 rounded-xl hover:bg-red-50 transition"
         >
-          <ShieldAlert size={14} className="text-red-500" />
           <span>Canal de denúncias</span>
         </button>
       </div>
@@ -75,7 +74,7 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
                   <p className="text-[14px] text-gray3 flex items-center gap-2 mb-2">
                     {agendamento.date} · {agendamento.time} · <strong>Sala Florável Meet</strong>
                   </p>
-                  <span className="inline-flex px-3 py-0.5 bg-[#EEF2E6] text-[#294D33] text-[11px] font-bold uppercase tracking-wider rounded-full">
+                  <span className="inline-flex px-3 py-0.5 bg-[#EEF2E6] text-[#294D33] text-[11px] font-bold uppercase tracking-wider rounded-md">
                     • {agendamento.status || 'Confirmado'}
                   </span>
                 </div>
@@ -85,7 +84,7 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
                 <button
                   type="button"
                   onClick={() => handleEntrarSessao(agendamento)}
-                  className="flex-1 md:flex-none px-6 py-3 rounded-full bg-[#294D33] text-white text-[14px] font-bold hover:bg-[#1f3c27] transition shadow-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="fl-depth flex-1 md:flex-none px-6 py-3 rounded-control bg-[#294D33] text-white text-[14px] font-bold hover:bg-[#1f3c27] transition  flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
                   <Video size={16} />
                   <span>Entrar na Sessão</span>
@@ -93,7 +92,7 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
 
                 <button 
                   onClick={() => cancelarAgendamento(agendamento.id)}
-                  className="px-5 py-3 rounded-full border border-gray4 text-gray1 text-[13px] font-bold hover:bg-error/10 hover:text-error hover:border-error/20 transition cursor-pointer"
+                  className="px-5 py-3 rounded-control border border-gray4 text-gray1 text-[13px] font-bold hover:bg-error/10 hover:text-error hover:border-error/20 transition cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -117,7 +116,7 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
           </p>
           <button
             onClick={() => setActiveTab('network')}
-            className="bg-primary hover:bg-apoio text-fundo px-8 py-3.5 rounded-full text-[15px] font-bold flex items-center gap-2 transition shadow-sm cursor-pointer"
+            className="fl-depth bg-primary hover:bg-apoio text-fundo px-8 py-3.5 rounded-control text-[15px] font-bold flex items-center gap-2 transition  cursor-pointer"
           >
             Agendar acolhimento <ArrowRight size={17} />
           </button>

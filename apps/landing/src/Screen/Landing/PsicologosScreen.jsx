@@ -1,16 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { 
-  HeartHandshake, 
-  PercentCircle, 
-  Award, 
-  Flower2, 
-  ArrowRight, 
-  CheckCircle2, 
-  Sparkles,
-  Shield,
-  HelpCircle
-} from "lucide-react";
+import { HeartHandshake, PercentCircle, Award, Flower2, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { BotanicalBranch } from "../../Components/Common/BotanicalDecor";
 
 const beneficiosPsicologos = [
@@ -93,7 +83,7 @@ export default function PsicologosScreen() {
                     <div className="w-14 h-14 rounded-2xl bg-[#EBF3EE] text-[#73937E] flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Icon size={28} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-[#F4C4D4] text-[#C96E82] shadow-xs">
+                    <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md bg-white border border-[#F4C4D4] text-[#C96E82] shadow-xs">
                       {item.badge}
                     </span>
                   </div>
@@ -133,7 +123,7 @@ export default function PsicologosScreen() {
           <div className="flex flex-col sm:flex-row gap-4 flex-shrink-0 w-full sm:w-auto">
             <button
               onClick={() => setShowPartnerModal(true)}
-              className="inline-flex items-center justify-center gap-3 rounded-full bg-[#73937E] hover:bg-[#8FA89B] text-white px-8 py-4 text-base font-semibold shadow-lg transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center justify-center gap-3 rounded-control bg-[#73937E] hover:bg-[#8FA89B] text-white px-8 py-4 text-base font-semibold shadow-lg transition-all duration-300 hover:scale-105"
             >
               <span>Quero ser um profissional parceiro</span>
               <ArrowRight size={18} />
@@ -227,7 +217,7 @@ export default function PsicologosScreen() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] shadow-md transition mt-2"
+                  className="w-full py-3.5 rounded-control bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] shadow-md transition mt-2"
                 >
                   Enviar candidatura para validação
                 </button>
@@ -245,7 +235,7 @@ export default function PsicologosScreen() {
                 </p>
                 <button
                   onClick={() => { setShowPartnerModal(false); setSubmitted(false); }}
-                  className="py-3 px-8 rounded-full bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] transition"
+                  className="py-3 px-8 rounded-control bg-[#2F3A36] text-white text-sm font-semibold hover:bg-[#1F3224] transition"
                 >
                   Concluir
                 </button>

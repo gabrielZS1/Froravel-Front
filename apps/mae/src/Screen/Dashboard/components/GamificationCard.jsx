@@ -1,4 +1,4 @@
-import { HeartHandshake, Share2, Sparkles, Gift, ArrowRight } from 'lucide-react';
+import { Share2, Gift, ArrowRight, Flower2 } from 'lucide-react';
 
 export default function GamificationCard({ onGenerateLink, flowersCount = 12, targetFlowers = 15 }) {
   const progressPercent = Math.min(100, Math.round((flowersCount / targetFlowers) * 100));
@@ -14,9 +14,6 @@ export default function GamificationCard({ onGenerateLink, flowersCount = 12, ta
         {/* HEADER DO CARD */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-white text-[#294D33] shadow-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <HeartHandshake size={24} className="text-[#294D33]" />
-            </div>
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#294D33] block">
                 Mãe Apoia Mãe
@@ -27,8 +24,7 @@ export default function GamificationCard({ onGenerateLink, flowersCount = 12, ta
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-[#294D33] shadow-xs">
-            <Sparkles size={12} className="text-amber-500" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#294D33] shadow-xs">
             Nível Florir
           </span>
         </div>
@@ -42,7 +38,7 @@ export default function GamificationCard({ onGenerateLink, flowersCount = 12, ta
               </span>
               <div className="text-[24px] sm:text-[26px] font-fraunces font-bold text-[#294D33] flex items-center gap-2">
                 <span>{flowersCount} Flores Acumuladas</span>
-                <span className="text-[22px]">🌸</span>
+                <Flower2 size={22} className="text-[#A8435F] shrink-0" />
               </div>
             </div>
           </div>
@@ -85,7 +81,7 @@ export default function GamificationCard({ onGenerateLink, flowersCount = 12, ta
         <button
           type="button"
           onClick={onGenerateLink}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#294D33] hover:bg-[#1f3b26] text-white font-bold text-[14px] shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.98] cursor-pointer group/btn"
+          className="fl-depth w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#294D33] hover:bg-[#1f3b26] text-white font-bold text-[14px]   transition-all duration-200 active:scale-[0.98] cursor-pointer group/btn"
         >
           <Share2 size={16} className="transition-transform group-hover/btn:rotate-12" />
           <span>Gerar Link de Convite</span>

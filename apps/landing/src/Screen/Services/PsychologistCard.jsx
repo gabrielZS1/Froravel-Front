@@ -1,13 +1,6 @@
 // src/Screen/Services/PsychologistCard.jsx
 import React, { useState } from "react";
-import {
-  Video,
-  MapPin,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
-  Clock,
-} from "lucide-react";
+import { CheckCircle2, ArrowRight, Clock } from 'lucide-react';
 
 export default function PsychologistCard({ professional, onSelectAgenda }) {
   const [imgError, setImgError] = useState(false);
@@ -49,12 +42,12 @@ export default function PsychologistCard({ professional, onSelectAgenda }) {
         {/* ========================================================= */}
         <div className="flex items-center justify-between gap-2 mb-3.5">
           {/* Selo de Confiança Compacto e Elegante (Nunca corta ou vaza) */}
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DEF7EC] text-[#03543F] border border-emerald-200/50 shadow-2xs shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#DEF7EC] text-[#03543F] border border-emerald-200/50 shadow-2xs shrink-0">
             <CheckCircle2 size={12} className="text-emerald-600 shrink-0" aria-hidden="true" />
             <span>CRP Verificado</span>
           </span>
 
-          <span className="text-[11px] font-semibold text-[#516B55] bg-stone-50 px-2.5 py-0.5 rounded-full border border-stone-200/60 shrink-0">
+          <span className="text-[11px] font-semibold text-[#516B55] bg-stone-50 px-2.5 py-0.5 rounded-md border border-stone-200/60 shrink-0">
             {professional.modality?.includes("Presencial") ? "Presencial & Online" : "100% Online"}
           </span>
         </div>
@@ -117,7 +110,7 @@ export default function PsychologistCard({ professional, onSelectAgenda }) {
             {displayTags.map((tag, idx) => (
               <span
                 key={tag + idx}
-                className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${
+                className={`inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold transition-colors ${
                   idx === 0
                     ? "bg-[#FCF7F9] text-[#294D33] border border-[#E8A9BB]/60 font-bold shadow-2xs"
                     : "bg-stone-50 text-stone-700 border border-stone-200"
@@ -148,13 +141,12 @@ export default function PsychologistCard({ professional, onSelectAgenda }) {
 
           <div>
             {isSocialPrice ? (
-              <span className="inline-flex items-center gap-1 text-emerald-800 bg-[#DEF7EC] px-2 py-0.5 rounded-md text-[11px] font-bold">
-                <span>💚</span>
+              <span className="inline-flex items-center gap-1 text-emerald-800 bg-[#EEF4EE] px-2 py-0.5 rounded-md text-[11px] font-bold">
                 <span>Valor Social (Gratuito)</span>
               </span>
             ) : (
               <span className="text-stone-800 font-bold text-xs sm:text-sm">
-                💰 {professional.priceFormatted || `R$ ${professional.price},00`}{" "}
+                {professional.priceFormatted || `R$ ${professional.price},00`}{" "}
                 <span className="text-[11px] font-normal text-stone-500">/sessão</span>
               </span>
             )}
@@ -165,7 +157,7 @@ export default function PsychologistCard({ professional, onSelectAgenda }) {
         <button
           type="button"
           onClick={() => onSelectAgenda && onSelectAgenda(professional)}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full border border-[#294D33] text-[#294D33] hover:bg-[#294D33] hover:text-white transition-all duration-200 text-xs sm:text-sm font-bold shadow-2xs group-hover:shadow-xs shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-control border border-[#294D33] text-[#294D33] hover:bg-[#294D33] hover:text-white transition-all duration-200 text-xs sm:text-sm font-bold shadow-2xs group-hover:shadow-xs shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2"
           aria-label={`Ver agenda e horários disponíveis de ${professional.name}`}
         >
           <span>Ver agenda</span>

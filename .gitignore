@@ -8,6 +8,23 @@ dist-ssr/
 .env.*
 !.env.example
 *.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.aws/
+credentials
+credentials.*
+service-account*.json
+*.tfstate
+*.tfstate.*
+
+# Índice local do CodeGraph (contém trechos do código-fonte)
+.codegraph/
 
 # Editores e sistema
 .vscode/*

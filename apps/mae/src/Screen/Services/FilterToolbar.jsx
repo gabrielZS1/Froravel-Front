@@ -231,7 +231,7 @@ export default function FilterToolbar({
             <button
               type="button"
               onClick={() => setIsFiltersOpen(false)}
-              className={`rounded-md bg-[#294D33] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
+              className={`fl-depth rounded-md bg-[#294D33] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
             >
               Concluir
             </button>

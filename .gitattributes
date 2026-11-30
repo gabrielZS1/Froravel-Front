@@ -1,0 +1,2 @@
+# Hooks git rodam no sh: precisam de LF mesmo em clones Windows
+.githooks/* text eol=lf

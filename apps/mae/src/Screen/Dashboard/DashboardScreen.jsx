@@ -1,6 +1,5 @@
 // src/Screen/Dashboard/DashboardScreen.jsx
 import { useState } from 'react';
-import { Sparkles, ArrowRight } from 'lucide-react';
 import HomeHero from './components/HomeHero';
 import HomeCheckIn from './components/HomeCheckIn';
 import HomeAgenda from './components/HomeAgenda';

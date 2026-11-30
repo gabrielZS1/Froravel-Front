@@ -34,7 +34,7 @@ export default defineConfig(() => {
           skipWaiting: true,
           clientsClaim: true,
           cleanupOutdatedCaches: true,
-          globPatterns: ['**/*.{js,css,html}', 'icons/*.png', 'img/fotoheader/logo.png'],
+          globPatterns: ['**/*.{js,css,html}', 'icons/*.png', 'LogoFin.png', 'img/fotoheader/logo.png'],
           navigateFallback: '/index.html',
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           runtimeCaching: [

@@ -2,7 +2,7 @@
 // Este arquivo existe igual no app da Mãe e no app do Terapeuta: se mudar um, copie para o outro.
 // Posts e comentários de terapeutas aparecem com o selo de profissional verificada.
 import { useEffect, useMemo, useState } from 'react';
-import { BadgeCheck, Heart, MessageCircle, Send, Trash2 } from 'lucide-react';
+import { Heart, MessageCircle, Send, Trash2 } from 'lucide-react';
 import { carregarFeed, salvarFeed, AUTOR_ANONIMO } from './feedData';
 
 const LIMITE = 500;
@@ -49,8 +49,7 @@ function Autor({ author, time, size = 'md' }) {
           {author.name}
         </span>
         {terapeuta && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#EBF3ED] px-2 py-0.5 text-[11px] font-bold text-[#294D33]">
-            <BadgeCheck size={13} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-md bg-[#EBF3ED] px-2 py-0.5 text-[11px] font-bold text-[#294D33]">
             Terapeuta
           </span>
         )}
@@ -115,7 +114,7 @@ function PostCard({ post, currentUser, onLike, onComment, onDelete }) {
           onClick={() => onLike(post.id)}
           aria-pressed={post.liked}
           aria-label={post.liked ? 'Descurtir' : 'Curtir'}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-medium transition cursor-pointer ${focusRing} ${
+          className={`inline-flex items-center gap-1.5 rounded-control px-3 py-2 text-[14px] font-medium transition cursor-pointer ${focusRing} ${
             post.liked ? 'text-[#C2185B] bg-[#F4DDE5]/60' : 'text-stone-600 hover:bg-[#FCF7F9] hover:text-[#294D33]'
           }`}
         >
@@ -126,7 +125,7 @@ function PostCard({ post, currentUser, onLike, onComment, onDelete }) {
           type="button"
           onClick={() => setAbertos((v) => !v)}
           aria-expanded={abertos}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-medium text-stone-600 hover:bg-[#FCF7F9] hover:text-[#294D33] transition cursor-pointer ${focusRing}`}
+          className={`inline-flex items-center gap-1.5 rounded-control px-3 py-2 text-[14px] font-medium text-stone-600 hover:bg-[#FCF7F9] hover:text-[#294D33] transition cursor-pointer ${focusRing}`}
         >
           <MessageCircle size={18} aria-hidden="true" />
           <span className="tabular-nums">{post.comments.length}</span>
@@ -165,12 +164,12 @@ function PostCard({ post, currentUser, onLike, onComment, onDelete }) {
           value={comentario}
           onChange={(e) => setComentario(e.target.value.slice(0, LIMITE))}
           placeholder="Escreva um comentário acolhedor…"
-          className="flex-1 min-w-0 rounded-full border border-[#E4DAD5] bg-[#FCF7F9] px-4 py-2.5 text-[14px] text-[#2B2829] placeholder-stone-400 outline-none transition focus:border-[#294D33] focus:bg-white"
+          className="flex-1 min-w-0 rounded-control border border-[#E4DAD5] bg-[#FCF7F9] px-4 py-2.5 text-[14px] text-[#2B2829] placeholder-stone-400 outline-none transition focus:border-[#294D33] focus:bg-white"
         />
         <button
           type="submit"
           disabled={!comentario.trim()}
-          className={`p-2.5 rounded-full bg-[#294D33] text-white hover:bg-[#1F3A27] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer ${focusRing}`}
+          className={`p-2.5 rounded-control bg-[#294D33] text-white hover:bg-[#1F3A27] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer ${focusRing}`}
           aria-label="Enviar comentário"
         >
           <Send size={16} />
@@ -278,7 +277,7 @@ export default function FeedScreen({ currentUser, allowAnonymous = false, showCr
           <button
             type="submit"
             disabled={!texto.trim()}
-            className={`rounded-full bg-[#294D33] px-6 py-2.5 text-[14px] font-bold text-white shadow-sm hover:bg-[#1F3A27] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer ${focusRing}`}
+            className={`fl-depth rounded-control bg-[#294D33] px-6 py-2.5 text-[14px] font-bold text-white  hover:bg-[#1F3A27] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer ${focusRing}`}
           >
             Publicar
           </button>
@@ -303,7 +302,7 @@ export default function FeedScreen({ currentUser, allowAnonymous = false, showCr
             role="tab"
             aria-selected={filtro === f.id}
             onClick={() => setFiltro(f.id)}
-            className={`rounded-full px-4 py-1.5 text-[14px] font-medium transition cursor-pointer ${focusRing} ${
+            className={`rounded-control px-4 py-1.5 text-[14px] font-medium transition cursor-pointer ${focusRing} ${
               filtro === f.id ? 'bg-white text-[#294D33] font-bold shadow-sm' : 'text-stone-600 hover:text-[#294D33]'
             }`}
           >

@@ -1,12 +1,4 @@
-import {
-  Eye,
-  Volume2,
-  Type,
-  Sun,
-  Sparkles,
-  RotateCcw,
-  CheckCircle2,
-} from 'lucide-react';
+import { Volume2, Type, Sun, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { usePsiAccessibility } from '../Components/Accessibility/PsiAccessibilityContext';
 
 export default function AcessibilidadeClinica() {
@@ -42,7 +34,7 @@ export default function AcessibilidadeClinica() {
         <button
           type="button"
           onClick={resetAccessibility}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer self-start"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-control border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer self-start"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Restaurar Padrão
@@ -66,7 +58,7 @@ export default function AcessibilidadeClinica() {
         <button
           type="button"
           onClick={toggleClinicalVoiceSummary}
-          className={`px-6 py-3.5 rounded-full text-xs font-bold transition shadow-sm cursor-pointer shrink-0 flex items-center gap-2 ${
+          className={`px-6 py-3.5 rounded-control text-xs font-bold transition shadow-sm cursor-pointer shrink-0 flex items-center gap-2 ${
             isSpeaking
               ? 'bg-red-600 text-white hover:bg-red-700'
               : 'bg-[#294D33] text-white hover:bg-[#1F3A27]'
@@ -92,7 +84,7 @@ export default function AcessibilidadeClinica() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
             { id: 'none', title: 'Cores Padrão Florável', desc: 'Paleta original com contraste balanceado' },
-            { id: 'sepia_clinico', title: '☕ Modo Consultório (Anti-Luz Azul)', desc: 'Tom quente acolhedor para evitar fadiga ocular e enxaqueca' },
+            { id: 'sepia_clinico', title: 'Modo Consultório (Anti-Luz Azul)', desc: 'Tom quente acolhedor para evitar fadiga ocular e enxaqueca' },
             { id: 'high_contrast', title: 'Alto Contraste Clínico', desc: 'Nitidez reforçada para leitura rápida de indicadores' },
             { id: 'deuteranopia', title: 'Deuteranopia (Verde/Vermelho)', desc: 'Adaptação cromática para percepção de badges de risco' },
             { id: 'protanopia', title: 'Protanopia (Tons Quentes)', desc: 'Compensação de espectro vermelho em alertas' },

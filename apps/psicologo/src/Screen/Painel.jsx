@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { Plus, CalendarClock, Calendar, Users, User, Video, ChevronRight, X, Clock, CheckCircle2 } from 'lucide-react';
+import { Plus, Users, User, Video, ChevronRight, X, Clock, CheckCircle2 } from 'lucide-react';
 
 const initialStats = [
-  { icon: CalendarClock, value: '2', label: 'Atendimentos hoje', path: '/agenda' },
-  { icon: Calendar, value: '3', label: 'Próximas sessões', path: '/agenda' },
-  { icon: Users, value: '7', label: 'Mães acompanhadas', path: '/maes' },
-  { icon: Users, value: '23/10', label: 'Próximo grupo', extra: '18:00 · 3/5 vagas', path: '/sala' },
+  { value: '2', label: 'Atendimentos hoje', path: '/agenda' },
+  { value: '3', label: 'Próximas sessões', path: '/agenda' },
+  { value: '7', label: 'Mães acompanhadas', path: '/maes' },
+  { value: '23/10', label: 'Próximo grupo', extra: '18:00 · 3/5 vagas', path: '/sala', tonal: true },
 ];
 
 const initialAppointments = [
@@ -96,7 +96,7 @@ export default function Painel() {
 
         <button
           onClick={() => setIsNewModalOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#294D33] px-6 py-3 text-[14px] font-bold text-white shadow-sm hover:bg-[#1F3A27] transition-colors cursor-pointer active:scale-95"
+          className="fl-depth inline-flex items-center gap-2 rounded-control bg-[#294D33] px-6 py-3 text-[14px] font-bold text-white  hover:bg-[#1F3A27] transition-colors cursor-pointer active:scale-95"
         >
           <Plus className="w-4 h-4" />
           Nova sessão
@@ -104,25 +104,28 @@ export default function Painel() {
       </header>
 
       {/* Cards de Métricas */}
-      <section className="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {initialStats.map(({ icon: Icon, value, label, extra, path }) => (
-          <div
+      <section className="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-[18px] border border-[#E4DAD5] bg-[#E4DAD5] shadow-[0_1px_1px_rgba(43,40,41,.04),0_10px_28px_-22px_rgba(41,77,51,.35)]">
+        {initialStats.map(({ value, label, extra, path, tonal }) => (
+          <button
+            type="button"
             key={label}
             onClick={() => navigate(path)}
-            className="rounded-3xl bg-white border border-[#EFE9EB] p-5 shadow-sm hover:border-[#E8A9BB]/60 transition cursor-pointer hover:shadow-md"
+            className={`group text-left p-5 sm:p-6 cursor-pointer transition-colors ${
+              tonal ? 'bg-[#F5ECE3] hover:bg-[#F0E3D7]' : 'bg-[#FFFDFC] hover:bg-[#FBF4F6]'
+            }`}
           >
-            <div className="w-10 h-10 rounded-full bg-[#F4DDE5] flex items-center justify-center">
-              <Icon className="w-5 h-5 text-[#294D33]" />
-            </div>
-            <p className="mt-4 font-fraunces text-[32px] leading-none text-[#1F3A27]">{value}</p>
-            <p className="text-sm text-[#4A5E4D]">{label}</p>
-            {extra && <p className="text-xs text-stone-500 mt-1">{extra}</p>}
-          </div>
+            <span className="block font-fraunces text-[36px] sm:text-[40px] leading-none tracking-[-0.02em] text-[#1F3A27] tabular-nums">{value}</span>
+            <span className="mt-2 flex items-center justify-between gap-2 text-sm text-[#4A5E4D]">
+              {label}
+              <span aria-hidden="true" className="text-[#294D33] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">→</span>
+            </span>
+            {extra && <span className="block text-xs text-[#6B6365] mt-1 tabular-nums">{extra}</span>}
+          </button>
         ))}
       </section>
 
       {/* Próximos atendimentos */}
-      <section className="mt-8 rounded-3xl bg-white border border-[#EFE9EB] shadow-sm overflow-hidden">
+      <section className="fl-surface mt-8 overflow-hidden">
         <div className="flex items-center justify-between px-6 py-5">
           <div>
             <h2 className="font-fraunces text-[22px] md:text-[26px] leading-[1.15] tracking-[-0.015em] text-[#1F3A27]">
@@ -132,7 +135,7 @@ export default function Painel() {
           </div>
           <button
             onClick={() => navigate('/agenda')}
-            className="rounded-full bg-[#F4DDE5] px-4 py-1.5 text-xs font-semibold text-[#294D33] hover:bg-[#E8A9BB]/50 transition cursor-pointer"
+            className="fl-btn fl-btn--secondary fl-btn--sm"
           >
             Ver agenda
           </button>
@@ -159,12 +162,12 @@ export default function Painel() {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="rounded-full bg-[#F1E6E1] px-3 py-1 text-xs font-medium text-[#4A5E4D]">
+                <span className="rounded-md bg-[#F1E6E1] px-3 py-1 text-xs font-medium text-[#4A5E4D]">
                   Agendada
                 </span>
                 <button
                   onClick={() => navigate('/sala')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3ED] px-3 py-1.5 text-xs font-semibold text-[#294D33] hover:bg-[#DCE9DF] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-control bg-[#EBF3ED] px-3 py-1.5 text-xs font-semibold text-[#294D33] hover:bg-[#DCE9DF] transition cursor-pointer"
                 >
                   <Video className="w-3.5 h-3.5" />
                   Sala
@@ -192,12 +195,12 @@ export default function Painel() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-4 border-b border-stone-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#294D33] bg-[#EBF3ED] px-3 py-1 rounded-full">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#294D33] bg-[#EBF3ED] px-3 py-1 rounded-md">
                 {selectedAppt.tipo}
               </span>
               <button
                 onClick={() => setSelectedAppt(null)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                className="p-1 rounded-control text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -224,14 +227,14 @@ export default function Painel() {
                   setSelectedAppt(null);
                   navigate('/sala');
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#294D33] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#1F3A27] transition cursor-pointer"
+                className="fl-depth flex-1 inline-flex items-center justify-center gap-2 rounded-control bg-[#294D33] px-5 py-3 text-sm font-bold text-white  hover:bg-[#1F3A27] transition cursor-pointer"
               >
                 <Video className="w-4 h-4" />
                 Acessar Sala Virtual
               </button>
               <button
                 onClick={() => setSelectedAppt(null)}
-                className="px-5 py-3 rounded-full border border-stone-200 text-stone-600 font-semibold text-sm hover:bg-stone-50 transition cursor-pointer"
+                className="px-5 py-3 rounded-control border border-stone-200 text-stone-600 font-semibold text-sm hover:bg-stone-50 transition cursor-pointer"
               >
                 Fechar
               </button>
@@ -257,7 +260,7 @@ export default function Painel() {
               </h3>
               <button
                 onClick={() => setIsNewModalOpen(false)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                className="p-1 rounded-control text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -346,13 +349,13 @@ export default function Painel() {
                 <button
                   type="button"
                   onClick={() => setIsNewModalOpen(false)}
-                  className="flex-1 py-3 rounded-full border border-stone-200 text-stone-600 font-bold text-sm hover:bg-stone-50 transition cursor-pointer"
+                  className="flex-1 py-3 rounded-control border border-stone-200 text-stone-600 font-bold text-sm hover:bg-stone-50 transition cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 rounded-full bg-[#294D33] text-white font-bold text-sm shadow-sm hover:bg-[#1F3A27] transition cursor-pointer"
+                  className="fl-depth flex-1 py-3 rounded-control bg-[#294D33] text-white font-bold text-sm  hover:bg-[#1F3A27] transition cursor-pointer"
                 >
                   {novoTipo === 'Grupo' ? 'Publicar Roda' : 'Liberar Horário'}
                 </button>

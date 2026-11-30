@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, HeartHandshake, ArrowRight, Heart, Plus, Minus } from "lucide-react";
+import { Check, ArrowRight, Plus, Minus } from 'lucide-react';
 
 const FEATURE_MODULES = [
   {
@@ -99,7 +99,7 @@ export default function FeaturesBentoSection() {
           <div className="pt-3">
             <Link
               to="/cadastro"
-              className="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] text-xs font-semibold uppercase tracking-wider shadow-sm transition"
+              className="fl-depth inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] text-xs font-semibold uppercase tracking-wider  transition"
             >
               <span>Começar meu registro gratuito</span>
               <ArrowRight size={14} />
@@ -210,7 +210,7 @@ export default function FeaturesBentoSection() {
                             <p className="text-[10px] text-[#E6EFE9]/75">Não violar antes do prazo</p>
                           </div>
                         </div>
-                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/15">
+                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-white/15">
                           1 ANO
                         </span>
                       </div>
@@ -255,7 +255,7 @@ export default function FeaturesBentoSection() {
                     {activeFeature.highlights.map((h) => (
                       <span
                         key={h}
-                        className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-[#FCF7F9]"
+                        className="px-3 py-1 rounded-md bg-white/10 border border-white/15 text-xs font-medium text-[#FCF7F9]"
                       >
                         {h}
                       </span>
@@ -267,7 +267,7 @@ export default function FeaturesBentoSection() {
                   <span className="text-xs text-[#E6EFE9]/75">Incluso gratuitamente</span>
                   <Link
                     to={activeFeature.to}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#E8A9BB] hover:bg-[#f2bccb] text-[#1F3224] px-6 py-3 text-xs font-bold uppercase tracking-wider transition"
+                    className="inline-flex items-center gap-2 rounded-control bg-[#E8A9BB] hover:bg-[#f2bccb] text-[#1F3224] px-6 py-3 text-xs font-bold uppercase tracking-wider transition"
                   >
                     <span>{activeFeature.cta}</span>
                     <ArrowRight size={14} />
@@ -283,10 +283,6 @@ export default function FeaturesBentoSection() {
         ======================================================== */}
         <div className="sr-group text-left pt-16">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#516B55] font-sans mb-3">
-              Sustentabilidade Circular &bull; Cuidado Solidário
-            </p>
-
             <h3 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-normal text-[#294D33] leading-tight">
               Acesso livre para todas.{" "}
               <span className="italic block sm:inline">Apoio solidário para quem tem condições.</span>
@@ -299,18 +295,18 @@ export default function FeaturesBentoSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             {/* PLANO 1: FLORÁVEL ESSENCIAL (CLARO) */}
-            <div className="rounded-2xl bg-white p-8 sm:p-10 border border-[#294D33]/15 flex flex-col justify-between">
+            <div className="fl-lift rounded-[18px] bg-[#FFFDFC] p-8 sm:p-10 border border-[#E4DAD5] shadow-[0_1px_1px_rgba(43,40,41,.04),0_12px_32px_-20px_rgba(41,77,51,.25)] flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#294D33] bg-[#F4DDE5] px-3 py-1 rounded-full">
-                    Acesso Livre &bull; Para Sempre
+                  <span className="fl-tag text-[#1F3A27] bg-[#F4DDE5]">
+                    Acesso livre, para sempre
                   </span>
-                  <span className="text-xs font-semibold text-[#516B55]">Sem pegadinhas</span>
+                  <span className="text-[13px] font-medium text-[#516B55]">Sem pegadinhas</span>
                 </div>
 
                 <div className="mb-4">
                   <span className="font-serif text-4xl sm:text-5xl font-normal text-[#294D33]">R$ 0</span>
-                  <span className="text-xs text-[#516B55] ml-2 font-medium">/ para sempre</span>
+                  <span className="text-[13px] text-[#516B55] ml-2 font-medium">/ para sempre</span>
                 </div>
 
                 <h4 className="font-serif text-2xl font-normal text-[#294D33] mb-2">
@@ -321,30 +317,18 @@ export default function FeaturesBentoSection() {
                   Estrutura completa e acolhedora para que nenhuma mãe enfrente o puerpério ou a sobrecarga materna desamparada.
                 </p>
 
-                <ul className="space-y-3 text-xs sm:text-sm text-[#294D33] font-sans border-t border-[#294D33]/10 pt-6">
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#EBF1ED] text-[#294D33] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                <ul className="fl-leaf-list space-y-3 text-[13.5px] sm:text-sm text-[#294D33] font-sans border-t border-[#294D33]/10 pt-6">
+                  <li>
                     <span><strong>Triagem EPDS ilimitada</strong> validada pela OMS com resultado instantâneo</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#EBF1ED] text-[#294D33] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                  <li>
                     <span><strong>Diário Emocional diário</strong> confidencial e protegido por criptografia</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#EBF1ED] text-[#294D33] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                  <li>
                     <span><strong>Rodas de Conversa semanais</strong> gratuitas mediadas por psicólogas</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#EBF1ED] text-[#294D33] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
-                    <span><strong>Acesso à Clínica Social</strong> com psicólogas a partir de R$ 40 por sessão</span>
+                  <li>
+                    <span><strong>Acesso à rede de psicólogas</strong> perinatais credenciadas (honorários combinados diretamente com a profissional)</span>
                   </li>
                 </ul>
               </div>
@@ -352,29 +336,29 @@ export default function FeaturesBentoSection() {
               <div className="pt-8">
                 <Link
                   to="/cadastro"
-                  className="w-full py-4 rounded-full bg-[#FCF7F9] hover:bg-[#F4DDE5] text-[#294D33] border border-[#294D33]/25 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="fl-btn fl-btn--secondary fl-btn--lg fl-btn--block group"
                 >
-                  <span>Criar Conta Gratuita</span>
-                  <ArrowRight size={14} />
+                  <span>Criar conta gratuita</span>
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </Link>
               </div>
             </div>
 
             {/* PLANO 2: FLORÁVEL PLUS (VERDE PROFUNDO COM CONTRASTE REAL) */}
-            <div className="rounded-2xl bg-[#294D33] text-[#FCF7F9] p-8 sm:p-10 border border-[#294D33] flex flex-col justify-between relative overflow-hidden shadow-xl shadow-[#294D33]/15">
+            <div className="fl-lift rounded-[18px] bg-[#294D33] text-[#FCF7F9] p-8 sm:p-10 border border-[#294D33] flex flex-col justify-between relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_24px_48px_-24px_rgba(31,58,39,.55)]">
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider bg-[#E8A9BB] text-[#1F3224] px-3.5 py-1 rounded-full">
+                  <span className="fl-tag bg-[#E8A9BB] text-[#1F3224]">
                     Mãe Mantenedora
                   </span>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#E8A9BB]">
+                  <span className="text-[13px] font-medium italic font-serif text-[#F0C2CF]">
                     Modelo Solidário
                   </span>
                 </div>
 
                 <div className="mb-4">
                   <span className="font-serif text-4xl sm:text-5xl font-normal text-[#FCF7F9]">R$ 80</span>
-                  <span className="text-xs text-[#E6EFE9]/75 ml-2 font-medium">/ mês</span>
+                  <span className="text-[13px] text-[#E6EFE9]/80 ml-2 font-medium">/ mês</span>
                 </div>
 
                 <h4 className="font-serif text-2xl font-normal text-[#FCF7F9] mb-2">
@@ -385,42 +369,26 @@ export default function FeaturesBentoSection() {
                   Para mães que têm condições financeiras e escolhem viver a experiência completa enquanto sustentam o acolhimento de mães sem renda.
                 </p>
 
-                <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 mb-6 flex items-start gap-2.5">
-                  <Heart className="w-4 h-4 text-[#E8A9BB] shrink-0 mt-0.5 fill-[#E8A9BB]" />
-                  <p className="text-xs text-[#FCF7F9] font-medium leading-relaxed font-sans">
+                <div className="fl-notice fl-notice--on-dark mb-6">
+                  <p className="text-[13px] leading-relaxed font-sans">
                     <strong className="font-bold">Impacto Direto:</strong> 1 assinatura Plus financia a infraestrutura técnica que acolhe gratuitamente 3 mães em vulnerabilidade social.
                   </p>
                 </div>
 
-                <ul className="space-y-3 text-xs sm:text-sm text-[#E6EFE9]/95 font-sans border-t border-white/15 pt-4">
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#E8A9BB] text-[#1F3224] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                <ul className="fl-leaf-list space-y-3 text-[13.5px] sm:text-sm text-[#E6EFE9]/95 font-sans border-t border-white/15 pt-5 [--fl-leaf-color:#E8A9BB]">
+                  <li>
                     <span><strong>Tudo do plano Essencial</strong> incluso e liberado</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#E8A9BB] text-[#1F3224] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                  <li>
                     <span><strong>Diário sem limites:</strong> gravação de áudio e histórico emocional avançado</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#E8A9BB] text-[#1F3224] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                  <li>
                     <span><strong>Cápsulas do Tempo Ilimitadas:</strong> cartas, fotos e áudios para 1, 2 e 5 anos</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#E8A9BB] text-[#1F3224] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                  <li>
                     <span><strong>Agendamento prioritário</strong> na rede de psicólogas credenciadas</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#E8A9BB] text-[#1F3224] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
+                  <li>
                     <span><strong>Selo de Mãe Apoiadora / Mantenedora Solidária</strong> no perfil</span>
                   </li>
                 </ul>
@@ -429,10 +397,10 @@ export default function FeaturesBentoSection() {
               <div className="pt-8">
                 <Link
                   to="/cadastro?plano=plus"
-                  className="w-full py-4 rounded-full bg-[#E8A9BB] hover:bg-[#f2bccb] text-[#1F3224] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="fl-btn fl-btn--blush fl-btn--lg fl-btn--block group"
                 >
                   <span>Assinar Florável Plus (R$ 80/mês)</span>
-                  <ArrowRight size={14} />
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </Link>
               </div>
             </div>

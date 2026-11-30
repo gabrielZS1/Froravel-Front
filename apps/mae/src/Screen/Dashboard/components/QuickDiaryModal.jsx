@@ -88,9 +88,7 @@ export default function QuickDiaryModal({ isOpen, onClose, onSaveEntry, onGoToFu
         {/* FEEDBACK DE SUCESSO */}
         {isSaved ? (
           <div className="py-12 text-center space-y-4 animate-fadeIn">
-            <div className="w-16 h-16 rounded-full bg-[#EBF3ED] text-[#294D33] mx-auto flex items-center justify-center text-3xl">
-              🌸
-            </div>
+            <span className="fl-done-mark" aria-hidden="true" />
             <h4 className="text-[22px] font-fraunces font-bold text-[#294D33]">
               Sentimentos acolhidos!
             </h4>
@@ -123,8 +121,7 @@ export default function QuickDiaryModal({ isOpen, onClose, onSaveEntry, onGoToFu
                         : 'border-stone-200 bg-stone-50/50 text-stone-600 hover:bg-stone-50'
                     }`}
                   >
-                    <span className="text-xl">{item.emoji}</span>
-                    <span className="text-[11px]">{item.label}</span>
+                    <span className="text-[13px]">{item.label}</span>
                   </button>
                 ))}
               </div>
@@ -167,7 +164,7 @@ export default function QuickDiaryModal({ isOpen, onClose, onSaveEntry, onGoToFu
                       key={tag}
                       type="button"
                       onClick={() => toggleTag(tag)}
-                      className={`px-3 py-1.5 rounded-full text-[12px] font-medium border transition cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-control text-[12px] font-medium border transition cursor-pointer ${
                         isChecked
                           ? 'bg-[#F4DDE5] border-[#E8A9BB] text-[#294D33] font-semibold'
                           : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-white'
@@ -205,14 +202,14 @@ export default function QuickDiaryModal({ isOpen, onClose, onSaveEntry, onGoToFu
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 sm:flex-none px-4 py-2.5 rounded-full border border-stone-200 text-stone-600 text-[13px] font-semibold hover:bg-stone-50 cursor-pointer"
+                  className="flex-1 sm:flex-none px-4 py-2.5 rounded-control border border-stone-200 text-stone-600 text-[13px] font-semibold hover:bg-stone-50 cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-full bg-[#294D33] text-white text-[13px] font-bold hover:bg-[#1e3b26] transition shadow-sm cursor-pointer"
+                  className="fl-depth flex-1 sm:flex-none px-6 py-2.5 rounded-control bg-[#294D33] text-white text-[13px] font-bold hover:bg-[#1e3b26] transition  cursor-pointer"
                 >
                   Salvar Registro
                 </button>

@@ -15,11 +15,13 @@ export default function FlowerCounterBadge({
   flowersCount = 12,
   targetFlowers = 15,
   onOpenInvite,
+  onOpenLojinha,
   className = '',
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
   const leaveTimeoutRef = useRef(null);
+  const openedByHoverRef = useRef(false);
 
   const remaining = Math.max(0, targetFlowers - flowersCount);
   const progressPercent = Math.min(
@@ -52,10 +54,12 @@ export default function FlowerCounterBadge({
 
   const handleMouseEnter = () => {
     if (leaveTimeoutRef.current) clearTimeout(leaveTimeoutRef.current);
+    openedByHoverRef.current = true;
     setIsOpen(true);
   };
 
   const handleMouseLeave = () => {
+    openedByHoverRef.current = false;
     // Grace period de 200ms para evitar fechamento ao cruzar a borda
     leaveTimeoutRef.current = setTimeout(() => {
       setIsOpen(false);
@@ -65,6 +69,12 @@ export default function FlowerCounterBadge({
   const handleToggle = (e) => {
     e.stopPropagation();
     if (leaveTimeoutRef.current) clearTimeout(leaveTimeoutRef.current);
+    // Se acabou de abrir pelo hover do mouse, clicar no badge mantém aberto em vez de fechar na hora
+    if (openedByHoverRef.current) {
+      openedByHoverRef.current = false;
+      setIsOpen(true);
+      return;
+    }
     setIsOpen((prev) => !prev);
   };
 
@@ -74,6 +84,15 @@ export default function FlowerCounterBadge({
     setIsOpen(false);
     if (onOpenInvite) {
       onOpenInvite();
+    }
+  };
+
+  const handleTriggerLojinha = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsOpen(false);
+    if (onOpenLojinha) {
+      onOpenLojinha();
     }
   };
 
@@ -90,14 +109,14 @@ export default function FlowerCounterBadge({
         onClick={handleToggle}
         aria-expanded={isOpen}
         aria-label={`${flowersCount} flores acumuladas. Clique ou passe o mouse para ver detalhes.`}
-        className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FCF7F9] hover:bg-[#F4DDE5]/70 border border-[#E8A9BB]/40 hover:border-[#E8A9BB] transition-all duration-200 cursor-pointer shadow-2xs active:scale-95"
+        className="group flex items-center gap-2 min-h-[40px] pl-2.5 pr-3.5 rounded-control bg-[#FBF0F3] hover:bg-[#F7E3EA] border border-[#EED3DC] hover:border-[#E3BAC7] shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_1px_2px_rgba(122,46,58,.06)] cursor-pointer"
       >
         <img
           src="/icons/rosa.png"
           alt="Flor solidária"
           className="w-5 h-5 object-contain shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
         />
-        <span className="font-fraunces font-bold text-[14px] text-[#294D33] tabular-nums">
+        <span className="font-fraunces font-normal text-[17px] leading-none text-[#1F3A27] tabular-nums">
           {flowersCount}
         </span>
       </button>
@@ -108,7 +127,7 @@ export default function FlowerCounterBadge({
           role="tooltip"
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className="fixed left-3 right-3 sm:left-auto sm:right-0 top-18 sm:top-full mt-2 sm:w-80 max-w-sm sm:max-w-none mx-auto sm:mx-0 bg-white rounded-2xl p-4 shadow-2xl border border-stone-100 z-50 animate-fadeIn font-dmsans text-[#2B2829] before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3"
+          className="fixed left-3 right-3 sm:absolute sm:left-auto sm:right-0 top-18 sm:top-full mt-2 sm:w-80 max-w-sm sm:max-w-none mx-auto sm:mx-0 bg-white rounded-2xl p-4 shadow-2xl border border-stone-100 z-50 animate-fadeIn font-dmsans text-[#2B2829] before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3"
         >
           {/* Cabeçalho do Popover */}
           <div className="flex items-center gap-3 mb-3">
@@ -124,7 +143,7 @@ export default function FlowerCounterBadge({
                 <span className="font-fraunces font-bold text-[#294D33] text-[18px] leading-tight">
                   {flowersCount} Flores
                 </span>
-                <span className="text-[10px] font-bold text-[#516B55] uppercase tracking-wider bg-[#EBF3ED] px-2 py-0.5 rounded-full">
+                <span className="fl-tag text-[12px] text-[#3B6845] bg-[#EBF3ED]">
                   Solidárias
                 </span>
               </div>
@@ -168,20 +187,35 @@ export default function FlowerCounterBadge({
             </p>
           </div>
 
-          {/* Dica acolhedora / Botão Funcional Indicar Mãe */}
-          <div className="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-100">
-            <span>Ganhe ao escrever no diário ou apoiar mães</span>
-            <button
-              type="button"
-              onMouseDown={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-              }}
-              onClick={handleTriggerInvite}
-              className="text-[#294D33] font-bold hover:underline cursor-pointer shrink-0 ml-2 py-1 px-2 -mr-1 rounded-lg hover:bg-[#EBF3ED] transition-colors"
-            >
-              Indicar mãe
-            </button>
+          {/* Botões de Ação: Indicar mãe e Lojinha de Flores */}
+          <div className="flex flex-col gap-2 pt-2.5 border-t border-stone-100">
+            <div className="flex items-center justify-between text-[11px] text-stone-500">
+              <span>Ganhe +3 flores por indicação</span>
+              <button
+                type="button"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+                onClick={handleTriggerInvite}
+                className="text-[#294D33] font-bold hover:underline cursor-pointer shrink-0 ml-2 py-1 px-2 -mr-1 rounded-lg hover:bg-[#EBF3ED] transition-colors"
+              >
+                Indicar mãe
+              </button>
+            </div>
+            {onOpenLojinha && (
+              <button
+                type="button"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+                onClick={handleTriggerLojinha}
+                className="fl-depth w-full py-2 px-3 rounded-xl bg-[#294D33] hover:bg-[#1F3A27] text-white text-xs font-bold transition cursor-pointer text-center"
+              >
+                Abrir Lojinha e Trocar Flores
+              </button>
+            )}
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X, Check, ArrowRight, ShieldCheck, Star, Calendar, HeartHandshake, Percent, Sparkles } from "lucide-react";
+import { X, Check, ArrowRight } from 'lucide-react';
 import { APP_LINKS } from "../../utils/appLinks";
 
 export default function ProfessionalsSection() {
@@ -129,7 +129,7 @@ export default function ProfessionalsSection() {
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="liquid-chip text-[10px] font-bold text-[#294D33] px-2.5 py-1 rounded-full uppercase tracking-wider">
+                        <span className="liquid-chip text-[10px] font-bold text-[#294D33] px-2.5 py-1 rounded-md uppercase tracking-wider">
                           {item.badge}
                         </span>
                         <span className="text-[10px] font-semibold text-[#516B55] bg-white/70 px-2 py-0.5 rounded-md border border-[#516B55]/15">
@@ -159,7 +159,7 @@ export default function ProfessionalsSection() {
             <div className="sr pt-2">
               <button
                 onClick={() => setShowModal(true)}
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] px-8 py-4 text-sm font-semibold uppercase tracking-wider shadow-md shadow-[#294D33]/20 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                className="fl-depth group inline-flex items-center justify-center gap-3 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] px-8 py-4 text-sm font-semibold uppercase tracking-wider  shadow-[#294D33]/20 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
               >
                 <span>Quero ser um profissional parceiro</span>
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -208,10 +208,9 @@ export default function ProfessionalsSection() {
                       Psicóloga Perinatal &bull; USP
                     </p>
                   </div>
-                  <div className="flex items-center gap-1 bg-[#F4DDE5] px-2.5 py-1 rounded-full border border-[#E8A9BB]/50">
-                    <Star size={12} className="fill-[#294D33] text-[#294D33]" />
-                    <span className="text-xs font-bold text-[#294D33]">5.0</span>
-                    <span className="text-[10px] text-[#516B55]">(48)</span>
+                  <div className="flex items-baseline gap-1 bg-[#F4DDE5] px-2.5 py-1 rounded-md" aria-label="Nota 5,0 de 5, 48 avaliações">
+                    <span className="font-fraunces text-[15px] leading-none text-[#294D33]">5,0</span>
+                    <span className="text-[11px] text-[#516B55]">· 48</span>
                   </div>
                 </div>
 
@@ -244,14 +243,14 @@ export default function ProfessionalsSection() {
                 <div className="pt-2 space-y-2">
                   <a
                     href={APP_LINKS.terapeuta}
-                    className="w-full py-3.5 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+                    className="fl-depth w-full py-3.5 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2  transition cursor-pointer"
                   >
                     <span>Acessar Portal do Terapeuta</span>
                   </a>
 
                   <button 
                     onClick={() => setShowModal(true)}
-                    className="w-full py-2.5 rounded-full bg-white hover:bg-[#F4DDE5]/40 text-[#294D33] border border-[#516B55]/30 text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer"
+                    className="w-full py-2.5 rounded-control bg-white hover:bg-[#F4DDE5]/40 text-[#294D33] border border-[#516B55]/30 text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer"
                   >
                     <span>Fazer novo credenciamento</span>
                   </button>
@@ -295,7 +294,7 @@ export default function ProfessionalsSection() {
                   </div>
                   <p className="text-[10px] text-[#516B55] truncate font-sans">{sp.esp}</p>
                   <div className="flex items-center justify-between mt-1 text-[10px] text-[#294D33]">
-                    <span>{sp.crp} &bull; ⭐ {sp.rating}</span>
+                    <span>{sp.crp} &bull; nota {sp.rating}</span>
                     <span className="text-[#516B55] font-semibold">{sp.socialBadge}</span>
                   </div>
                 </div>
@@ -314,7 +313,7 @@ export default function ProfessionalsSection() {
           <div className="relative w-full max-w-lg bg-[#FCF7F9] rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-[#E8A9BB]/60 overflow-hidden max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => { setShowModal(false); setSubmitted(false); }}
-              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-full transition cursor-pointer"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition cursor-pointer"
               aria-label="Fechar modal"
             >
               <X size={20} />
@@ -433,7 +432,7 @@ export default function ProfessionalsSection() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-full bg-[#294D33] text-[#FCF7F9] text-sm font-semibold hover:bg-[#1f3c27] shadow-md transition mt-2 cursor-pointer"
+                  className="fl-depth w-full py-4 rounded-control bg-[#294D33] text-[#FCF7F9] text-sm font-semibold hover:bg-[#1f3c27]  transition mt-2 cursor-pointer"
                 >
                   Enviar candidatura para validação
                 </button>
@@ -451,7 +450,7 @@ export default function ProfessionalsSection() {
                 </p>
                 <button
                   onClick={() => { setShowModal(false); setSubmitted(false); }}
-                  className="py-3 px-8 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
+                  className="fl-depth py-3 px-8 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
                 >
                   Concluir
                 </button>

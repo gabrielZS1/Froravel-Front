@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Heart, Stethoscope, Building2, HandHeart } from "lucide-react";
+import { ArrowRight } from 'lucide-react';
 import useScrollReveal from "../../Components/Effects/useScrollReveal";
 import Sobre from "./SobreScreen";
 import MissaoVisaoValoresSection from "../../Components/LandingPage/MissaoVisaoValoresSection";

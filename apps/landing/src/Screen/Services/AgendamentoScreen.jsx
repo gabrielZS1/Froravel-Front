@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, ArrowRight, Video } from 'lucide-react';
+import { Calendar, ArrowRight } from 'lucide-react';
 
 export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelarAgendamento }) {
   
@@ -27,14 +27,14 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
                   <p className="text-[15px] text-gray3 flex items-center gap-2 mb-3">
                      {agendamento.date} · {agendamento.time} · Online
                   </p>
-                  <span className="inline-flex px-3 py-1 bg-[#EEF2E6] text-apoio text-[11px] font-bold uppercase tracking-wider rounded-full">
+                  <span className="inline-flex px-3 py-1 bg-[#EEF2E6] text-apoio text-[11px] font-bold uppercase tracking-wider rounded-md">
                      • {agendamento.status}
                   </span>
                 </div>
               </div>
               <button 
                 onClick={() => cancelarAgendamento(agendamento.id)}
-                className="px-6 py-3 rounded-full border border-gray4 text-gray1 text-[15px] font-bold hover:bg-error/10 hover:text-error hover:border-error/20 transition w-full md:w-auto text-center"
+                className="px-6 py-3 rounded-control border border-gray4 text-gray1 text-[15px] font-bold hover:bg-error/10 hover:text-error hover:border-error/20 transition w-full md:w-auto text-center"
               >
                 Cancelar
               </button>
@@ -57,7 +57,7 @@ export default function AgendamentoScreen({ setActiveTab, agendamentos, cancelar
           </p>
           <button
             onClick={() => setActiveTab('network')}
-            className="bg-primary hover:bg-apoio text-fundo px-8 py-4 rounded-full text-[16px] font-bold flex items-center gap-2 transition shadow-sm"
+            className="fl-depth bg-primary hover:bg-apoio text-fundo px-8 py-4 rounded-control text-[16px] font-bold flex items-center gap-2 transition "
           >
             Agendar acolhimento <ArrowRight size={18} />
           </button>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, ArrowLeft, Check, Heart, Smile, Users, Shield, DollarSign, Lock } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Heart, Smile, Users, Shield, DollarSign } from 'lucide-react';
 
 export const ONBOARDING_QUESTIONS = [
   {
@@ -144,8 +144,8 @@ export default function OnboardingQuizModal({ isOpen, onClose, onProfileSaved, u
           {currentStep === 0 && (
             <div className="mb-6 pb-5 border-b border-stone-100 flex items-center justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#294D33] bg-[#F4DDE5]/70 px-3 py-1 rounded-full mb-2">
-                  <Sparkles size={13} /> Boas-vindas ao seu espaço, {userName}
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#294D33] bg-[#F4DDE5]/70 px-3 py-1 rounded-md mb-2">
+                  Boas-vindas ao seu espaço, {userName}
                 </span>
                 <p className="text-xs sm:text-sm text-stone-600">
                   Antes de abrir o seu painel, responda 5 perguntas rápidas para estruturarmos a plataforma de acordo com o que você vive hoje.
@@ -214,7 +214,7 @@ export default function OnboardingQuizModal({ isOpen, onClose, onProfileSaved, u
               type="button"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="px-5 py-3 rounded-full border border-stone-200 text-stone-600 text-sm font-bold hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed transition flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3 rounded-control border border-stone-200 text-stone-600 text-sm font-bold hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed transition flex items-center gap-2 cursor-pointer"
             >
               <ArrowLeft size={16} />
               Anterior
@@ -223,7 +223,7 @@ export default function OnboardingQuizModal({ isOpen, onClose, onProfileSaved, u
             <button
               type="button"
               onClick={handleNext}
-              className="px-8 py-3.5 rounded-full bg-[#294D33] text-white text-sm font-bold hover:bg-[#1f3c27] transition shadow-sm flex items-center gap-2 cursor-pointer"
+              className="fl-depth px-8 py-3.5 rounded-control bg-[#294D33] text-white text-sm font-bold hover:bg-[#1f3c27] transition  flex items-center gap-2 cursor-pointer"
             >
               <span>{isLast ? 'Concluir e Ir para o Meu Painel' : 'Próxima pergunta'}</span>
               <ArrowRight size={16} />
@@ -234,7 +234,6 @@ export default function OnboardingQuizModal({ isOpen, onClose, onProfileSaved, u
 
       {/* RODAPÉ DE PRIVACIDADE */}
       <footer className="w-full max-w-4xl mx-auto px-6 py-4 text-center text-xs text-stone-400 flex items-center justify-center gap-1.5">
-        <Lock size={12} />
         <span>Suas respostas são confidenciais e protegidas pela LGPD para personalizar seu acolhimento.</span>
       </footer>
     </div>

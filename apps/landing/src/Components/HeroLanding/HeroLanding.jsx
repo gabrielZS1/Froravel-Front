@@ -43,7 +43,7 @@ export default function HeroLanding() {
               O Florável é um espaço seguro e acolhedor para apoiar a sua jornada na maternidade, com informação, escuta e cuidado.
             </p>
             
-            <button className="bg-[#1F3224] hover:bg-[#516B55] text-white px-10 py-4 rounded-full text-[16px] md:text-[18px] font-bold flex items-center justify-center gap-3 transition-all transform hover:scale-105 shadow-xl hover:shadow-[#1F3224]/30 w-full md:w-auto group">
+            <button className="fl-depth bg-[#1F3224] hover:bg-[#516B55] text-white px-10 py-4 rounded-control text-[16px] md:text-[18px] font-bold flex items-center justify-center gap-3 transition-all transform hover:scale-105  hover:shadow-[#1F3224]/30 w-full md:w-auto group">
               Começar minha jornada 
               <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
             </button>

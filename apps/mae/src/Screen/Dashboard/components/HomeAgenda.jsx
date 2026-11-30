@@ -53,7 +53,7 @@ export default function HomeAgenda({ agendamentos = [], onGoBooking, onGoGroups,
             <button
               type="button"
               onClick={onGoGroups}
-              className={`inline-flex items-center gap-2 rounded-lg @3xl:rounded-md bg-[#294D33] px-3.5 py-2 text-[13.5px] @3xl:text-[14px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
+              className={`fl-depth inline-flex items-center gap-2 rounded-lg @3xl:rounded-md bg-[#294D33] px-3.5 py-2 text-[13.5px] @3xl:text-[14px] font-medium text-white hover:bg-[#1F3A27] cursor-pointer ${focusRing}`}
             >
               <Video size={15} strokeWidth={1.75} aria-hidden="true" />
               Entrar na sala

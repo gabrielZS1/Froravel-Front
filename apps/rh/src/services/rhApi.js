@@ -228,3 +228,18 @@ export function obterRelatorioKAnonimato(empresaId) {
     method: 'GET',
   });
 }
+
+export function listarCartasRh(empresaId) {
+  if (!getApiBase()) return Promise.resolve([]);
+  return rhFetch(`/api/rh/empresas/${encodeURIComponent(empresaId)}/cartas`, {
+    method: 'GET',
+  });
+}
+
+export function atualizarStatusCartaRh(cartaId, payload) {
+  if (!getApiBase()) return Promise.resolve({ id: cartaId, ...payload });
+  return rhFetch(`/api/rh/cartas/${encodeURIComponent(cartaId)}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}

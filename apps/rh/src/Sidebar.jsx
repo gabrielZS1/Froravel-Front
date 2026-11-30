@@ -1,13 +1,4 @@
-import {
-  LayoutDashboard,
-  Users,
-  FileText,
-  CreditCard,
-  Settings,
-  LogOut,
-  X,
-  HeartHandshake,
-} from "lucide-react";
+import { LogOut, X } from "lucide-react";
 import { getInitials } from "./utils/rhSession";
 
 export default function Sidebar({
@@ -20,11 +11,12 @@ export default function Sidebar({
   onLogout,
 }) {
   const menuItems = [
-    { id: "inicio", label: "Página inicial", icon: LayoutDashboard },
-    { id: "licencas", label: "Gestão de Licenças", icon: Users },
-    { id: "relatorios", label: "Relatórios de Saúde", icon: FileText },
-    { id: "faturamento", label: "Faturamento", icon: CreditCard },
-    { id: "config", label: "Configurações", icon: Settings },
+    { id: "inicio", label: "Página inicial" },
+    { id: "licencas", label: "Gestão de Licenças" },
+    { id: "cartas", label: "Cartas das Mães" },
+    { id: "relatorios", label: "Relatórios de Saúde" },
+    { id: "faturamento", label: "Faturamento" },
+    { id: "config", label: "Configurações" },
   ];
 
   const handleNavClick = (id) => {
@@ -65,10 +57,10 @@ export default function Sidebar({
                 />
                 <div>
                   <h1
-                    className="text-lg font-bold tracking-tight text-[#294D33] leading-tight"
+                    className="text-lg font-bold tracking-wider uppercase text-[#294D33] leading-tight"
                     style={{ fontFamily: "'Fraunces', serif" }}
                   >
-                    florável
+                    FLORÁVEL
                   </h1>
                   <span className="text-[11px] tracking-wider uppercase font-semibold text-stone-400 block -mt-0.5">
                     corporate
@@ -89,9 +81,8 @@ export default function Sidebar({
 
             {/* Navegação Semântica com Lista <ul> e <li> */}
             <nav aria-label="Menu Principal do Corporate">
-              <ul className="space-y-1.5">
+              <ul className="space-y-0.5">
                 {menuItems.map((item) => {
-                  const Icon = item.icon;
                   const isActive = activeMenu === item.id;
 
                   return (
@@ -100,20 +91,8 @@ export default function Sidebar({
                         type="button"
                         onClick={() => handleNavClick(item.id)}
                         aria-current={isActive ? "page" : undefined}
-                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ease-in-out relative outline-none cursor-pointer group text-sm font-medium text-left ${
-                          isActive
-                            ? "bg-[#F4DDE5] text-[#294D33] font-semibold before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-2/3 before:bg-[#294D33] before:rounded-r-md"
-                            : "text-[#516B55] hover:bg-[#F4DDE5]/40 hover:translate-x-1 group-hover:text-[#294D33]"
-                        } focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2`}
+                        className="fl-nav-item font-dmsans"
                       >
-                        <Icon
-                          className={`w-4 h-4 transition-colors shrink-0 ${
-                            isActive
-                              ? "text-[#294D33]"
-                              : "text-[#516B55] group-hover:text-[#294D33]"
-                          }`}
-                          aria-hidden="true"
-                        />
                         <span className="truncate">{item.label}</span>
                       </button>
                     </li>
@@ -126,23 +105,20 @@ export default function Sidebar({
           {/* Área Inferior da Sidebar */}
           <div className="pt-6 space-y-4">
             {/* Card "Ofereça apoio" */}
-            <div className="bg-[#FCF7F9] border border-[#E8A9BB]/40 rounded-2xl p-4 transition-all hover:bg-[#F4DDE5]/30 group">
-              <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-[#294D33] mb-2.5 shadow-2xs">
-                <HeartHandshake className="w-4 h-4" aria-hidden="true" />
-              </div>
+            <div className="bg-[#F5ECE3] border border-[#EADBCB] rounded-card p-4 group">
               <h4
-                className="text-xs font-bold text-[#294D33] mb-1"
+                className="text-[16px] leading-snug tracking-[-0.01em] text-[#1F3A27] mb-1"
                 style={{ fontFamily: "'Fraunces', serif" }}
               >
                 Ofereça apoio
               </h4>
-              <p className="text-[11px] text-[#516B55] leading-relaxed mb-2.5">
+              <p className="text-[12.5px] text-[#4A5E4D] leading-relaxed mb-3">
                 Cuidando de quem faz a sua equipe acontecer. Acompanhe os dados do plano corporativo.
               </p>
               <button
                 type="button"
                 onClick={() => handleNavClick("faturamento")}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#294D33] hover:underline transition-all group-hover:translate-x-1 focus-visible:ring-2 focus-visible:ring-[#294D33] rounded cursor-pointer"
+                className="fl-btn fl-btn--sm fl-btn--secondary w-full justify-between"
               >
                 <span>Conhecer planos extras</span>
                 <span className="text-xs leading-none" aria-hidden="true">→</span>
@@ -184,7 +160,7 @@ export default function Sidebar({
                 }}
                 aria-label="Sair do painel RH"
                 title="Sair"
-                className="p-2 rounded-xl text-stone-400 hover:text-[#9B1C1C] hover:bg-[#FDE8E8]/50 transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33]"
+                className="p-2.5 rounded-control text-[#8C8386] hover:text-red-700 hover:bg-red-50 shrink-0 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
               </button>

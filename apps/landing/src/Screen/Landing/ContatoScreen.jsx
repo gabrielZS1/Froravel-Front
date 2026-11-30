@@ -96,7 +96,7 @@ export default function ContatoScreen() {
 
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] text-sm font-semibold shadow-md transition-all duration-300 hover:scale-[1.01] flex items-center justify-center gap-2 mt-2 cursor-pointer font-sans"
+                    className="fl-depth w-full py-4 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] text-sm font-semibold  transition-all duration-300 hover:scale-[1.01] flex items-center justify-center gap-2 mt-2 cursor-pointer font-sans"
                   >
                     <span>Enviar mensagem com carinho</span>
                   </button>

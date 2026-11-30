@@ -97,7 +97,7 @@ export default function Sobre() {
             <div className="pt-2">
               <a
                 href="#proposito"
-                className="group inline-flex items-center justify-center gap-3 bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] px-8 py-4 rounded-full text-sm font-medium shadow-sm transition-all duration-300"
+                className="fl-depth group inline-flex items-center justify-center gap-3 bg-[#294D33] hover:bg-[#1f3c27] text-[#FCF7F9] px-8 py-4 rounded-control text-sm font-medium  transition-all duration-300"
               >
                 <span>Conhecer nossa essência</span>
               </a>
@@ -120,7 +120,7 @@ export default function Sobre() {
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#1F3224]/30 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[#FCF7F9]">
-                <span className="text-xs font-medium tracking-wide bg-[#1F3224]/65 backdrop-blur-sm px-3.5 py-1.5 rounded-full">
+                <span className="text-xs font-medium tracking-wide bg-[#1F3224]/65 backdrop-blur-sm px-3.5 py-1.5 rounded-md">
                   Escuta sem julgamentos • Psicologia Perinatal
                 </span>
               </div>

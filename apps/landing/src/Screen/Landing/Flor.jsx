@@ -28,7 +28,7 @@ const conteudo = (
     </p>
     <Link
       to="/cadastro"
-      className="mt-6 inline-flex rounded-full bg-[#2F3A36] hover:bg-[#1F3224] px-10 py-4 text-white text-base font-semibold shadow-lg shadow-[#2F3A36]/20 transition-all duration-300 hover:scale-105"
+      className="mt-6 inline-flex rounded-control bg-[#2F3A36] hover:bg-[#1F3224] px-10 py-4 text-white text-base font-semibold shadow-lg shadow-[#2F3A36]/20 transition-all duration-300 hover:scale-105"
     >
       Começar agora gratuitamente
     </Link>
