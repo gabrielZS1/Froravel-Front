@@ -109,14 +109,14 @@ export default function OnboardingQuizModal({ isOpen, onClose, onProfileSaved, u
   return (
     <div className="fixed inset-0 z-[99999] bg-[#FCF7F9] flex flex-col justify-between overflow-y-auto font-dmsans text-[#2B2829] animate-fadeIn">
       {/* TOPO DA TELA DE PRIMEIRO ACESSO */}
-      <header className="w-full max-w-4xl mx-auto px-6 pt-6 pb-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <img src="/img/fotoheader/logo.png" alt="Florável" className="h-9 w-auto object-contain" />
-          <span className="text-2xl font-fraunces font-bold text-[#294D33]">florável</span>
+      <header className="w-full max-w-4xl mx-auto px-6 pt-6 pb-4 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <img src="/img/fotoheader/logo.png" alt="Florável" className="h-8 sm:h-9 w-auto object-contain shrink-0" />
+          <span className="text-xl sm:text-2xl font-fraunces whitespace-nowrap font-bold text-[#294D33]">florável</span>
         </div>
 
-        <div className="flex items-center gap-4">
-          <span className="text-xs font-bold text-stone-500">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <span className="text-xs font-bold text-stone-500 whitespace-nowrap">
             Passo {currentStep + 1} de {ONBOARDING_QUESTIONS.length}
           </span>
           {onClose && (
@@ -128,7 +128,7 @@ export default function OnboardingQuizModal({ isOpen, onClose, onProfileSaved, u
                 if (onProfileSaved) onProfileSaved(defaultProfile);
                 onClose();
               }}
-              className="text-xs font-bold text-stone-400 hover:text-stone-700 underline cursor-pointer"
+              className="text-xs font-bold text-stone-400 hover:text-stone-700 underline cursor-pointer text-right leading-snug sm:whitespace-nowrap"
             >
               Pular por agora
             </button>

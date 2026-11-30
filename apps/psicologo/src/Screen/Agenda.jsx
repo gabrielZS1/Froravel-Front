@@ -1109,25 +1109,25 @@ export default function Agenda() {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="min-w-0">
                   <label className="block text-xs font-bold text-stone-600 mb-1">Data</label>
                   <input
                     type="date"
                     required
                     value={dataNova}
                     onChange={(e) => setDataNova(e.target.value)}
-                    className="w-full rounded-xl border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-[#294D33]"
+                    className="block w-full min-w-0 appearance-none bg-white rounded-xl border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-[#294D33]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="block text-xs font-bold text-stone-600 mb-1">Horário</label>
                   <input
                     type="time"
                     required
                     value={horaNova}
                     onChange={(e) => setHoraNova(e.target.value)}
-                    className="w-full rounded-xl border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-[#294D33]"
+                    className="block w-full min-w-0 appearance-none bg-white rounded-xl border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-[#294D33]"
                   />
                 </div>
               </div>

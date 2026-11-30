@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Stethoscope, Building2, HandHeart } from "lucide-react";
 import useScrollReveal from "../../Components/Effects/useScrollReveal";
@@ -50,6 +50,8 @@ export function ExplorarPage() {
     },
   ];
 
+  const [expandedIdx, setExpandedIdx] = useState(null);
+
   return (
     <PageShell>
       <section className="py-12 sm:py-16 bg-[#FCF7F9]">
@@ -62,11 +64,27 @@ export function ExplorarPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {caminhos.map((item, idx) => (
+            {caminhos.map((item, idx) => {
+              const isExpanded = expandedIdx === idx;
+              return (
               <Link
                 key={item.titulo}
                 to={item.to}
-                className="group rounded-2xl bg-white/80 hover:bg-white border border-[#294D33]/10 hover:border-[#294D33]/25 px-6 py-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-sm flex items-center justify-between gap-4 text-left"
+                aria-expanded={isExpanded}
+                onClick={(e) => {
+                  if (isExpanded) return;
+                  // Se a descrição está cortada, o 1º toque expande o card e o 2º navega.
+                  const desc = e.currentTarget.querySelector("[data-desc]");
+                  if (desc && desc.scrollWidth > desc.clientWidth) {
+                    e.preventDefault();
+                    setExpandedIdx(idx);
+                  }
+                }}
+                className={`group rounded-2xl border px-6 py-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-sm flex items-center justify-between gap-4 text-left ${
+                  isExpanded
+                    ? "bg-white border-[#294D33]/25 shadow-sm"
+                    : "bg-white/80 hover:bg-white border-[#294D33]/10 hover:border-[#294D33]/25"
+                }`}
               >
                 <div className="flex items-baseline gap-4 min-w-0">
                   <span className="font-serif text-2xl text-[#A8435F]/75 group-hover:text-[#A8435F] transition-colors duration-300 shrink-0">
@@ -76,17 +94,27 @@ export function ExplorarPage() {
                     <h2 className="font-serif text-xl font-normal text-[#294D33] leading-snug">
                       {item.titulo}
                     </h2>
-                    <p className="mt-1 text-sm text-[#516B55] font-sans truncate">
+                    <p
+                      data-desc
+                      className={`mt-1 text-sm text-[#516B55] font-sans ${isExpanded ? "animate-[fadeIn_0.4s_ease]" : "truncate"}`}
+                    >
                       {item.desc}
                     </p>
                   </div>
                 </div>
 
-                <span className="w-9 h-9 rounded-full border border-[#294D33]/15 text-[#294D33] group-hover:bg-[#294D33] group-hover:text-white group-hover:border-[#294D33] flex items-center justify-center shrink-0 transition-all duration-300">
+                <span
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    isExpanded
+                      ? "bg-[#294D33] text-white border-[#294D33]"
+                      : "border-[#294D33]/15 text-[#294D33] group-hover:bg-[#294D33] group-hover:text-white group-hover:border-[#294D33]"
+                  }`}
+                >
                   <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
